@@ -28,6 +28,7 @@
 #define YELLOW  0xFFE0
 #define WHITE   0xFFFF
    
+Adafruit_ST7789 display= Adafruit_ST7789(CS, DC, RES);
 
 //#define IMO 6   //3 line 9 bit serial mode
 /*
@@ -40,7 +41,7 @@
 
 
 
-void setup(){
+void setup(void){
 //intitalizing pinMode
 pinMode(MISO, OUTPUT);
 pinMode(MOSI, OUTPUT);
@@ -53,16 +54,18 @@ pinMode(SS, INPUT);
 
 Serial.begin(9600);
 
+
 }
 
 void loop(){
+display.setCursor(0,0);
 
 }
 
 //1 loop for rpm left
 void rpm_left(){
  digitalWrite(CS, LOW);
- digitalWrite(RES, LOW);
+ digitalWrite(RES, HIGH);
  config_old= SPI.transfer(read_rpm_l);
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
@@ -73,7 +76,7 @@ void rpm_left(){
 // 2 loop for rpm right
 void rpm_right(){
  digitalWrite(CS, LOW);
- digitalWrite(RES, LOW);
+ digitalWrite(RES, HIGH);
  config_old= SPI.transfer(read_rpm_r);
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
@@ -84,7 +87,7 @@ void rpm_right(){
 void rpm_engine(){
 
 digitalWrite(CS, LOW);
- digitalWrite(RES, LOW);
+ digitalWrite(RES, HIGH);
  config_old= SPI.transfer(read_rpm_e);
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
@@ -95,7 +98,7 @@ digitalWrite(CS, LOW);
 //4 loop for tps sensor
 void tps(){
  digitalWrite(CS, LOW);
- digitalWrite(RES, LOW);
+ digitalWrite(RES, HIGH);
  config_old= SPI.transfer(read_tps);
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
@@ -106,7 +109,7 @@ void tps(){
 void belt_temp(){
 
 digitalWrite(CS, LOW);
- digitalWrite(RES, LOW);
+ digitalWrite(RES, HIGH);
  config_old= SPI.transfer(read_belt_temp);
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
@@ -117,7 +120,7 @@ digitalWrite(CS, LOW);
 //6 loop for primary belt diameter
 void pri_belt(){
  digitalWrite(CS, LOW);
- digitalWrite(RES, LOW);
+ digitalWrite(RES, HIGH);
  config_old= SPI.transfer(read_pri_belt);
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
@@ -127,7 +130,7 @@ void pri_belt(){
 //7 loop for secondary belt diameter
 void sec_belt_dia(){
  digitalWrite(CS, LOW);
- digitalWrite(RES, LOW);
+ digitalWrite(RES, HIGH);
  config_old= SPI.transfer(read_sec_belt);
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
