@@ -1,0 +1,12 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"name": "LTD screen",
+			"path": "../../PlatformIO/Projects/LTD screen"
+		}
+	],
+	"settings": {}
+}
