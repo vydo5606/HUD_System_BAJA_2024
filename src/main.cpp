@@ -3,10 +3,10 @@
 #include<Arduino_GFX.h>
 #include <Adafruit_ST7789.h> // Hardware-specific library for ST7789
 
-#include <dyno_framework.h>
-#include <sensor.h>
-#include <pins.h>
-#include <DataSaver.h>
+#include "dyno_framework.h"
+#include "sensors.h"
+#include "pins.h"
+//#include "DataSaver.h"
 
 
 #define MISO 12 //sending data
@@ -17,66 +17,189 @@
 #define SS   10  //connect to slave
 #define RES 7   //pin for reset signal
 #define IM1 5   //4 line 8 bit serial mode
-
-//define colors
-#define BLACK  0x0000
-#define BLUE   0x001F
-#define RED    0xF800
-#define GREEN  0x07E0
-#define CYAN   0x07FF
-#define MAGENTA 0xF81F
-#define YELLOW  0xFFE0
-#define WHITE   0xFFFF
+/*#define command unsigned int
+#define data unsigned int*/
    
-Adafruit_ST7789 display= Adafruit_ST7789(CS, DC, RES);
+//Adafruit_ST7789 command= Adafruit_ST7789(CS, DC, RES);
 
-//#define IMO 6   //3 line 9 bit serial mode
-/*
-#define LED1 
-#define LED2 
-#define LED3 
-#define LED4 
-#define LEDA */
+command(unsigned int d)
+{
+unsigned char i;
+unsigned char mask = 0x80;
+digitalWrite(DC, LOW); //Setting Data/command pin to command 
+digitalWrite(CS, LOW); //Enabling controller
+//For loop to pass data one bit at a time 
+for(i=0;i<8;i++)
+{
+digitalWrite(SCLK, LOW); //Setting clock low
+//Determine if 1 or zero
+if((d & mask) >> 7 == 1)
+{
+digitalWrite(MOSI, HIGH); //Sending bit as 1 }
+}
+else
+{
+digitalWrite(MOSI, LOW); //Sending bit as 0
+}
+digitalWrite(SCLK, HIGH); //Data clocked in on rising edge
+d = d << 1; //shift byte value over by one bit
+}
+digitalWrite(CS, HIGH); //disabling controller
+} 
+/*******************************************************************************/
+data(unsigned int d)
+{
+unsigned char i;
+unsigned char mask = 0x80;
+
+digitalWrite(DC, HIGH); //Setting Data/command pin to data 
+digitalWrite(CS, LOW); //Enabling controller
+//For loop to pass data one bit at a time in each byte 
+for(i=0;i<8;i++)
+{
+digitalWrite(SCLK, LOW); //Setting clock low
+//Determine if 1 or 0
+if((d & mask) >> 7 == 1)
+{
+digitalWrite(MOSI, HIGH); //Sending bit as 1 }
+}
+else 
+ {
+  digitalWrite(MOSI, LOW); //Sending bit as 0
+ }
+digitalWrite(SCLK, HIGH); //Data clocked in on rising edge 
+d = d << 1; //shift byte value over by one bit
+}
+ digitalWrite(CS, HIGH); //disabling controller
+}
 
 
 
-
-void setup(void){
+void setup(){
 //intitalizing pinMode
-pinMode(MISO, OUTPUT);
 pinMode(MOSI, OUTPUT);
 pinMode(SCLK, OUTPUT);
 pinMode(DC, OUTPUT);
 pinMode(CS, OUTPUT);
 pinMode(RES, OUTPUT);
+pinMode(RES, HIGH);
 pinMode(IM1, OUTPUT);
 pinMode(SS, INPUT);
 
-Serial.begin(9600);
 
+//Factory initialization
+command(0x28);//Turn off display
+command(0x11);//Exit sleep mode
+command(0x36);
+data(0x88); //MADCTL: memory data access control Old: 0x88
+command(0x3A);
+data(0x66); //COLMOD: Interface Pixel format (18-bits per pixel @ 262K colors)
+command(0xB2);
+data(0x0C);
+data(0x0C);
+data(0x00);
+data(0x33);
+data(0x33); //PORCTRK: Porch setting
+command(0xB7);
+data(0x35); //GCTRL: Gate Control
+command(0xBB);
+data(0x2B); //VCOMS: VCOM setting
+command(0xC0);
+data(0x2C); //LCMCTRL: LCM Control
+command(0xC2);
+data(0x01);
+data(0xFF); //VDVVRHEN: VDV and VRH Command Enable
+command(0xC3);
+data(0x11); //VRHS: VRH set
+command(0xC4);
+data(0x20); //VDVS: VDV Set
+command(0xC6);
+data(0x0F); //FRCTRL2: Frame Rate control in normal mode command(0xD0);
+data(0xA4);
+data(0xA1);//PWCTRL1: Power Control 1
+command(0xE0);
+data(0xD0);
+data(0x00);
+data(0x05);
+data(0x0E);
+data(0x15);
+data(0x0D);
+data(0x37);
+data(0x43);
+data(0x47);
+data(0x09);
+data(0x15);
+data(0x12);
+data(0x16);
+data(0x19); //PVGAMCTRL: Positive Voltage Gamma control
+command(0xE1);
+data(0xD0);
+data(0x00);
+data(0x05);
+data(0x0D);
+data(0x0C);
+data(0x06);
+data(0x2D);
+data(0x44);
+data(0x40);
+data(0x0E);
+data(0x1C);
+data(0x18);
+data(0x16);
+data(0x19); //NVGAMCTRL: Negative Voltage Gamma Control
+command(0x2A);
+data(0x00);
+data(0x00);
+data(0x00);
+data(0xEF); //X address set
+command(0x2B);
+data(0x00);
+data(0x00);
+data(0x01);
+data(0x3F); //Y address set
+command(0x29);  
+delay(10);
 
-}
 
 void loop(){
-display.setCursor(0,0);
+// from Luke's sensors code
+ void read_rpm_sensor(int);
+ void read_rpm1(int);
+ void read_rpm2(int);
+ void read_tps(int);
+ void read_belt_temp(int);
+ void read_belt_diameter_primary(int);
+ void read_belt_diameter_secondary(int);
+ void read_belt_speed(int);
+
+ void isr_secondary_rpm(void);
+ void isr_engine_rpm(void);
+ void isr_belt_start(void);
+ void isr_belt_stop(void);
+
+ void rpm_left
+
 
 }
 
 //1 loop for rpm left
 void rpm_left(){
  digitalWrite(CS, LOW);
- digitalWrite(RES, HIGH);
- config_old= SPI.transfer(read_rpm_l);
+ digitalWrite(RES, LOW);
+ config_old= SPI.transfer();
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
+ command()
 
 }
 
 // 2 loop for rpm right
-void rpm_right(){
+void rpm_right(void){
  digitalWrite(CS, LOW);
- digitalWrite(RES, HIGH);
+ digitalWrite(RES, LOW);
+ void read_rpm_sensor(int); //Luke's code for sensor
+ void read_rpm2(int);
  config_old= SPI.transfer(read_rpm_r);
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
@@ -84,31 +207,31 @@ void rpm_right(){
 }
 
 //3 loop for rpm engine
-void rpm_engine(){
-
-digitalWrite(CS, LOW);
+void rpm_engine(void){
+ digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
+ void
  config_old= SPI.transfer(read_rpm_e);
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
-
+ 
 }
 
 //4 loop for tps sensor
-void tps(){
+void tps(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
  config_old= SPI.transfer(read_tps);
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
-}
+};
 
 //5 loop for belt's temperature
-void belt_temp(){
+void belt_temp(void){
 
-digitalWrite(CS, LOW);
+ digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
  config_old= SPI.transfer(read_belt_temp);
  SPI.transfer(config_old & !(1<<6)); 
@@ -118,7 +241,7 @@ digitalWrite(CS, LOW);
 }
 
 //6 loop for primary belt diameter
-void pri_belt(){
+void pri_belt_dia(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
  config_old= SPI.transfer(read_pri_belt);
@@ -128,7 +251,7 @@ void pri_belt(){
 }
 
 //7 loop for secondary belt diameter
-void sec_belt_dia(){
+void sec_belt_dia(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
  config_old= SPI.transfer(read_sec_belt);
