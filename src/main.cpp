@@ -22,8 +22,7 @@
    
 //Adafruit_ST7789 command= Adafruit_ST7789(CS, DC, RES);
 
-command(unsigned int d)
-{
+command(unsigned int d){
 unsigned char i;
 unsigned char mask = 0x80;
 digitalWrite(DC, LOW); //Setting Data/command pin to command 
@@ -45,10 +44,9 @@ digitalWrite(SCLK, HIGH); //Data clocked in on rising edge
 d = d << 1; //shift byte value over by one bit
 }
 digitalWrite(CS, HIGH); //disabling controller
-} 
+};
 /*******************************************************************************/
-data(unsigned int d)
-{
+data(unsigned int d){
 unsigned char i;
 unsigned char mask = 0x80;
 
@@ -71,7 +69,7 @@ digitalWrite(SCLK, HIGH); //Data clocked in on rising edge
 d = d << 1; //shift byte value over by one bit
 }
  digitalWrite(CS, HIGH); //disabling controller
-}
+};
 
 
 
@@ -159,8 +157,7 @@ data(0x01);
 data(0x3F); //Y address set
 command(0x29);  
 delay(10);
-
-
+}
 void loop(){
 // from Luke's sensors code
  void read_rpm_sensor(int);
@@ -177,15 +174,16 @@ void loop(){
  void isr_belt_start(void);
  void isr_belt_stop(void);
 
- void rpm_left
+ void rpm_left(void)
 
 
 }
 
 //1 loop for rpm left
-void rpm_left(){
+void rpm_left(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, LOW);
+ 
  config_old= SPI.transfer();
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
@@ -200,8 +198,7 @@ void rpm_right(void){
  digitalWrite(RES, LOW);
  void read_rpm_sensor(int); //Luke's code for sensor
  void read_rpm2(int);
- config_old= SPI.transfer(read_rpm_r);
- SPI.transfer(config_old & !(1<<6)); 
+ 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
 }
@@ -226,7 +223,7 @@ void tps(void){
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
-};
+}
 
 //5 loop for belt's temperature
 void belt_temp(void){
