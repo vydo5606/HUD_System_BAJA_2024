@@ -2,6 +2,7 @@
 #include <SPI.h>
 #include<Arduino_GFX.h>
 #include <Adafruit_ST7789.h> // Hardware-specific library for ST7789
+#include <avr/interrupt.h>
 
 #include "dyno_framework.h"
 #include "sensors.h"
@@ -17,8 +18,8 @@
 #define SS   10  //connect to slave
 #define RES 7   //pin for reset signal
 #define IM1 5   //4 line 8 bit serial mode
-/*#define command unsigned int
-#define data unsigned int*/
+uint8_t config_old;
+
    
 //Adafruit_ST7789 command= Adafruit_ST7789(CS, DC, RES);
 
@@ -37,14 +38,15 @@ if((d & mask) >> 7 == 1)
 digitalWrite(MOSI, HIGH); //Sending bit as 1 }
 }
 else
-{
-digitalWrite(MOSI, LOW); //Sending bit as 0
-}
+ {
+  digitalWrite(MOSI, LOW); //Sending bit as 0
+ }
+
 digitalWrite(SCLK, HIGH); //Data clocked in on rising edge
 d = d << 1; //shift byte value over by one bit
 }
 digitalWrite(CS, HIGH); //disabling controller
-};
+}
 /*******************************************************************************/
 data(unsigned int d){
 unsigned char i;
@@ -69,7 +71,7 @@ digitalWrite(SCLK, HIGH); //Data clocked in on rising edge
 d = d << 1; //shift byte value over by one bit
 }
  digitalWrite(CS, HIGH); //disabling controller
-};
+}
 
 
 
@@ -157,6 +159,7 @@ data(0x01);
 data(0x3F); //Y address set
 command(0x29);  
 delay(10);
+command(0x39);
 }
 void loop(){
 // from Luke's sensors code
@@ -174,7 +177,8 @@ void loop(){
  void isr_belt_start(void);
  void isr_belt_stop(void);
 
- void rpm_left(void)
+ void rpm_left(void);
+  
 
 
 }
@@ -183,12 +187,15 @@ void loop(){
 void rpm_left(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, LOW);
+
+ command(0x39);// turn on idle mode 
  
  config_old= SPI.transfer();
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
- command()
+ //command(0x38); // turn off idle mode
+ 
 
 }
 
