@@ -179,22 +179,30 @@ void loop(){
 
  void rpm_left(void);
   
+command(0x12);//turn on normal display
 
 
 }
 
+/*void Temp_Chip_SPI_init(uint8_t MOSI, uint8_t MISO,uint8_t SCLK){
+    SPI.setMOSI(MOSI);
+    SPI.setMISO(MISO);
+    SPI.setSCLK(SCLK);
+    SPI.begin();
+
+}*/
 //1 loop for rpm left
 void rpm_left(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, LOW);
 
- command(0x39);// turn on idle mode 
+ 
  
  config_old= SPI.transfer();
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
- //command(0x38); // turn off idle mode
+
  
 
 }
@@ -214,7 +222,7 @@ void rpm_right(void){
 void rpm_engine(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
- void
+ 
  config_old= SPI.transfer(read_rpm_e);
  SPI.transfer(config_old & !(1<<6)); 
  digitalWrite(CS, HIGH);
