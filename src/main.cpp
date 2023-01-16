@@ -17,13 +17,15 @@
 #define CS   8   //pin controller
 #define SS   10  //connect to slave
 #define RES 7   //pin for reset signal
+#define IM0 4    // IM0=0, IM1=1 
 #define IM1 5   //4 line 8 bit serial mode
-uint8_t config_old;
 
    
-//Adafruit_ST7789 command= Adafruit_ST7789(CS, DC, RES);
 
-command(unsigned int d){
+//SPISettings settings = SPISettings(5000000, MSBFIRST, SPI_MODE1);
+
+
+void command(unsigned int d){
 unsigned char i;
 unsigned char mask = 0x80;
 digitalWrite(DC, LOW); //Setting Data/command pin to command 
@@ -48,7 +50,7 @@ d = d << 1; //shift byte value over by one bit
 digitalWrite(CS, HIGH); //disabling controller
 }
 /*******************************************************************************/
-data(unsigned int d){
+void data(unsigned int d){
 unsigned char i;
 unsigned char mask = 0x80;
 
@@ -179,7 +181,18 @@ void loop(){
 
  void rpm_left(void);
   
-command(0x12);//turn on normal display
+ command(0x12);//turn on normal display, always on
+ command(0x39);// idle mode on
+ 
+ 
+ void rpm_left(void);
+ void rpm_right(void);
+ void rpm_engine(void);
+ void tps(void);
+ void belt_temp(void);
+ void pri_belt_dia(void);
+ void sec_belt_dia(void);
+
 
 
 }
@@ -191,6 +204,7 @@ command(0x12);//turn on normal display
     SPI.begin();
 
 }*/
+
 //1 loop for rpm left
 void rpm_left(void){
  digitalWrite(CS, LOW);
@@ -198,8 +212,7 @@ void rpm_left(void){
 
  
  
- config_old= SPI.transfer();
- SPI.transfer(config_old & !(1<<6)); 
+ 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
 
@@ -223,8 +236,7 @@ void rpm_engine(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
  
- config_old= SPI.transfer(read_rpm_e);
- SPI.transfer(config_old & !(1<<6)); 
+ 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
  
@@ -234,8 +246,7 @@ void rpm_engine(void){
 void tps(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
- config_old= SPI.transfer(read_tps);
- SPI.transfer(config_old & !(1<<6)); 
+ 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
 }
@@ -245,8 +256,7 @@ void belt_temp(void){
 
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
- config_old= SPI.transfer(read_belt_temp);
- SPI.transfer(config_old & !(1<<6)); 
+ 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
 
@@ -256,8 +266,7 @@ void belt_temp(void){
 void pri_belt_dia(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
- config_old= SPI.transfer(read_pri_belt);
- SPI.transfer(config_old & !(1<<6)); 
+ 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
 }
@@ -266,8 +275,7 @@ void pri_belt_dia(void){
 void sec_belt_dia(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
- config_old= SPI.transfer(read_sec_belt);
- SPI.transfer(config_old & !(1<<6)); 
+ 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
 }

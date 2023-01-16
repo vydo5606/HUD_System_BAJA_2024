@@ -4,7 +4,7 @@
 #include "pins.h"
 //#include "DataSaver.h"
 
-Sensor sensors[NUM_OF_SENS] = {0};
+//Sensor sensors[NUM_OF_SENS] = {0};
 
 //Function headers
 //========================================================= 
@@ -167,7 +167,7 @@ void read_rpm1(int i){
 
 void read_rpm2(int i){
     read_rpm_sensor(i);
-    sensors[i].value = ((float)sensors[i].value)/20;
+    sensors[i].value = ((float)sensors[i].value)/20;// how to draw data, replace the i with #sensor
     Serial.print(sensors[i].name);Serial.print(": ");Serial.print(sensors[i].value);Serial.print(" ");Serial.println(sensors[i].units);
     Serial.print(sensors[i].name);Serial.print(" counter: ");Serial.println(sensors[i].counter);
     sensors[i].counter = 0;
