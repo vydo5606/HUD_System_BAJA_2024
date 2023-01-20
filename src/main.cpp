@@ -163,6 +163,7 @@ command(0x29);
 delay(10);
 command(0x39);
 }
+
 void loop(){
 // from Luke's sensors code
  void read_rpm_sensor(int);
@@ -179,19 +180,31 @@ void loop(){
  void isr_belt_start(void);
  void isr_belt_stop(void);
 
- void rpm_left(void);
+ 
   
  command(0x12);//turn on normal display, always on
  command(0x39);// idle mode on
+
+ //direction to read value
+ command(0x36);
+ data(0x00); //top to bottom
+ data(0x00); //left to right
+ data(0x00);//normal mode
+ data(0x00);//refresh top to bottom
+ data(0x00);//RGB
+ data(0x00);//refresh left to right
+
+ //define area of memory (columns) of the screen that MCU can access
+ command(0x2A);
  
  
- void rpm_left(void);
- void rpm_right(void);
+ void wheel_rpm(void);
  void rpm_engine(void);
  void tps(void);
  void belt_temp(void);
  void pri_belt_dia(void);
  void sec_belt_dia(void);
+ void belt_speed(void);
 
 
 
@@ -204,14 +217,17 @@ void loop(){
     SPI.begin();
 
 }*/
-
-//1 loop for rpm left
-void rpm_left(void){
+// define direction/ column and row address/memory write /memory read/ column and row address/
+// display on
+//0 loop for rpm wheel
+void wheel_rpm(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, LOW);
 
- 
- 
+ command(0x2C); // receive data
+ sensors[0].value;
+ command(0x2E); //read data
+
  
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
@@ -220,63 +236,89 @@ void rpm_left(void){
 
 }
 
-// 2 loop for rpm right
-void rpm_right(void){
+// 1 loop for rpm engine
+void rpm_engine(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, LOW);
  void read_rpm_sensor(int); //Luke's code for sensor
  void read_rpm2(int);
- 
+
+ command(0x2C); // receive data
+ sensors[1].value; //data for rpm engine
+ command(0x2E); //read data
+
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
 }
 
-//3 loop for rpm engine
-void rpm_engine(void){
- digitalWrite(CS, LOW);
- digitalWrite(RES, HIGH);
- 
- 
- digitalWrite(CS, HIGH);
- digitalWrite(RES, HIGH);
- 
-}
 
-//4 loop for tps sensor
+
+//2 loop for tps sensor
 void tps(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
- 
+
+ command(0x2C); // receive data
+ sensors[2].value; //data for tps
+ command(0x2E); //read data
+
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
 }
 
-//5 loop for belt's temperature
+//3 loop for belt's temperature
 void belt_temp(void){
 
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
+
+ command(0x2C); // receive data
+ sensors[3].value; //get value for temp sensor
+ command(0x2E); //read data
+ 
+
  
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
 
 }
 
-//6 loop for primary belt diameter
+//4 loop for primary belt diameter
 void pri_belt_dia(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
- 
+
+ command(0x2C); // receive data
+ sensors[4].value; //get value for primary belt diameter
+ command(0x2E); //read data
+
+
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
 }
 
-//7 loop for secondary belt diameter
+//5 loop for secondary belt diameter
 void sec_belt_dia(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
- 
+
+ command(0x2C); // receive data
+ sensors[5].value; //get value for secondary belt diameter
+ command(0x2E); //read data
+
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
 }
+//6 loop for belt speed
+void belt_speed(void){
+ digitalWrite(CS, LOW);
+ digitalWrite(RES, HIGH);
 
+ command(0x2C); // receive data
+ sensors[5].value; //get value for belt speed
+ command(0x2E); //read data
+ 
+ digitalWrite(CS, HIGH);
+ digitalWrite(RES, HIGH);
+ 
+}
