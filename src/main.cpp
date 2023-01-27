@@ -179,7 +179,7 @@ void loop(){
  void isr_engine_rpm(void);
  void isr_belt_start(void);
  void isr_belt_stop(void);
-
+void populate_sensor_info(void); //show all the sensor's value
  
   
  command(0x12);//turn on normal display, always on
@@ -187,12 +187,12 @@ void loop(){
 
  //direction to read value
  command(0x36);
- data(0x00); //top to bottom
- data(0x00); //left to right
- data(0x00);//normal mode
- data(0x00);//refresh top to bottom
- data(0x00);//RGB
- data(0x00);//refresh left to right
+ data(000000); //top to bottom,left to right,normal mode,refresh top to bottom,RGB,refresh left to right
+ /*data(0x0); //
+ data(0x0);//
+ data(0x0);//
+ data(0x0);//
+ data(0x0);//*/
 
  //define area of memory (columns) of the screen that MCU can access
  command(0x2A);
@@ -206,6 +206,10 @@ void loop(){
  void sec_belt_dia(void);
  void belt_speed(void);
 
+ //interface pixel format
+ command(0x3A);
+ data(01100110);// send the first parameter //262K of RGB interface
+ 
 
 
 }
@@ -225,8 +229,10 @@ void wheel_rpm(void){
  digitalWrite(RES, LOW);
 
  command(0x2C); // receive data
- sensors[0].value;
+ data(sensors[0].value); //wheel rpm
+ //make 
  command(0x2E); //read data
+ sensors[0].value;
 
  
  digitalWrite(CS, HIGH);
