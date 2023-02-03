@@ -188,11 +188,7 @@ void populate_sensor_info(void); //show all the sensor's value
  //direction to read value
  command(0x36);
  data(000000); //top to bottom,left to right,normal mode,refresh top to bottom,RGB,refresh left to right
- /*data(0x0); //
- data(0x0);//
- data(0x0);//
- data(0x0);//
- data(0x0);//*/
+
 
  //define area of memory (columns) of the screen that MCU can access
  command(0x2A);
@@ -208,19 +204,13 @@ void populate_sensor_info(void); //show all the sensor's value
 
  //interface pixel format
  command(0x3A);
- data(01100110);// send the first parameter //262K of RGB interface
+ data(0b01100110);// send the first parameter //262K of RGB interface 0b because it is a binary number
  
 
 
 }
 
-/*void Temp_Chip_SPI_init(uint8_t MOSI, uint8_t MISO,uint8_t SCLK){
-    SPI.setMOSI(MOSI);
-    SPI.setMISO(MISO);
-    SPI.setSCLK(SCLK);
-    SPI.begin();
 
-}*/
 // define direction/ column and row address/memory write /memory read/ column and row address/
 // display on
 //0 loop for rpm wheel
@@ -229,10 +219,9 @@ void wheel_rpm(void){
  digitalWrite(RES, LOW);
 
  command(0x2C); // receive data
- data(sensors[0].value); //wheel rpm
- //make 
+ data(sensors[0].value); //wheel rpm import data
  command(0x2E); //read data
- sensors[0].value;
+ 
 
  
  digitalWrite(CS, HIGH);
