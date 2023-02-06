@@ -179,15 +179,15 @@ void loop(){
  void isr_engine_rpm(void);
  void isr_belt_start(void);
  void isr_belt_stop(void);
-void populate_sensor_info(void); //show all the sensor's value
+ void populate_sensor_info(void); //show all the sensor's value
  
   
- command(0x12);//turn on normal display, always on
- command(0x39);// idle mode on
+ 
 
  //direction to read value
  command(0x36);
  data(000000); //top to bottom,left to right,normal mode,refresh top to bottom,RGB,refresh left to right
+
 
  void wheel_rpm(void);
  void rpm_engine(void);
@@ -197,6 +197,8 @@ void populate_sensor_info(void); //show all the sensor's value
  void sec_belt_dia(void);
  void belt_speed(void);
 
+ command(0x12);//turn on normal display, always on
+ command(0x39);// idle mode on
  //interface pixel format
  command(0x3A);
  data(0b01100110);// send the first parameter //262K of RGB interface 0b because it is a binary number
@@ -216,7 +218,10 @@ void populate_sensor_info(void); //show all the sensor's value
  digitalWrite(CS, LOW);
  digitalWrite(RES, LOW);
 
- 
+ command(0x2C); // receive data
+ data(sensors[0].value); //wheel rpm import data
+ command(0x2E); //read data
+
  command(0xF0); //columns 
  data(0x00);
  data(0x77); //77
@@ -225,9 +230,7 @@ void populate_sensor_info(void); //show all the sensor's value
  data(0x00);
  data(0x63); //99
 
- command(0x2C); // receive data
- data(sensors[0].value); //wheel rpm import data
- command(0x2E); //read data
+ 
  
 
  
@@ -245,6 +248,9 @@ void rpm_engine(void){
  void read_rpm_sensor(int); //Luke's code for sensor
  void read_rpm2(int);
 
+ command(0x2C); // receive data
+ data(sensors[1].value); //data for rpm engine
+ command(0x2E); //read data
  command(0xF0); //columns 
  data(0x78);//78
  data(0xF0); //240
@@ -253,9 +259,8 @@ void rpm_engine(void){
  data(0x00);//00
  data(0x63); //63
 
- command(0x2C); // receive data
- sensors[1].value; //data for rpm engine
- command(0x2E); //read data
+ 
+
 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
@@ -267,6 +272,10 @@ void rpm_engine(void){
 void tps(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
+ 
+ command(0x2C); // receive data
+ data(sensors[2].value); //data for tps
+ command(0x2E); //read data
 
  command(0xF0); //columns 
  data(0x00);
@@ -276,9 +285,7 @@ void tps(void){
  data(0xDC);//220
  data(0x140); //320
 
- command(0x2C); // receive data
- sensors[2].value; //data for tps
- command(0x2E); //read data
+ 
 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
@@ -290,6 +297,10 @@ void belt_temp(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
  
+ command(0x2C); // receive data
+ data(sensors[3].value); //get value for temp sensor
+ command(0x2E); //read data
+
  command(0xF0); //columns 
  data(0x50);//80
  data(0xA0); //160
@@ -298,9 +309,7 @@ void belt_temp(void){
  data(0xDC);//220
  data(0x140); //320
 
- command(0x2C); // receive data
- sensors[3].value; //get value for temp sensor
- command(0x2E); //read data
+ 
  
 
  
@@ -313,6 +322,10 @@ void belt_temp(void){
 void pri_belt_dia(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
+ 
+ command(0x2C); // receive data
+ data(sensors[4].value); //get value for primary belt diameter
+ command(0x2E); //read data
 
  command(0xF0); //columns 
  data(0x00);
@@ -322,9 +335,7 @@ void pri_belt_dia(void){
  data(0x64);//64
  data(0xDB); //219
 
- command(0x2C); // receive data
- sensors[4].value; //get value for primary belt diameter
- command(0x2E); //read data
+ 
 
 
  digitalWrite(CS, HIGH);
@@ -335,6 +346,10 @@ void pri_belt_dia(void){
 void sec_belt_dia(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
+ 
+ command(0x2C); // receive data
+ data(sensors[5].value); //get value for secondary belt diameter
+ command(0x2E); //read data
 
  command(0xF0); //columns 
  data(0x78);//78
@@ -344,9 +359,7 @@ void sec_belt_dia(void){
  data(0x64);//100
  data(0xDB); //219
 
- command(0x2C); // receive data
- sensors[5].value; //get value for secondary belt diameter
- command(0x2E); //read data
+ 
 
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);
@@ -356,6 +369,11 @@ void belt_speed(void){
  digitalWrite(CS, LOW);
  digitalWrite(RES, HIGH);
  
+
+ command(0x2C); // receive data
+ data(sensors[5].value); //get value for belt speed
+ command(0x2E); //read data
+
  command(0xF0); //columns 
  data(0xA1);//161
  data(0xF0); //240
@@ -363,10 +381,8 @@ void belt_speed(void){
  command(0x140); //row 
  data(0xDC);//220
  data(0x140); //320
-
- command(0x2C); // receive data
- sensors[5].value; //get value for belt speed
- command(0x2E); //read data
+ 
+ 
  
  digitalWrite(CS, HIGH);
  digitalWrite(RES, HIGH);

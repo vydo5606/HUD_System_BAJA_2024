@@ -54,7 +54,7 @@ void populate_sensor_info(void){
         .enable = true
     };
 
-     sensors[2] = Sensor{
+    sensors[2] = Sensor{
         .name = "TPS",
         .units = "%",
         .pin = pins::tps,
