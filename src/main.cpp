@@ -166,6 +166,11 @@ command(0x39);
 
 void loop(){
 // from Luke's sensors code
+ command(0x12);
+ data(0x78);
+ data(0xF0);
+ command(0x2E);
+ Serial.print("Hello World!");
  void read_rpm_sensor(int);
  void read_rpm1(int);
  void read_rpm2(int);
@@ -182,8 +187,6 @@ void loop(){
  void populate_sensor_info(void); //show all the sensor's value
  
   
- 
-
  //direction to read value
  command(0x36);
  data(000000); //top to bottom,left to right,normal mode,refresh top to bottom,RGB,refresh left to right

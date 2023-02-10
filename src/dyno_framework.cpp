@@ -1,10 +1,10 @@
 #include "Arduino.h"
 #include "dyno_framework.h"
 #include "sensors.h"
-#include "DataSaver.h"
+//#include "DataSaver.h"
 #include "pins.h"
 
-DataSaver logger;
+//DataSaver logger;
 
 void init_dyno_framework(void){
 
@@ -24,7 +24,7 @@ void poll_sensors(){
         
         else if(abs(now - sensors[i].start_time) >= sensors[i].sample_period){
             sensors[i].read_value(i);
-            logger.cache_sensor_value(i); 
+            //logger.cache_sensor_value(i); 
         }
         else if(abs(now - sensors[i].start_time) > 100000){
             Serial.println("Error program timed out sensors");
