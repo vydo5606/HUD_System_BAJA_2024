@@ -19,7 +19,7 @@
 #define RES 7   //pin for reset signal
 #define IM0 4    // IM0=0, IM1=1 
 #define IM1 5   //4 line 8 bit serial mode
-
+int reset=0;
    
 
 //SPISettings settings = SPISettings(5000000, MSBFIRST, SPI_MODE1);
@@ -75,7 +75,10 @@ d = d << 1; //shift byte value over by one bit
  digitalWrite(CS, HIGH); //disabling controller
 }
 
+// millis
 
+unsigned long starttime1=0;// variable to store the start time
+unsigned long target=1000; //how often the code should update
 
 void setup(){
 //intitalizing pinMode
@@ -87,7 +90,7 @@ pinMode(RES, OUTPUT);
 pinMode(RES, HIGH);
 pinMode(IM1, OUTPUT);
 pinMode(SS, INPUT);
-
+Serial.begin(9600);
 
 //Factory initialization
 command(0x28);//Turn off display
@@ -166,11 +169,15 @@ command(0x39);
 
 void loop(){
 // from Luke's sensors code
+
+
  command(0x12);
  data(0x78);
  data(0xF0);
  command(0x2E);
- Serial.print("Hello World!");
+ 
+ 
+
  void read_rpm_sensor(int);
  void read_rpm1(int);
  void read_rpm2(int);
@@ -204,8 +211,25 @@ void loop(){
  command(0x39);// idle mode on
  //interface pixel format
  command(0x3A);
- data(0b01100110);// send the first parameter //262K of RGB interface 0b because it is a binary number
+ data(0b01100110);// send the f irst parameter //262K of RGB interface 0b because it is a binary number
  
+ unsigned long currenttime1=millis();// save the time after 
+
+ if ((currenttime1-starttime1) >= target){
+       //starttime1=currenttime1-starttime1;
+     Serial.print("Start time 1 ");Serial.println(starttime1);
+    Serial.print("Current time 1");Serial.println(currenttime1);
+    Serial.print("Duration ");Serial.println(currenttime1-starttime1);
+    void wheel_rpm(void);
+    void rpm_engine(void);
+    void tps(void);
+    void belt_temp(void);
+    void pri_belt_dia(void);
+    void sec_belt_dia(void);
+    void belt_speed(void);
+    starttime1=millis();
+
+    }
 
 
 }
@@ -216,6 +240,9 @@ void loop(){
 //Google to know the hex number
 //240 columns and 320 lines
 
+void update(void){
+
+}
 //0 loop for rpm wheel
  void wheel_rpm(void){
  digitalWrite(CS, LOW);
