@@ -19,59 +19,59 @@
 #define RES 7   //pin for reset signal
 #define IM0 4    // IM0=0, IM1=1 
 #define IM1 5   //4 line 8 bit serial mode
-int reset=0;
    
 
 //SPISettings settings = SPISettings(5000000, MSBFIRST, SPI_MODE1);
 
 
-void command(unsigned int d){
-unsigned char i;
-unsigned char mask = 0x80;
-digitalWrite(DC, LOW); //Setting Data/command pin to command 
-digitalWrite(CS, LOW); //Enabling controller
-//For loop to pass data one bit at a time 
-for(i=0;i<8;i++)
+void command(unsigned int d)
 {
-digitalWrite(SCLK, LOW); //Setting clock low
-//Determine if 1 or zero
-if((d & mask) >> 7 == 1)
-{
-digitalWrite(MOSI, HIGH); //Sending bit as 1 }
-}
-else
- {
-  digitalWrite(MOSI, LOW); //Sending bit as 0
- }
-
-digitalWrite(SCLK, HIGH); //Data clocked in on rising edge
-d = d << 1; //shift byte value over by one bit
-}
-digitalWrite(CS, HIGH); //disabling controller
+    unsigned char i;
+    unsigned char mask = 0x80;
+    digitalWrite(DC, LOW); //Setting Data/command pin to command 
+    digitalWrite(CS, LOW); //Enabling controller
+    //For loop to pass data one bit at a time 
+    for(i=0;i<8;i++)
+    {
+        digitalWrite(SCLK, LOW); //Setting clock low
+        //Determine if 1 or zero
+        if((d & mask) >> 7 == 1)
+         {
+            digitalWrite(MOSI,HIGH);
+         }
+        else
+        {
+            digitalWrite(MOSI,LOW);
+        }
+        digitalWrite(SCLK, HIGH); //Data clocked in on rising edge
+        d = d << 1; //shift byte value over by one bit
+    }
+    digitalWrite(CS, HIGH); //disabling controller
 }
 /*******************************************************************************/
-void data(unsigned int d){
-unsigned char i;
-unsigned char mask = 0x80;
+void data(unsigned int d)
+{
+    unsigned char i;
+    unsigned char mask = 0x80;
 
-digitalWrite(DC, HIGH); //Setting Data/command pin to data 
-digitalWrite(CS, LOW); //Enabling controller
-//For loop to pass data one bit at a time in each byte 
-for(i=0;i<8;i++)
-{
-digitalWrite(SCLK, LOW); //Setting clock low
-//Determine if 1 or 0
-if((d & mask) >> 7 == 1)
-{
-digitalWrite(MOSI, HIGH); //Sending bit as 1 }
-}
-else 
- {
-  digitalWrite(MOSI, LOW); //Sending bit as 0
- }
-digitalWrite(SCLK, HIGH); //Data clocked in on rising edge 
-d = d << 1; //shift byte value over by one bit
-}
+    digitalWrite(DC, HIGH); //Setting Data/command pin to data 
+    digitalWrite(CS, LOW); //Enabling controller
+    //For loop to pass data one bit at a time in each byte 
+    for(i=0;i<8;i++)
+    {
+        digitalWrite(SCLK, LOW); //Setting clock low
+        //Determine if 1 or 0
+        if((d & mask) >> 7 == 1)
+        {
+            digitalWrite(MOSI, HIGH); //Sending bit as 1 }
+        }
+        else 
+        {
+            digitalWrite(MOSI, LOW); //Sending bit as 0
+        }
+    digitalWrite(SCLK, HIGH); //Data clocked in on rising edge 
+    d = d << 1; //shift byte value over by one bit
+    }
  digitalWrite(CS, HIGH); //disabling controller
 }
 
@@ -170,14 +170,6 @@ command(0x39);
 void loop(){
 // from Luke's sensors code
 
-
- command(0x12);
- data(0x78);
- data(0xF0);
- command(0x2E);
- 
- 
-
  void read_rpm_sensor(int);
  void read_rpm1(int);
  void read_rpm2(int);
@@ -197,8 +189,6 @@ void loop(){
  //direction to read value
  command(0x36);
  data(000000); //top to bottom,left to right,normal mode,refresh top to bottom,RGB,refresh left to right
-
-
  void wheel_rpm(void);
  void rpm_engine(void);
  void tps(void);
@@ -212,14 +202,15 @@ void loop(){
  //interface pixel format
  command(0x3A);
  data(0b01100110);// send the f irst parameter //262K of RGB interface 0b because it is a binary number
- 
+command(0x29);// display the info
+
  unsigned long currenttime1=millis();// save the time after 
 
  if ((currenttime1-starttime1) >= target){
        //starttime1=currenttime1-starttime1;
-     Serial.print("Start time 1 ");Serial.println(starttime1);
-    Serial.print("Current time 1");Serial.println(currenttime1);
-    Serial.print("Duration ");Serial.println(currenttime1-starttime1);
+     Serial.print("Start time 1 ");Serial.print("\t");Serial.println(starttime1);
+    //Serial.print("Current time 1");Serial.println(currenttime1);
+   // Serial.print("Duration ");Serial.print("\t");Serial.println(currenttime1-starttime1);
     void wheel_rpm(void);
     void rpm_engine(void);
     void tps(void);
@@ -245,20 +236,22 @@ void update(void){
 }
 //0 loop for rpm wheel
  void wheel_rpm(void){
+
  digitalWrite(CS, LOW);
  digitalWrite(RES, LOW);
 
  command(0x2C); // receive data
- data(sensors[0].value); //wheel rpm import data
+ data(sensors[0].min_reading); //wheel rpm import data
  command(0x2E); //read data
-
+ data(sensors[0].min_reading);
  command(0xF0); //columns 
  data(0x00);
  data(0x77); //77
- 
  command(0x140); //row 
  data(0x00);
  data(0x63); //99
+  command(0x29);
+
 
  
  
