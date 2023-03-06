@@ -1,14 +1,13 @@
 #include <Arduino.h>
 #include <SPI.h>
 #include<Arduino_GFX.h>
-#include <Adafruit_ST7789.h> // Hardware-specific library for ST7789
+#include <Adafruit_ST7789.h> 
 #include <avr/interrupt.h>
 #include <stdint.h>
 
 #include "dyno_framework.h"
 #include "sensors.h"
 #include "pins.h"
-//#include "DataSaver.h"
 
 
 #define MISO_P 12 //sending data
@@ -22,7 +21,9 @@
 #define IM1_P 5   //4 line 8 bit serial mode
    
 
-//SPISettings settings = SPISettings(5000000, MSBFIRST, SPI_MODE1);
+
+
+SPISettings settings = SPISettings(5000000, MSBFIRST, SPI_MODE1);//setting
 
 
 void command(unsigned int d)
@@ -111,124 +112,126 @@ int SPI_chip_read(uint16_t);
 void setup()
 {
 //intitalizing pinMode
-pinMode(13, OUTPUT);
- pinMode(MOSI_P, OUTPUT);
- pinMode(SCK_P, OUTPUT);
- pinMode(DC_P, OUTPUT);
- pinMode(CS_P, OUTPUT);
- pinMode(RES_P, OUTPUT);
- pinMode(RES_P, HIGH);
- pinMode(IM1_P, OUTPUT);
- pinMode(SS_P, INPUT);
- Serial.begin(9600);
+    pinMode(13, OUTPUT);
+    pinMode(MOSI_P, OUTPUT);
+    pinMode(SCK_P, OUTPUT);
+    pinMode(DC_P, OUTPUT);
+    pinMode(CS_P, OUTPUT);
+    pinMode(RES_P, OUTPUT);
+    pinMode(RES_P, HIGH);
+    pinMode(IM1_P, OUTPUT);
+    pinMode(SS_P, INPUT);
+    Serial.begin(9600);
+    SPI.begin(); 
 
-  SPI_init(MOSI_P, MISO_P,SCK_P);
-  config_chip();
-
- //Factory initialization
- command(TURN_OFF_DIS);//Turn off display
- command(EXIT_SLEEP);//Exit sleep mode
- command(MEMO_ACCESS);
- data(0x88); //MADCTL: memory data access control Old: 0x88
- command(PIXEL_FORMAT);
- data(0x66); //COLMOD: Interface Pixel format (18-bits per pixel @ 262K colors)
- command(PORCH_SET);
- data(0x0C);
- data(0x0C);
- data(0x00);
- data(0x33);
- data(0x33); //PORCTRK: Porch setting
- command(GATE_CTRL);
- data(0x35); //GCTRL: Gate Control
- command(VCOM_SET);
- data(0x2B); //VCOMS: VCOM setting
- command(LCM_CONT);
- data(0x2C); //LCMCTRL: LCM Control
- command(VDV_VRH);
- data(0x01);
- data(0xFF); //VDVVRHEN: VDV and VRH Command Enable
- command(VRH_SET);
- data(0x11); //VRHS: VRH set
- command(VDV_SET);
- data(0x20); //VDVS: VDV Set
- command(FRAME_CTRL);
- data(0x0F); //FRCTRL2: Frame Rate control in normal mode 
- command(POWER_CTRL);
- data(0xA4);
- data(0xA1);//PWCTRL1: Power Control 1
- command(POS_VOL_GAM_CTRL);
- data(0xD0);
- data(0x00);
- data(0x05);
- data(0x0E);
- data(0x15);
- data(0x0D);
- data(0x37);
- data(0x43);
- data(0x47);
- data(0x09);
- data(0x15);
- data(0x12);
- data(0x16);
- data(0x19); //PVGAMCTRL: Positive Voltage Gamma control
- command(NEG_VOL_GAM_CTRL);
- data(0xD0);
- data(0x00);
- data(0x05);
- data(0x0D);
- data(0x0C);
- data(0x06);
- data(0x2D);
- data(0x44);
- data(0x40);
- data(0x0E);
- data(0x1C);
- data(0x18);
- data(0x16);
- data(0x19); //NVGAMCTRL: Negative Voltage Gamma Control
- command(X_ADDRESS);
- data(0x00);
- data(0x00);
- data(0x00);
- data(0xEF); //X address set
- command(Y_ADDRESS);
- data(0x00);
- data(0x00);
- data(0x01);
- data(0x3F); //Y address set
- command(0x29);  
- delay(10);
- command(0x39);
+    SPI_init(MOSI_P, MISO_P,SCK_P);
+    config_chip();
+    
+    //Factory initialization
+    command(TURN_OFF_DIS);//Turn off display
+    command(EXIT_SLEEP);//Exit sleep mode
+    command(MEMO_ACCESS);
+    data(0x88); //MADCTL: memory data access control Old: 0x88
+    command(PIXEL_FORMAT);
+    data(0x66); //COLMOD: Interface Pixel format (18-bits per pixel @ 262K colors)
+    command(PORCH_SET);
+    data(0x0C);
+    data(0x0C);
+    data(0x00);
+    data(0x33);
+    data(0x33); //PORCTRK: Porch setting
+    command(GATE_CTRL);
+    data(0x35); //GCTRL: Gate Control
+    command(VCOM_SET);
+    data(0x2B); //VCOMS: VCOM setting
+    command(LCM_CONT);
+    data(0x2C); //LCMCTRL: LCM Control
+    command(VDV_VRH);
+    data(0x01);
+    data(0xFF); //VDVVRHEN: VDV and VRH Command Enable
+    command(VRH_SET);
+    data(0x11); //VRHS: VRH set
+    command(VDV_SET);
+    data(0x20); //VDVS: VDV Set
+    command(FRAME_CTRL);
+    data(0x0F); //FRCTRL2: Frame Rate control in normal mode 
+    command(POWER_CTRL);
+    data(0xA4);
+    data(0xA1);//PWCTRL1: Power Control 1
+    command(POS_VOL_GAM_CTRL);
+    data(0xD0);
+    data(0x00);
+    data(0x05);
+    data(0x0E);
+    data(0x15);
+    data(0x0D);
+    data(0x37);
+    data(0x43);
+    data(0x47);
+    data(0x09);
+    data(0x15);
+    data(0x12);
+    data(0x16);
+    data(0x19); //PVGAMCTRL: Positive Voltage Gamma control
+    command(NEG_VOL_GAM_CTRL);
+    data(0xD0);
+    data(0x00);
+    data(0x05);
+    data(0x0D);
+    data(0x0C);
+    data(0x06);
+    data(0x2D);
+    data(0x44);
+    data(0x40);
+    data(0x0E);
+    data(0x1C);
+    data(0x18);
+    data(0x16);
+    data(0x19); //NVGAMCTRL: Negative Voltage Gamma Control
+    command(X_ADDRESS);
+    data(0x00);
+    data(0x00);
+    data(0x00);
+    data(0xEF); //X address set
+    command(Y_ADDRESS);
+    data(0x00);
+    data(0x00);
+    data(0x01);
+    data(0x3F); //Y address set
+    command(0x29);  
+    delay(10);
+    command(0x39);
 }      
 
 void loop()
 {
-  digitalWrite(13, HIGH);
- //direction to read value
- command(MEMO_ACCESS);
- data(000000); //top to bottom,left to right,
- //normal mode,refresh top to bottom,RGB,refresh left to right
- void wheel_rpm();
- void rpm_engine();
- void tps();
- void belt_temp();
- void pri_belt_dia();
- void sec_belt_dia();
- void belt_speed();
+    digitalWrite(13, HIGH);
+    //direction to read value
+    command(MEMO_ACCESS);
+    data(000000); //top to bottom,left to right,
+    //normal mode,refresh top to bottom,RGB,refresh left to right
+    /*void wheel_rpm();
+    void rpm_engine();
+    void tps();
+    void belt_temp();
+    void pri_belt_dia();
+    void sec_belt_dia();
+    void belt_speed();*/
 
- command(TURN_ON_DIS);
- command(IDLE_ON);
- command(PIXEL_FORMAT);
- data(0b01100110);// send the f irst parameter 
+    command(NORMAL_DIS_ON);
+    command(TURN_ON_DIS);
+    command(IDLE_ON);
+    command(PIXEL_FORMAT);
+    data(0b01100110);// send the first parameter 
     //262K of RGB interface 0b because it is a binary number
- command(NORMAL_DIS_ON);
+    void test();
 
- unsigned long currenttime1=millis();// save the time after 
+    unsigned long currenttime1=millis();// save the time after 
 
  if ((currenttime1-starttime1) >= target)
  {
       
-     Serial.print("Start time 1 ");Serial.print("\t");Serial.println(starttime1);
+     Serial.print("Start time ");Serial.print("\t");Serial.println(starttime1);
         void wheel_rpm();
         void rpm_engine();
         void tps();
@@ -238,10 +241,9 @@ void loop()
         void belt_speed();
         starttime1=millis();
     }
-    void test();
- command(DISPLAY_ON);
- digitalWrite(CS_P, HIGH);
- digitalWrite(RES_P, HIGH);
+    command(DISPLAY_ON);
+    digitalWrite(CS_P, HIGH);
+    digitalWrite(RES_P, HIGH);
 
 }
 
@@ -272,180 +274,22 @@ int SPI_Chip_Read(uint16_t address)
     return value;
 }
 
- void test(void)
+void test(void)
  {
-  digitalWrite(CS_P,LOW);
-  digitalWrite(RES_P,LOW);
-  config_old=SPI.transfer(5);
-  command(COL_ADD); //columns 
- data(0x00);
- data(0x77); //77
- command(ROW_ADD); //row 
- data(0x00);
- data(0x63); //99
- command(TURN_ON_DIS);
- }
- //0 loop for rpm wheel
- void wheel_rpm(void)
- {
-
- digitalWrite(CS_P, LOW);
- digitalWrite(RES_P, LOW);
-
- command(MEMO_WRI); //read data
- data(sensors[0].min_reading);
- command(COL_ADD); //columns 
- data(0x00);
- data(0x77); //77
- command(ROW_ADD); //row 
- data(0x00);
- data(0x63); //99
- command(TURN_ON_DIS);
-
+    digitalWrite(RES_P,LOW);
+    SPI.beginTransaction(settings);
+    digitalWrite(CS_P,LOW);
+    SPI.transfer(5);
+    digitalWrite(CS_P, LOW);
+   /*command(COL_ADD); //columns 
+    data(0x00);
+    data(0x77); //77
+    command(ROW_ADD); //row 
+    data(0x00);
+    data(0x63); //99*/
+    command(TURN_ON_DIS);
+    SPI.endTransaction();
+    //config_old=SPI.transfer('5');
+   
 }
-
-// 1 loop for rpm engine
-void rpm_engine(void)
-{
- digitalWrite(CS_P, LOW);
- digitalWrite(RES_P, LOW);
- void read_rpm_sensor(int); //Luke's code for sensor
- void read_rpm2(int);
-
- command(MEMO_WRI); // receive data
- data(sensors[1].value); //data for rpm engine
- command(COL_ADD); //columns 
- data(0x78);//78
- data(0xF0); //240
  
- command(ROW_ADD); //row 
- data(0x00);//00
- data(0x63); //63
- command(TURN_ON_DIS);
-
- 
-
-
- 
-}
-
-
-
-//2 loop for tps sensor
-void tps(void)
-{
- digitalWrite(CS_P, LOW);
- digitalWrite(RES_P, HIGH);
- 
- command(MEMO_WRI); // receive data
- data(sensors[2].value); //data for tps
-
- command(COL_ADD); //columns 
- data(0x00);
- data(0x4F); //77
- 
- command(ROW_ADD); //row 
- data(0xDC);//220
- data(0x140); //320
- command(TURN_ON_DIS);
-
- 
-
- 
-}
-
-//3 loop for belt's temperature
-void belt_temp(void)
-{
-
- digitalWrite(CS_P, LOW);
- digitalWrite(RES_P, HIGH);
- 
- command(MEMO_WRI); // receive data
- data(sensors[3].value); //get value for temp sensor
-
- command(COL_ADD); //columns 
- data(0x50);//80
- data(0xA0); //160
- 
- command(ROW_ADD); //row 
- data(0xDC);//220
- data(0x140); //320
- command(TURN_ON_DIS);
-
- 
- 
-
- 
- 
-
-}
-
-//4 loop for primary belt diameter
-void pri_belt_dia(void)
-{
- digitalWrite(CS_P, LOW);
- digitalWrite(RES_P, HIGH);
- 
- command(MEMO_WRI); // receive data
- data(sensors[4].value); //get value for primary belt diameter
-
- command(COL_ADD); //columns 
- data(0x00);
- data(0x77); //77
- 
- command(ROW_ADD); //row 
- data(0x64);//64
- data(0xDB); //219
-
- command(TURN_ON_DIS);
-
-
-
- 
-}
-
-//5 loop for secondary belt diameter
-void sec_belt_dia(void)
-{
- digitalWrite(CS_P, LOW);
- digitalWrite(RES_P, HIGH);
- 
- command(MEMO_WRI); // receive data
- data(sensors[5].value); //get value for secondary belt diameter
-
- command(COL_ADD); //columns 
- data(0x78);//78
- data(0xF0); //240
- 
- command(ROW_ADD); //row 
- data(0x64);//100
- data(0xDB); //219
- command(TURN_ON_DIS);
-
- 
-
- 
-}
-//6 loop for belt speed
-void belt_speed(void)
- {
- digitalWrite(CS_P, LOW);
- digitalWrite(RES_P, HIGH);
- 
-
- command(MEMO_WRI); // receive data
- data(sensors[5].value); //get value for belt speed
-
- command(COL_ADD); //columns 
- data(0xA1);//161
- data(0xF0); //240
- 
- command(ROW_ADD); //row 
- data(0xDC);//220
- data(0x140); //320
- command(TURN_ON_DIS);
-
- 
- 
-}
