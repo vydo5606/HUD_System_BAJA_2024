@@ -109,6 +109,9 @@ unsigned long target=1000; //how often the code should update
 void SPI_init(uint8_t, uint8_t, uint8_t);
 void config_chip(void);
 int SPI_chip_read(uint16_t);
+
+Adafruit_ST7789 tft= Adafruit_ST7789(CS_P, DC_P, RES_P);
+
 void setup()
 {
 //intitalizing pinMode
@@ -121,11 +124,6 @@ void setup()
     pinMode(RES_P, HIGH);
     pinMode(IM1_P, OUTPUT);
     pinMode(SS_P, INPUT);
-    Serial.begin(9600);
-    SPI.begin(); 
-
-    SPI_init(MOSI_P, MISO_P,SCK_P);
-    config_chip();
     
     //Factory initialization
     command(TURN_OFF_DIS);//Turn off display
@@ -201,30 +199,36 @@ void setup()
     command(0x29);  
     delay(10);
     command(0x39);
+    //
+    Serial.begin(9600);
+    SPI.begin(); 
+    SPI_init(MOSI_P, MISO_P,SCK_P);
+    config_chip();
+    
 }      
 
 void loop()
 {
-    digitalWrite(13, HIGH);
+    digitalWrite(13, HIGH);//check
     //direction to read value
     command(MEMO_ACCESS);
     data(000000); //top to bottom,left to right,
-    //normal mode,refresh top to bottom,RGB,refresh left to right
-    /*void wheel_rpm();
+    void wheel_rpm();
     void rpm_engine();
     void tps();
     void belt_temp();
     void pri_belt_dia();
     void sec_belt_dia();
-    void belt_speed();*/
+    void belt_speed();
 
-    command(NORMAL_DIS_ON);
+    command(NORMAL_DIS_ON);    //normal mode,refresh top to bottom,RGB,refresh left to right
     command(TURN_ON_DIS);
     command(IDLE_ON);
     command(PIXEL_FORMAT);
     data(0b01100110);// send the first parameter 
     //262K of RGB interface 0b because it is a binary number
     void test();
+    
 
     unsigned long currenttime1=millis();// save the time after 
 
@@ -241,16 +245,10 @@ void loop()
         void belt_speed();
         starttime1=millis();
     }
-    command(DISPLAY_ON);
-    digitalWrite(CS_P, HIGH);
-    digitalWrite(RES_P, HIGH);
 
 }
 
 
-// define direction/ column and row address/memory write /memory read/ column and row address/
-// display on
-//240 columns and 320 lines
 void SPI_init(uint8_t MOSI, uint8_t MISO, uint8_t SCK)
 {
     SPI.setMOSI(MOSI);
@@ -273,23 +271,60 @@ int SPI_Chip_Read(uint16_t address)
     uint16_t value =SPI.transfer(0);
     return value;
 }
+// send a single pixel(ChatGPT)
+void sendpixel(int x, int y, uint16_t color){
+    command(COL_ADD);
+    data(x>>8);
+    data(x & 0xFF);
+    data(x>>8);
+    data(x & 0xFF);
 
+    command(ROW_ADD);
+    data(y>>8);
+    data(y & 0xFF);
+    data(y>>8);
+    data(y & 0xFF);
+
+    command(MEMO_WRI);
+    data(color >> 8);
+    data(color & 0xFF);
+}
+
+//Help function to generate a color based on coordinates(ChatGPT)
+//Modify to have specific color for each data
+uint16_t getColor(int x, int y){
+uint8_t r=x;
+uint8_t g=y;
+uint8_t b=0;
+return ((r>>3) << 11) | ((g>2) <<5) |(b>>3);
+
+}
 void test(void)
  {
     digitalWrite(RES_P,LOW);
     SPI.beginTransaction(settings);
     digitalWrite(CS_P,LOW);
-    SPI.transfer(5);
-    digitalWrite(CS_P, LOW);
-   /*command(COL_ADD); //columns 
+    command(COL_ADD); //columns 
     data(0x00);
     data(0x77); //77
     command(ROW_ADD); //row 
     data(0x00);
-    data(0x63); //99*/
-    command(TURN_ON_DIS);
+    data(0x63); //99
+    command(MEMO_WRI);
+   // SPI.transfer(MEMO_WRI);
+    SPI.transfer16(0xF800);
+    //digitalWrite(CS_P, HIGH);
     SPI.endTransaction();
-    //config_old=SPI.transfer('5');
+    command(DISPLAY_ON);
+
    
 }
  
+/*for (int i=0; i<128;i++){
+    for (int j=0; j<128;j++){
+        uint16_t color=getColor(i,j);
+        sendpixel(i,j,color);
+        
+    }
+}
+*/
