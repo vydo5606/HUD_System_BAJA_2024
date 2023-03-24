@@ -23,10 +23,51 @@
 
 
 
-SPISettings settings = SPISettings(5000000, MSBFIRST, SPI_MODE1);//setting
+SPISettings settings = SPISettings(1000000, MSBFIRST, SPI_MODE1);//setting
+
+void sendData(uint8_t data)
+{
+            Serial.println("111");
+
+    digitalWrite(CS_P,LOW);
+    digitalWrite(DC_P, HIGH);
+            Serial.println("222");
+
+    SPI.beginTransaction(settings);
+            Serial.println("333.555");
+
+    SPI.transfer(data);
+            Serial.println("333");
+
+    digitalWrite(CS_P, HIGH);
+            Serial.println("444");
+
+    SPI.endTransaction();
+        Serial.println("sendData");
+
+ }
+
+void sendCommand(uint8_t cmd)
+{
+        Serial.println("f111");
+
+    digitalWrite(CS_P, LOW);
+    digitalWrite(DC_P, LOW); //Setting Data/command pin to command 
+            Serial.println("f222");
+
+                Serial.println("f333");
+    SPI.beginTransaction(settings);
+
+    uint8_t shit = SPI.transfer(cmd);
+                Serial.println("f444");
+
+    digitalWrite(CS_P, HIGH);
+    Serial.println("sendCommand");
+    SPI.endTransaction();
+}
 
 
-void command(unsigned int d)
+/*void command(unsigned int d)
 {
     unsigned char i;
     unsigned char mask = 0x80;
@@ -50,7 +91,6 @@ void command(unsigned int d)
     }
     digitalWrite(CS_P, HIGH); //disabling controller
 }
-/*******************************************************************************/
 void data(unsigned int d)
 {
     unsigned char i;
@@ -75,7 +115,7 @@ void data(unsigned int d)
     d = d << 1; //shift byte value over by one bit
     }
  digitalWrite(CS_P, HIGH); //disabling controller
-}
+}*/
 const uint32_t NORMAL_DIS_ON=0X13;
 const uint32_t IDLE_ON=0X39;
 const uint32_t DISPLAY_ON=0X29;
@@ -102,6 +142,38 @@ const uint32_t MEMO_REA=0x2E;
 const uint32_t COL_ADD=0xF0;
 const uint32_t ROW_ADD=0x2B;
 uint16_t config_old;
+
+
+void sendPixel(int x, int y, uint16_t color)
+{
+    sendCommand(COL_ADD);
+    sendData(x>>8);
+    sendData(x & 0xFF);
+    sendData(x>>8);
+    sendData(x & 0xFF);
+
+    sendCommand(ROW_ADD);
+    sendData(y>>8);
+    sendData(y & 0xFF);
+    sendData(y>>8);
+    sendData(y & 0xFF);
+
+    sendCommand(MEMO_WRI);
+    sendData(color >> 8);
+    sendData(color & 0xFF);
+}
+
+//Help function to generate a color based on coordinates(ChatGPT)
+//Modify to have specific color for each data
+uint16_t getColor(int x, int y)
+{
+    uint8_t r=x;
+    uint8_t g=y;
+    uint8_t b=0;
+    return ((r>>3) << 11) | ((g>2) <<5) |(b>>3);
+
+}
+
 // millis
 
 unsigned long starttime1=0;// variable to store the start time
@@ -110,127 +182,132 @@ void SPI_init(uint8_t, uint8_t, uint8_t);
 void config_chip(void);
 int SPI_chip_read(uint16_t);
 
-Adafruit_ST7789 tft= Adafruit_ST7789(CS_P, DC_P, RES_P);
+// Adafruit_ST7789 tft= Adafruit_ST7789(CS_P, DC_P, RES_P);
 
 void setup()
 {
+     Serial.begin(9600);
+        Serial.println("hh");
+
+    SPI.begin(); 
+        Serial.println("b");
 //intitalizing pinMode
-    pinMode(13, OUTPUT);
+    // pinMode(13, OUTPUT);
     pinMode(MOSI_P, OUTPUT);
     pinMode(SCK_P, OUTPUT);
     pinMode(DC_P, OUTPUT);
     pinMode(CS_P, OUTPUT);
+    digitalWrite(CS_P, HIGH);
     pinMode(RES_P, OUTPUT);
-    pinMode(RES_P, HIGH);
     pinMode(IM1_P, OUTPUT);
     pinMode(SS_P, INPUT);
-    
+            Serial.println("ferdf");
+
     //Factory initialization
-    command(TURN_OFF_DIS);//Turn off display
-    command(EXIT_SLEEP);//Exit sleep mode
-    command(MEMO_ACCESS);
-    data(0x88); //MADCTL: memory data access control Old: 0x88
-    command(PIXEL_FORMAT);
-    data(0x66); //COLMOD: Interface Pixel format (18-bits per pixel @ 262K colors)
-    command(PORCH_SET);
-    data(0x0C);
-    data(0x0C);
-    data(0x00);
-    data(0x33);
-    data(0x33); //PORCTRK: Porch setting
-    command(GATE_CTRL);
-    data(0x35); //GCTRL: Gate Control
-    command(VCOM_SET);
-    data(0x2B); //VCOMS: VCOM setting
-    command(LCM_CONT);
-    data(0x2C); //LCMCTRL: LCM Control
-    command(VDV_VRH);
-    data(0x01);
-    data(0xFF); //VDVVRHEN: VDV and VRH Command Enable
-    command(VRH_SET);
-    data(0x11); //VRHS: VRH set
-    command(VDV_SET);
-    data(0x20); //VDVS: VDV Set
-    command(FRAME_CTRL);
-    data(0x0F); //FRCTRL2: Frame Rate control in normal mode 
-    command(POWER_CTRL);
-    data(0xA4);
-    data(0xA1);//PWCTRL1: Power Control 1
-    command(POS_VOL_GAM_CTRL);
-    data(0xD0);
-    data(0x00);
-    data(0x05);
-    data(0x0E);
-    data(0x15);
-    data(0x0D);
-    data(0x37);
-    data(0x43);
-    data(0x47);
-    data(0x09);
-    data(0x15);
-    data(0x12);
-    data(0x16);
-    data(0x19); //PVGAMCTRL: Positive Voltage Gamma control
-    command(NEG_VOL_GAM_CTRL);
-    data(0xD0);
-    data(0x00);
-    data(0x05);
-    data(0x0D);
-    data(0x0C);
-    data(0x06);
-    data(0x2D);
-    data(0x44);
-    data(0x40);
-    data(0x0E);
-    data(0x1C);
-    data(0x18);
-    data(0x16);
-    data(0x19); //NVGAMCTRL: Negative Voltage Gamma Control
-    command(X_ADDRESS);
-    data(0x00);
-    data(0x00);
-    data(0x00);
-    data(0xEF); //X address set
-    command(Y_ADDRESS);
-    data(0x00);
-    data(0x00);
-    data(0x01);
-    data(0x3F); //Y address set
-    command(0x29);  
+    sendCommand(TURN_OFF_DIS);//Turn off display
+    sendCommand(EXIT_SLEEP);//Exit sleep mode
+    sendCommand(MEMO_ACCESS);
+                Serial.println("oiup");
+
+    sendData(0x88); //MADCTL: memory sendData access control Old: 0x88
+    sendCommand(PIXEL_FORMAT);
+    sendData(0x66); //COLMOD: Interface Pixel format (18-bits per pixel @ 262K colors)
+    sendCommand(PORCH_SET);
+    sendData(0x0C);
+    sendData(0x0C);
+    sendData(0x00);
+    sendData(0x33);
+    sendData(0x33); //PORCTRK: Porch setting
+    sendCommand(GATE_CTRL);
+    sendData(0x35); //GCTRL: Gate Control
+    sendCommand(VCOM_SET);
+    sendData(0x2B); //VCOMS: VCOM setting
+    sendCommand(LCM_CONT);
+    sendData(0x2C); //LCMCTRL: LCM Control
+    sendCommand(VDV_VRH);
+    sendData(0x01);
+    sendData(0xFF); //VDVVRHEN: VDV and VRH sendCommand Enable
+    sendCommand(VRH_SET);
+    sendData(0x11); //VRHS: VRH set
+    sendCommand(VDV_SET);
+    sendData(0x20); //VDVS: VDV Set
+    sendCommand(FRAME_CTRL);
+    sendData(0x0F); //FRCTRL2: Frame Rate control in normal mode 
+    sendCommand(POWER_CTRL);
+    sendData(0xA4);
+    sendData(0xA1);//PWCTRL1: Power Control 1
+    sendCommand(POS_VOL_GAM_CTRL);
+    sendData(0xD0);
+    sendData(0x00);
+    sendData(0x05);
+    sendData(0x0E);
+    sendData(0x15);
+    sendData(0x0D);
+    sendData(0x37);
+    sendData(0x43);
+    sendData(0x47);
+    sendData(0x09);
+    sendData(0x15);
+    sendData(0x12);
+    sendData(0x16);
+    sendData(0x19); //PVGAMCTRL: Positive Voltage Gamma control
+    sendCommand(NEG_VOL_GAM_CTRL);
+    sendData(0xD0);
+    sendData(0x00);
+    sendData(0x05);
+    sendData(0x0D);
+    sendData(0x0C);
+    sendData(0x06);
+    sendData(0x2D);
+    sendData(0x44);
+    sendData(0x40);
+    sendData(0x0E);
+    sendData(0x1C);
+    sendData(0x18);
+    sendData(0x16);
+    sendData(0x19); //NVGAMCTRL: Negative Voltage Gamma Control
+    sendCommand(X_ADDRESS);
+    sendData(0x00);
+    sendData(0x00);
+    sendData(0x00);
+    sendData(0xEF); //X address set
+    sendCommand(Y_ADDRESS);
+    sendData(0x00);
+    sendData(0x00);
+    sendData(0x01);
+    sendData(0x3F); //Y address set
+    sendCommand(0x29);  
     delay(10);
-    command(0x39);
-    //
-    Serial.begin(9600);
-    SPI.begin(); 
-    SPI_init(MOSI_P, MISO_P,SCK_P);
-    config_chip();
-    
-}      
+    sendCommand(0x39);
+    //*/
+   
+
+    //SPI_init(MOSI_P, MISO_P,SCK_P);
+    //config_chip();
+}
 
 void loop()
 {
-    digitalWrite(13, HIGH);//check
+        Serial.println("c");
+
     //direction to read value
-    command(MEMO_ACCESS);
-    data(000000); //top to bottom,left to right,
-    void wheel_rpm();
-    void rpm_engine();
-    void tps();
-    void belt_temp();
-    void pri_belt_dia();
-    void sec_belt_dia();
-    void belt_speed();
+    /*sendCommand(MEMO_ACCESS);
+    sendData(000000); //top to bottom,left to right,
+    sendCommand(NORMAL_DIS_ON);    //normal mode,refresh top to bottom,RGB,refresh left to right
+    sendCommand(TURN_ON_DIS);
+    sendCommand(IDLE_ON);*/
+    sendCommand(TURN_OFF_DIS);
+    delay(1000);
+    Serial.println("1");
+    sendCommand(DISPLAY_ON);
+    delay(1000);
+    Serial.println("2");
 
-    command(NORMAL_DIS_ON);    //normal mode,refresh top to bottom,RGB,refresh left to right
-    command(TURN_ON_DIS);
-    command(IDLE_ON);
-    command(PIXEL_FORMAT);
-    data(0b01100110);// send the first parameter 
+    /*sendCommand(PIXEL_FORMAT)
+    sendData(01100110);*/ // send the first parameter 
     //262K of RGB interface 0b because it is a binary number
-    void test();
-    
 
-    unsigned long currenttime1=millis();// save the time after 
+   /*unsigned long currenttime1=millis();// save the time after 
 
  if ((currenttime1-starttime1) >= target)
  {
@@ -244,8 +321,10 @@ void loop()
         void sec_belt_dia();
         void belt_speed();
         starttime1=millis();
-    }
-
+    }*/
+   //Serial.println('Start loop');
+   //void test();
+    
 }
 
 
@@ -272,59 +351,33 @@ int SPI_Chip_Read(uint16_t address)
     return value;
 }
 // send a single pixel(ChatGPT)
-void sendpixel(int x, int y, uint16_t color){
-    command(COL_ADD);
-    data(x>>8);
-    data(x & 0xFF);
-    data(x>>8);
-    data(x & 0xFF);
 
-    command(ROW_ADD);
-    data(y>>8);
-    data(y & 0xFF);
-    data(y>>8);
-    data(y & 0xFF);
-
-    command(MEMO_WRI);
-    data(color >> 8);
-    data(color & 0xFF);
-}
-
-//Help function to generate a color based on coordinates(ChatGPT)
-//Modify to have specific color for each data
-uint16_t getColor(int x, int y){
-uint8_t r=x;
-uint8_t g=y;
-uint8_t b=0;
-return ((r>>3) << 11) | ((g>2) <<5) |(b>>3);
-
-}
 void test(void)
  {
     digitalWrite(RES_P,LOW);
     SPI.beginTransaction(settings);
     digitalWrite(CS_P,LOW);
-    command(COL_ADD); //columns 
-    data(0x00);
-    data(0x77); //77
-    command(ROW_ADD); //row 
-    data(0x00);
-    data(0x63); //99
-    command(MEMO_WRI);
+    sendCommand(COL_ADD); //columns 
+    sendData(0x00);
+    sendData(0x77); //77
+    sendCommand(ROW_ADD); //row 
+    sendData(0x00);
+    sendData(0x63); //99
+    sendCommand(MEMO_WRI);
    // SPI.transfer(MEMO_WRI);
     SPI.transfer16(0xF800);
     //digitalWrite(CS_P, HIGH);
     SPI.endTransaction();
-    command(DISPLAY_ON);
+    sendCommand(DISPLAY_ON);
 
    
 }
- 
+
 /*for (int i=0; i<128;i++){
     for (int j=0; j<128;j++){
         uint16_t color=getColor(i,j);
         sendpixel(i,j,color);
-        
+        }
     }
 }
 */
