@@ -9,62 +9,67 @@
 #include "sensors.h"
 #include "pins.h"
 
-
-#define MISO_P 12 //sending data
 #define MOSI_P 11  //receive data
-#define SCK_P 32  //clock signal
+#define MISO_P 12 //sending data
+#define SCK_P 13  //clock signal
 #define DC_P  9   //data selection
-#define CS_P   8   //pin controller
-#define SS_P   10  //connect to slave
+#define CS_P   10   //pin controller, connect to slave
 #define RES_P 7   //pin for reset signal
-#define IM0_P 4    // IM0=0, IM1=1 
-#define IM1_P 5   //4 line 8 bit serial mode
+#define IM0_P     // IM0=0, IM1=1 
+#define IM1_P    //4 line 8 bit serial mode
    
 
 
 
-SPISettings settings = SPISettings(1000000, MSBFIRST, SPI_MODE1);//setting
-
-void sendData(uint8_t data)
-{
-            Serial.println("111");
-
-    digitalWrite(CS_P,LOW);
-    digitalWrite(DC_P, HIGH);
-            Serial.println("222");
-
-    SPI.beginTransaction(settings);
-            Serial.println("333.555");
-
-    SPI.transfer(data);
-            Serial.println("333");
-
-    digitalWrite(CS_P, HIGH);
-            Serial.println("444");
-
-    SPI.endTransaction();
-        Serial.println("sendData");
-
- }
+SPISettings settings = SPISettings(1000000, MSBFIRST, SPI_MODE0);//setting
 
 void sendCommand(uint8_t cmd)
 {
-        Serial.println("f111");
+        Serial.println("send Command");
+    digitalWrite(DC_P, LOW); //Setting Data/command pin to command 
 
     digitalWrite(CS_P, LOW);
-    digitalWrite(DC_P, LOW); //Setting Data/command pin to command 
+    delay(5);
             Serial.println("f222");
 
                 Serial.println("f333");
     SPI.beginTransaction(settings);
+    delay(5);
 
-    uint8_t shit = SPI.transfer(cmd);
+    SPI.transfer(cmd);
+    SPI.transfer(0);
                 Serial.println("f444");
+        delay(5);
 
     digitalWrite(CS_P, HIGH);
-    Serial.println("sendCommand");
+    Serial.println("done send Command");
     SPI.endTransaction();
 }
+
+void sendData(uint8_t data)
+{
+            Serial.println("sendData");
+    digitalWrite(DC_P, HIGH);
+
+    digitalWrite(CS_P,LOW);
+            Serial.println("222");
+    delay(5);
+    SPI.beginTransaction(settings);
+            Serial.println("333.555");
+    delay(5);
+
+    SPI.transfer(data);
+            Serial.println("333");
+    delay(5);
+    digitalWrite(CS_P, HIGH);
+            Serial.println("444");
+
+    SPI.endTransaction();
+        Serial.println("done sendData");
+
+ }
+
+
 
 
 /*void command(unsigned int d)
@@ -118,10 +123,9 @@ void data(unsigned int d)
 }*/
 const uint32_t NORMAL_DIS_ON=0X13;
 const uint32_t IDLE_ON=0X39;
-const uint32_t DISPLAY_ON=0X29;
-const uint32_t TURN_OFF_DIS=0x28;
-const uint32_t TURN_ON_DIS=0x29;
-const uint32_t EXIT_SLEEP=0x11;
+const uint32_t TURN_OFF_DIS=0x28u;
+const uint32_t TURN_ON_DIS=0x29u;
+const uint32_t EXIT_SLEEP=0x11u;
 const uint32_t MEMO_ACCESS=0x36;
 const uint32_t PIXEL_FORMAT = 0x3A;
 const uint32_t PORCH_SET= 0xB2;
@@ -186,6 +190,7 @@ int SPI_chip_read(uint16_t);
 
 void setup()
 {
+    delay(250);
      Serial.begin(9600);
         Serial.println("hh");
 
@@ -193,23 +198,29 @@ void setup()
         Serial.println("b");
 //intitalizing pinMode
     // pinMode(13, OUTPUT);
+    // pinMode(SCK_P, OUTPUT);
     pinMode(MOSI_P, OUTPUT);
-    pinMode(SCK_P, OUTPUT);
+        pinMode(MISO_P, INPUT);
+
     pinMode(DC_P, OUTPUT);
     pinMode(CS_P, OUTPUT);
-    digitalWrite(CS_P, HIGH);
     pinMode(RES_P, OUTPUT);
-    pinMode(IM1_P, OUTPUT);
-    pinMode(SS_P, INPUT);
-            Serial.println("ferdf");
+    digitalWrite(RES_P, HIGH);
+    delay(500);
+   // pinMode(IM1_P, OUTPUT);
+    //pinMode(SS_P, INPUT);
+            Serial.println("pinMode");
 
     //Factory initialization
     sendCommand(TURN_OFF_DIS);//Turn off display
     sendCommand(EXIT_SLEEP);//Exit sleep mode
-    sendCommand(MEMO_ACCESS);
-                Serial.println("oiup");
-
-    sendData(0x88); //MADCTL: memory sendData access control Old: 0x88
+    sendCommand(MEMO_ACCESS); //MADCTL: memory sendData access control Old: 0x88
+    
+    
+   while (1) {
+        ;
+    }
+    sendData(0x88); 
     sendCommand(PIXEL_FORMAT);
     sendData(0x66); //COLMOD: Interface Pixel format (18-bits per pixel @ 262K colors)
     sendCommand(PORCH_SET);
@@ -277,18 +288,16 @@ void setup()
     sendData(0x01);
     sendData(0x3F); //Y address set
     sendCommand(0x29);  
-    delay(10);
-    sendCommand(0x39);
-    //*/
-   
+    delay(10);      
 
-    //SPI_init(MOSI_P, MISO_P,SCK_P);
-    //config_chip();
+    SPI_init(MOSI_P, MISO_P,SCK_P);
+    config_chip();
+    Serial.println("Done Init");
 }
 
 void loop()
 {
-        Serial.println("c");
+    Serial.println("start void loop");
 
     //direction to read value
     /*sendCommand(MEMO_ACCESS);
@@ -297,11 +306,13 @@ void loop()
     sendCommand(TURN_ON_DIS);
     sendCommand(IDLE_ON);*/
     sendCommand(TURN_OFF_DIS);
-    delay(1000);
     Serial.println("1");
-    sendCommand(DISPLAY_ON);
+
+    sendCommand(TURN_ON_DIS);
     delay(1000);
     Serial.println("2");
+    
+    
 
     /*sendCommand(PIXEL_FORMAT)
     sendData(01100110);*/ // send the first parameter 
@@ -323,7 +334,7 @@ void loop()
         starttime1=millis();
     }*/
    //Serial.println('Start loop');
-   //void test();
+  //void test();
     
 }
 
@@ -354,21 +365,27 @@ int SPI_Chip_Read(uint16_t address)
 
 void test(void)
  {
-    digitalWrite(RES_P,LOW);
+   //digitalWrite(RES_P,LOW);
     SPI.beginTransaction(settings);
+                    Serial.println("begin test");
+
     digitalWrite(CS_P,LOW);
     sendCommand(COL_ADD); //columns 
     sendData(0x00);
     sendData(0x77); //77
+                        Serial.println("col add");
+
     sendCommand(ROW_ADD); //row 
     sendData(0x00);
     sendData(0x63); //99
+                            Serial.println("row add");
+
     sendCommand(MEMO_WRI);
    // SPI.transfer(MEMO_WRI);
     SPI.transfer16(0xF800);
-    //digitalWrite(CS_P, HIGH);
+    digitalWrite(CS_P, HIGH);
     SPI.endTransaction();
-    sendCommand(DISPLAY_ON);
+                            Serial.println("end test");
 
    
 }
