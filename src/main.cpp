@@ -37,7 +37,7 @@ void sendCommand(uint8_t cmd)
     delay(5);
 
     SPI.transfer(cmd);
-    SPI.transfer(0);
+    
                 Serial.println("f444");
         delay(5);
 
@@ -55,10 +55,12 @@ void sendData(uint8_t data)
             Serial.println("222");
     delay(5);
     SPI.beginTransaction(settings);
+
             Serial.println("333.555");
     delay(5);
-
+    
     SPI.transfer(data);
+    int n=SPI.transfer(0); //receive data
             Serial.println("333");
     delay(5);
     digitalWrite(CS_P, HIGH);
@@ -217,9 +219,9 @@ void setup()
     sendCommand(MEMO_ACCESS); //MADCTL: memory sendData access control Old: 0x88
     
     
-   while (1) {
-        ;
-    }
+   //while (1) {
+   //     ;
+   // }
     sendData(0x88); 
     sendCommand(PIXEL_FORMAT);
     sendData(0x66); //COLMOD: Interface Pixel format (18-bits per pixel @ 262K colors)
@@ -305,12 +307,15 @@ void loop()
     sendCommand(NORMAL_DIS_ON);    //normal mode,refresh top to bottom,RGB,refresh left to right
     sendCommand(TURN_ON_DIS);
     sendCommand(IDLE_ON);*/
-    sendCommand(TURN_OFF_DIS);
-    Serial.println("1");
 
-    sendCommand(TURN_ON_DIS);
+    //sendCommand(0x00);
+   sendData(0b00000010);
+     // sendData(0x00);
+
+      // sendData(0b10101010);
+
+    Serial.println("1");
     delay(1000);
-    Serial.println("2");
     
     
 
