@@ -21,9 +21,9 @@
 
 
 // ****************************************************************************
-SPISettings settings = SPISettings(1000000, MSBFIRST, SPI_MODE0);//setting update to the following line:
+// SPISettings settings = SPISettings(1000000, MSBFIRST, SPI_MODE0);//setting update to the following line:
 
-// SPISettings settings = SPISettings(5000000, MSBFIRST, SPI_MODE1); //SPI packet formating and clock settings
+SPISettings settings = SPISettings(6000000, MSBFIRST, SPI_MODE0); //SPI packet formating and clock settings
 
 
     // ***********************************************************************************
@@ -40,6 +40,7 @@ void sendCommand(uint8_t cmd)
         Serial.println("f333");
     SPI.beginTransaction(settings);
     delay(5);
+            Serial.println("f321");
 
     SPI.transfer(cmd);
     // ***********************************************************************************
@@ -51,8 +52,10 @@ void sendCommand(uint8_t cmd)
     SPI.endTransaction();
 }
 
-void sendData(uint8_t data)
-{
+uint8_t sendData(uint8_t data)
+{   
+    uint8_t data_in = 0;
+
         Serial.println("sendData");
     digitalWrite(DC_P, HIGH);
 
@@ -65,7 +68,7 @@ void sendData(uint8_t data)
     delay(5);
     
     SPI.transfer(data);
-    int n=SPI.transfer(0); //receive data
+    data_in = SPI.transfer(0); 
         Serial.println("333");
     delay(5);
     digitalWrite(CS_P, HIGH);
@@ -73,7 +76,7 @@ void sendData(uint8_t data)
 
     SPI.endTransaction();
         Serial.println("done sendData");
-
+    return data_in;
  }
 
 
@@ -199,7 +202,7 @@ int SPI_chip_read(uint16_t);
 
 void setup()
 {
-    delay(250);
+    delay(5000);
     Serial.begin(9600);
         Serial.println("hh");
 
@@ -222,17 +225,15 @@ void setup()
     // pinMode(IM1_P, OUTPUT);
     //pinMode(SS_P, INPUT);
         Serial.println("pinMode");
+        SPI_init(MOSI_P, MISO_P,SCK_P);
 
     //Factory initialization
     sendCommand(TURN_OFF_DIS);//Turn off display
+        Serial.println("off done");
+
     sendCommand(EXIT_SLEEP);//Exit sleep mode
     sendCommand(MEMO_ACCESS); //MADCTL: memory sendData access control Old: 0x88 
     sendData(0x88); 
-    //while (1) {
-   //     ;
-   // }
-   
-
     sendCommand(PIXEL_FORMAT);
     sendData(0x66); //COLMOD: Interface Pixel format (18-bits per pixel @ 262K colors)
     sendCommand(PORCH_SET);
@@ -302,7 +303,6 @@ void setup()
     sendCommand(0x29);  
     delay(10);      
 
-    SPI_init(MOSI_P, MISO_P,SCK_P);
     
     // ******************************************************
     config_chip(); //this line was for my specific code. It is not applicable here
@@ -323,9 +323,15 @@ void loop()
     /************************************************************************************************/
     //add WRCTRLD commands here to turn screen on or off.
 
-    //sendCommand(0x00);
-    sendData(0b00000010);
-    // sendData(0x00);
+    // sendCommand(0x0C); //Read RDDCOLMOD
+    // uint8_t data_out_1 = sendData(0x00); 
+    // Serial.print("Read Value 1: ");Serial.println(data_out_1);
+
+    // uint8_t data_out = sendData(0x00);
+    // Serial.print("Read Value: ");Serial.println(data_out);
+    // // sendCommand(0x0C);  
+    // sendData(0b00000010);
+    
 
     // sendData(0b10101010);
 
