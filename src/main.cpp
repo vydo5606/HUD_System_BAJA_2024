@@ -35,21 +35,21 @@ void sendCommand(uint8_t cmd)
 
     digitalWrite(CS_P, LOW);
     delay(5);
-        Serial.println("f222");
+        // Serial.println("f222");
 
-        Serial.println("f333");
+        // Serial.println("f333");
     SPI.beginTransaction(settings);
     delay(5);
-            Serial.println("f321");
+            // Serial.println("f321");
 
     SPI.transfer(cmd);
     // ***********************************************************************************
-                Serial.println("f444");// not indented correctly
+                // Serial.println("f444");// not indented correctly
     delay(5);//indented correctly
 
-    digitalWrite(CS_P, HIGH);
+    // digitalWrite(CS_P, HIGH);
         Serial.println("done send Command");
-    SPI.endTransaction();
+    // SPI.endTransaction();
 }
 
 uint8_t sendData(uint8_t data)
@@ -59,22 +59,22 @@ uint8_t sendData(uint8_t data)
         Serial.println("sendData");
     digitalWrite(DC_P, HIGH);
 
-    digitalWrite(CS_P,LOW);
+    // digitalWrite(CS_P,LOW);
         Serial.println("222");
     delay(5);
-    SPI.beginTransaction(settings);
+    // SPI.beginTransaction(settings);
 
         Serial.println("333.555");
     delay(5);
     
-    SPI.transfer(data);
-    data_in = SPI.transfer(0); 
+    data_in = SPI.transfer(data);
+    
         Serial.println("333");
     delay(5);
     digitalWrite(CS_P, HIGH);
         Serial.println("444");
 
-    SPI.endTransaction();
+    // SPI.endTransaction();
         Serial.println("done sendData");
     return data_in;
  }
@@ -327,9 +327,23 @@ void loop()
     // uint8_t data_out_1 = sendData(0x00); 
     // Serial.print("Read Value 1: ");Serial.println(data_out_1);
 
-    // uint8_t data_out = sendData(0x00);
-    // Serial.print("Read Value: ");Serial.println(data_out);
-    // // sendCommand(0x0C);  
+    sendCommand(0x04);  
+    uint8_t data_out = sendData(0x00);
+    Serial.print("Read Value1: ");Serial.println(data_out,HEX);
+    
+     data_out = sendData(0x00);
+    Serial.print("Read Value2: ");Serial.println(data_out,HEX);
+
+     data_out = sendData(0x00);
+    Serial.print("Read Value3: ");Serial.println(data_out,HEX);
+
+     data_out = sendData(0x00);
+    Serial.print("Read Value4: ");Serial.println(data_out,HEX);
+
+     data_out = sendData(0x00);
+    Serial.print("Read Value5: ");Serial.println(data_out,HEX);
+
+
     // sendData(0b00000010);
     
 
