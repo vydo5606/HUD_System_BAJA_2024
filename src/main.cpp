@@ -198,7 +198,163 @@ int SPI_chip_read(uint16_t);
 
 // Adafruit_ST7789 tft= Adafruit_ST7789(CS_P, DC_P, RES_P);
 
+enum INDEX  {
+    NOP=1,
+    SWRESET=2,
+    RD_ID=3,
+    RD_DIS=4,
+    RD_DIS_PW=5,
+    RD_DIS_MADCTL=6,
+    RD_DIS_COLMOD=7,
+    READ_DD_IM=8,
+    READ_DD_SM=9,
+    READ_DD_SDR=10,
+    SLEEPIN=11,
+    SLEEPOUT=12,
+    PT_DIS_ON=13,
+    NOR_DIS_ON=14,
+    DIS_INV_OFF=15,
+    DIS_INV_ON=16,
+    GAM_SET=17,
+    TURN_OFF_DIS=18,
+    TURN_ON_DIS=19,
+    COL_ADD=20,
+    ROW_ADD=21,
+    MEMO_WRI=22,
+    MEMO_REA=23,
+    PAR_ARE=24,
+    VER_SCRO_DEF=25,
+    TEA_EFF_LIN_OFF=26,
+    TEA_EFF_LIN_ON=27,
+    MEMO_ACCESS=28,
+    VER_SCROL_ADD_RAM=29,
+    IDLE_MO_OFF=30,
+    IDLE_MO_ON=31,
+    INTER_PIX_FOR=32,
+    WRI_MEM_CON=33,
+    REA_MEM_CON=34,
+    SET_TEAR_SCAN=35,
+    GET_SCAN_LINE=36,
+    WRI_DIS_BRI=37,
+    REA_DIS_BRI_VAL=38,
+    WRI_CTRL_DIS=39,
+    REA_CTRL_VAL_DIS=40,
+    WRI_CON_ADAP_BRI_CC=41,
+    REA_CON_ADP_BRI_CTRL=42,
+    WRI_CABC=43,
+    REA_CABC=44,
+    REA_BRI_CTRL_SELF_DIA=45,
+    REA_ID1=46,
+    REA_ID2=47,
+    REA_ID3=48,
+    RAM_CTRL=921,
+    RGB_CTRL=922,
+    POR_SET=923,
+    FRA_CTRL=924,
+    PAR_CTRL=925,
+    GATE_CTRL=926,
+    GATE_TIME_ADJ=927,
+    DIG_GAM_ENA=928,
+    VCOMS_SET=929,
+    LCM_CTRL=9210,
+    ID_COD_SET=9211,
+    VDV_VDR=9212,
+    VRH_SET=9213,
+    VDV_SET=9214,
+    VCOMS_OFF_SET=9215,
+    FRA_CTRL_NOR=9216,
+    CABC_CTRL=9217,
+    REG_VAL_SEL_1=9218,
+    REG_VALSEL_2=9219,
+    PMW_FREQ=9220,
+    POW_CTRL_1=9221,
+    VAP_VAN=9222,
+    COM_2_ENA=9223,
+    POS_VOL_GAM_CTRL=9224,
+    NEG_VOL_GAM_CTRL=9225,
+    DIG_GAM_RED=9226,
+    DIG_GAM_BLUE=9227,
+    GATE_CTRL=9228,
+    SPI2_ENA=9229,
+    POW_CTRL_2=9230,
+    EQUA_TIM_CTRL=9231,
+    PRO_MOD_CTRL=9232,
+    PRO_MODE_ENA=9233,
+    NVM_SET=9234,
+    PRO_ACT=9235
+};
 
+struct SAMPLE {
+    uint8_t address;
+    int length;
+};
+
+#define MATRIX_COMMAND 128
+SAMPLE command_lookup[MATRIX_COMMAND] 
+{
+    // NOP
+    {
+        .address =0X00,
+        .length = 0,
+    },
+    // SWRESET
+    {
+        .address=0x01,
+        .length=0,
+
+    },
+    // RD_ID
+    {
+        .address=0x04,
+        .length=5, 
+    },
+    //RD_DIS
+    {
+        .address=0x09,
+        .length=6,
+    },
+    //RD_DIS_PW
+    {
+        .address=0x0A,
+        .length=3,
+    },
+    //RD_DIS_MADCTL
+    {
+        .address=0x0B,
+        .length=3,
+    },
+     //RD_DIS_COLMOD
+    {
+        .address=0x0C,
+        .length=3,
+    },
+      //RD_DD_IM
+    {
+        .address=0x0D,
+        .length=3,
+    },
+      //RD_DIS_SM
+    {
+        .address=0x0E,
+        .length=3,
+    },
+      //RD_DIS_COLMOD
+    {
+        .address=0x0C,
+        .length=3,
+    },
+       //Read_DD_IM
+    {
+        .address=0x0D,
+        .length=3,
+    },
+        //Read_DD_SM
+    {
+        .address=0x0E,
+        .length=3,
+    },
+    
+};
 
 void setup()
 {
