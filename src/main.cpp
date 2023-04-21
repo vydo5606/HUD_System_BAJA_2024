@@ -246,7 +246,7 @@ enum INDEX  {
     POR_SET=923,
     FRA_CTRL=924,
     PAR_CTRL=925,
-    GATE_CTRL=926,
+    GATE_CTRL_VGH_VGL=926,
     GATE_TIME_ADJ=927,
     DIG_GAM_ENA=928,
     VCOMS_SET=929,
@@ -552,7 +552,7 @@ SAMPLE command_lookup[MATRIX_COMMAND]
         .address=0xB5,
         .length=2, 
     },
-        //926 GATE_CTRL
+        //926 GATE_CTRL_VGH_VGL
     {
         .address=0xB7,
         .length=2, 
