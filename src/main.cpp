@@ -152,35 +152,7 @@ const uint32_t Y_ADDRESS=0x2B;
 uint16_t config_old;
 
 
-void sendPixel(int x, int y, uint16_t color)
-{
-    sendCommand(COL_ADD);
-    sendData(x>>8);
-    sendData(x & 0xFF);
-    sendData(x>>8);
-    sendData(x & 0xFF);
 
-    sendCommand(ROW_ADD);
-    sendData(y>>8);
-    sendData(y & 0xFF);
-    sendData(y>>8);
-    sendData(y & 0xFF);
-
-    sendCommand(MEMO_WRI);
-    sendData(color >> 8);
-    sendData(color & 0xFF);
-}
-
-//Help function to generate a color based on coordinates(ChatGPT)
-//Modify to have specific color for each data
-uint16_t getColor(int x, int y)
-{
-    uint8_t r=x;
-    uint8_t g=y;
-    uint8_t b=0;
-    return ((r>>3) << 11) | ((g>2) <<5) |(b>>3);
-
-}
 
 // millis
 
@@ -283,7 +255,7 @@ struct SAMPLE {
     int length;
 };
 
-#define MATRIX_COMMAND 128
+#define MATRIX_COMMAND 240
 SAMPLE command_lookup[MATRIX_COMMAND] 
 {
     // 1 NOP
@@ -705,6 +677,42 @@ SAMPLE command_lookup[MATRIX_COMMAND]
 
 };
 
+int read_lcd_register(INDEX idx, uint8_t* buffer)
+{
+    const SAMPLE* sample =&command_lookup[idx];
+    int idy=0;
+    int status =0;
+    Serial.println("read_lcd_register -> Reading register...\n");
+
+    //Set data/command 
+    digitalWrite(DC_P,LOW);
+    //Activate SPI 
+    digitalWrite(CS_P, LOW);
+    //for debug
+    delay(5);
+    // Check the datasheet if this shiuld be a transfer16. NOTE THE 16 PART DEPENDS ON THE WAVEFORM!
+    SPI.transfer(sample->address);
+
+    // TODO: Determine if the DC pin needs to be flipped here by the LCD driver datasheet.
+
+    //Read data into the buffer. 
+    //The data length will change per command structure (based on the length that defined)
+    //Draw the data through the buffer
+    for (idy = 0; idy<sample->length; idy++)
+    {
+        buffer[idy]= SPI.transfer(0x00);
+
+    }
+    //For debug
+    delay(5);
+    //end SPI transaction
+    SPI.endTransaction();
+    //Set CS high
+    digitalWrite(CS_P,HIGH);
+
+    return status;
+
+}
 void setup()
 {
     delay(5000);
@@ -858,29 +866,6 @@ void loop()
     delay(1000);
     
     
-
-    /*sendCommand(PIXEL_FORMAT)
-    sendData(01100110);*/ // send the first parameter 
-    //262K of RGB interface 0b because it is a binary number
-
-   /*unsigned long currenttime1=millis();// save the time after 
-
- if ((currenttime1-starttime1) >= target)
- {
-      
-     Serial.print("Start time ");Serial.print("\t");Serial.println(starttime1);
-        void wheel_rpm();
-        void rpm_engine();
-        void tps();
-        void belt_temp();
-        void pri_belt_dia();
-        void sec_belt_dia();
-        void belt_speed();
-        starttime1=millis();
-    }*/
-   //Serial.println('Start loop');
-  //void test();
-    
 }
 
 
@@ -935,11 +920,3 @@ void test(void)
    
 }
 
-/*for (int i=0; i<128;i++){
-    for (int j=0; j<128;j++){
-        uint16_t color=getColor(i,j);
-        sendpixel(i,j,color);
-        }
-    }
-}
-*/
