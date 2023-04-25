@@ -4,7 +4,7 @@
 #include <Adafruit_ST7789.h> 
 #include <avr/interrupt.h>
 #include <stdint.h>
-
+#include <iostream>
 #include "dyno_framework.h"
 #include "sensors.h"
 #include "pins.h"
@@ -13,6 +13,8 @@
 #define MISO_P 12 //sending data
 #define SCK_P 13  //clock signal
 #define DC_P  9   //data selection
+//#define DC_P     //data selection
+
 #define CS_P   10   //pin controller, connect to slave
 #define RES_P 7   //pin for reset signal
 #define IM0_P     // IM0=0, IM1=1 
@@ -23,7 +25,7 @@
 // ****************************************************************************
 // SPISettings settings = SPISettings(1000000, MSBFIRST, SPI_MODE0);//setting update to the following line:
 
-SPISettings settings = SPISettings(6000000, MSBFIRST, SPI_MODE0); //SPI packet formating and clock settings
+SPISettings settings = SPISettings(1000000, MSBFIRST, SPI_MODE3); //SPI packet formating and clock settings
 
 
     // ***********************************************************************************
@@ -684,16 +686,15 @@ int read_lcd_register(INDEX idx, uint8_t* buffer)
     int status =0;
     Serial.println("read_lcd_register -> Reading register...\n");
 
-    //Set data/command 
-    digitalWrite(DC_P,LOW);
-    //Activate SPI 
+    //Set data/command //digitalWrite(DC_P,LOW);//Activate SPI 
     digitalWrite(CS_P, LOW);
     //for debug
     delay(5);
     // Check the datasheet if this shiuld be a transfer16. NOTE THE 16 PART DEPENDS ON THE WAVEFORM!
     SPI.transfer(sample->address);
-
+    //  SPI.transfer(0);
     // TODO: Determine if the DC pin needs to be flipped here by the LCD driver datasheet.
+        digitalWrite(DC_P,HIGH);//ADD
 
     //Read data into the buffer. 
     //The data length will change per command structure (based on the length that defined)
@@ -701,7 +702,8 @@ int read_lcd_register(INDEX idx, uint8_t* buffer)
     for (idy = 0; idy<sample->length; idy++)
     {
         buffer[idy]= SPI.transfer(0x00);
-
+        Serial.print("buffer: ");Serial.println(buffer[idy],HEX);   
+        delay(1);
     }
     //For debug
     delay(5);
@@ -709,7 +711,6 @@ int read_lcd_register(INDEX idx, uint8_t* buffer)
     SPI.endTransaction();
     //Set CS high
     digitalWrite(CS_P,HIGH);
-
     return status;
 
 }
@@ -820,6 +821,10 @@ void setup()
     // ******************************************************
     config_chip(); //this line was for my specific code. It is not applicable here
     Serial.println("Done Init");
+    uint8_t buffer[100] = { 0 };
+    
+    read_lcd_register(RD_ID, &buffer[0]);
+    while(1);
 }
 
 void loop()
