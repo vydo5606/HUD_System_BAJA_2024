@@ -167,11 +167,11 @@ int SPI_chip_read(uint16_t);
 // Adafruit_ST7789 tft= Adafruit_ST7789(CS_P, DC_P, RES_P);
 
 enum INDEX  {
-    NOP=1,
-    SWRESET=2,
-    RD_ID=3,
-    RD_DIS=4,
-    RD_DIS_PW=5,
+    NOP=0,
+    SWRESET=1,
+    RD_ID=2,
+    RD_DIS=3,
+    RD_DIS_PW=4,
     RD_DIS_MADCTL=6,
     RD_DIS_COLMOD=7,
     READ_DD_IM=8,
@@ -183,7 +183,7 @@ enum INDEX  {
     NOR_DIS_ON=14,
     DIS_INV_OFF=15,
     DIS_INV_ON=16,
-    GAM_SET=17,
+    GAM_SET=16,
     TURN_OFF_DIS=18,
     TURN_ON_DIS=19,
     COL_ADD=20,
@@ -690,11 +690,11 @@ int read_lcd_register(INDEX idx, uint8_t* buffer)
     digitalWrite(CS_P, LOW);
     //for debug
     delay(5);
-    // Check the datasheet if this shiuld be a transfer16. NOTE THE 16 PART DEPENDS ON THE WAVEFORM!
+    // Check the datasheet if this should be a transfer16. NOTE THE 16 PART DEPENDS ON THE WAVEFORM!
     SPI.transfer(sample->address);
     //  SPI.transfer(0);
     // TODO: Determine if the DC pin needs to be flipped here by the LCD driver datasheet.
-        digitalWrite(DC_P,HIGH);//ADD
+        digitalWrite(DC_P,LOW);//ADD
 
     //Read data into the buffer. 
     //The data length will change per command structure (based on the length that defined)
@@ -702,9 +702,11 @@ int read_lcd_register(INDEX idx, uint8_t* buffer)
     for (idy = 0; idy<sample->length; idy++)
     {
         buffer[idy]= SPI.transfer(0x00);
-        Serial.print("buffer: ");Serial.println(buffer[idy],HEX);   
+        Serial.print("buffer: ");Serial.println(buffer[idy],HEX);  
         delay(1);
     }
+            Serial.print(sample->address,HEX);
+
     //For debug
     delay(5);
     //end SPI transaction
@@ -742,84 +744,84 @@ void setup()
         SPI_init(MOSI_P, MISO_P,SCK_P);
 
     //Factory initialization
-    sendCommand(TURN_OFF_DIS);//Turn off display
-        Serial.println("off done");
+    // sendCommand(TURN_OFF_DIS);//Turn off display
+    //     Serial.println("off done");
 
-    sendCommand(EXIT_SLEEP);//Exit sleep mode
-    sendCommand(MEMO_ACCESS); //MADCTL: memory sendData access control Old: 0x88 
-    sendData(0x88); 
-    sendCommand(PIXEL_FORMAT);
-    sendData(0x66); //COLMOD: Interface Pixel format (18-bits per pixel @ 262K colors)
-    sendCommand(PORCH_SET);
-    sendData(0x0C);
-    sendData(0x0C);
-    sendData(0x00);
-    sendData(0x33);
-    sendData(0x33); //PORCTRK: Porch setting
-    sendCommand(GATE_CTRL);
-    sendData(0x35); //GCTRL: Gate Control
-    sendCommand(VCOM_SET);
-    sendData(0x2B); //VCOMS: VCOM setting
-    sendCommand(LCM_CONT);
-    sendData(0x2C); //LCMCTRL: LCM Control
-    sendCommand(VDV_VRH);
-    sendData(0x01);
-    sendData(0xFF); //VDVVRHEN: VDV and VRH sendCommand Enable
-    sendCommand(VRH_SET);
-    sendData(0x11); //VRHS: VRH set
-    sendCommand(VDV_SET);
-    sendData(0x20); //VDVS: VDV Set
-    sendCommand(FRAME_CTRL);
-    sendData(0x0F); //FRCTRL2: Frame Rate control in normal mode 
-    sendCommand(POWER_CTRL);
-    sendData(0xA4);
-    sendData(0xA1);//PWCTRL1: Power Control 1
-    sendCommand(POS_VOL_GAM_CTRL);
-    sendData(0xD0);
-    sendData(0x00);
-    sendData(0x05);
-    sendData(0x0E);
-    sendData(0x15);
-    sendData(0x0D);
-    sendData(0x37);
-    sendData(0x43);
-    sendData(0x47);
-    sendData(0x09);
-    sendData(0x15);
-    sendData(0x12);
-    sendData(0x16);
-    sendData(0x19); //PVGAMCTRL: Positive Voltage Gamma control
-    sendCommand(NEG_VOL_GAM_CTRL);
-    sendData(0xD0);
-    sendData(0x00);
-    sendData(0x05);
-    sendData(0x0D);
-    sendData(0x0C);
-    sendData(0x06);
-    sendData(0x2D);
-    sendData(0x44);
-    sendData(0x40);
-    sendData(0x0E);
-    sendData(0x1C);
-    sendData(0x18);
-    sendData(0x16);
-    sendData(0x19); //NVGAMCTRL: Negative Voltage Gamma Control
-    sendCommand(X_ADDRESS);
-    sendData(0x00);
-    sendData(0x00);
-    sendData(0x00);
-    sendData(0xEF); //X address set
-    sendCommand(Y_ADDRESS);
-    sendData(0x00);
-    sendData(0x00);
-    sendData(0x01);
-    sendData(0x3F); //Y address set
-    sendCommand(0x29);  
-    delay(10);      
+    // sendCommand(EXIT_SLEEP);//Exit sleep mode
+    // sendCommand(MEMO_ACCESS); //MADCTL: memory sendData access control Old: 0x88 
+    // sendData(0x88); 
+    // sendCommand(PIXEL_FORMAT);
+    // sendData(0x66); //COLMOD: Interface Pixel format (18-bits per pixel @ 262K colors)
+    // sendCommand(PORCH_SET);
+    // sendData(0x0C);
+    // sendData(0x0C);
+    // sendData(0x00);
+    // sendData(0x33);
+    // sendData(0x33); //PORCTRK: Porch setting
+    // sendCommand(GATE_CTRL);
+    // sendData(0x35); //GCTRL: Gate Control
+    // sendCommand(VCOM_SET);
+    // sendData(0x2B); //VCOMS: VCOM setting
+    // sendCommand(LCM_CONT);
+    // sendData(0x2C); //LCMCTRL: LCM Control
+    // sendCommand(VDV_VRH);
+    // sendData(0x01);
+    // sendData(0xFF); //VDVVRHEN: VDV and VRH sendCommand Enable
+    // sendCommand(VRH_SET);
+    // sendData(0x11); //VRHS: VRH set
+    // sendCommand(VDV_SET);
+    // sendData(0x20); //VDVS: VDV Set
+    // sendCommand(FRAME_CTRL);
+    // sendData(0x0F); //FRCTRL2: Frame Rate control in normal mode 
+    // sendCommand(POWER_CTRL);
+    // sendData(0xA4);
+    // sendData(0xA1);//PWCTRL1: Power Control 1
+    // sendCommand(POS_VOL_GAM_CTRL);
+    // sendData(0xD0);
+    // sendData(0x00);
+    // sendData(0x05);
+    // sendData(0x0E);
+    // sendData(0x15);
+    // sendData(0x0D);
+    // sendData(0x37);
+    // sendData(0x43);
+    // sendData(0x47);
+    // sendData(0x09);
+    // sendData(0x15);
+    // sendData(0x12);
+    // sendData(0x16);
+    // sendData(0x19); //PVGAMCTRL: Positive Voltage Gamma control
+    // sendCommand(NEG_VOL_GAM_CTRL);
+    // sendData(0xD0);
+    // sendData(0x00);
+    // sendData(0x05);
+    // sendData(0x0D);
+    // sendData(0x0C);
+    // sendData(0x06);
+    // sendData(0x2D);
+    // sendData(0x44);
+    // sendData(0x40);
+    // sendData(0x0E);
+    // sendData(0x1C);
+    // sendData(0x18);
+    // sendData(0x16);
+    // sendData(0x19); //NVGAMCTRL: Negative Voltage Gamma Control
+    // sendCommand(X_ADDRESS);
+    // sendData(0x00);
+    // sendData(0x00);
+    // sendData(0x00);
+    // sendData(0xEF); //X address set
+    // sendCommand(Y_ADDRESS);
+    // sendData(0x00);
+    // sendData(0x00);
+    // sendData(0x01);
+    // sendData(0x3F); //Y address set
+    // sendCommand(0x29);  
+    // delay(10);      
 
     
     // ******************************************************
-    config_chip(); //this line was for my specific code. It is not applicable here
+    // config_chip(); //this line was for my specific code. It is not applicable here
     Serial.println("Done Init");
     uint8_t buffer[100] = { 0 };
     
