@@ -902,25 +902,25 @@ void test(void)
  {
    //digitalWrite(RES_P,LOW);
     SPI.beginTransaction(settings);
-                    Serial.println("begin test");
+        Serial.println("begin test");
 
     digitalWrite(CS_P,LOW);
     sendCommand(COL_ADD); //columns 
     sendData(0x00);
     sendData(0x77); //77
-                        Serial.println("col add");
+        Serial.println("col add");
 
     sendCommand(ROW_ADD); //row 
     sendData(0x00);
     sendData(0x63); //99
-                            Serial.println("row add");
+          Serial.println("row add");
 
     sendCommand(MEMO_WRI);
    // SPI.transfer(MEMO_WRI);
     SPI.transfer16(0xF800);
     digitalWrite(CS_P, HIGH);
     SPI.endTransaction();
-                            Serial.println("end test");
+        Serial.println("end test");
 
    
 }
