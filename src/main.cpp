@@ -172,84 +172,84 @@ enum INDEX  {
     RD_ID=2,
     RD_DIS=3,
     RD_DIS_PW=4,
-    RD_DIS_MADCTL=6,
-    RD_DIS_COLMOD=7,
-    READ_DD_IM=8,
-    READ_DD_SM=9,
-    READ_DD_SDR=10,
-    SLEEPIN=11,
-    SLEEPOUT=12,
-    PT_DIS_ON=13,
-    NOR_DIS_ON=14,
-    DIS_INV_OFF=15,
-    DIS_INV_ON=16,
+    RD_DIS_MADCTL=5,
+    RD_DIS_COLMOD=6,
+    READ_DD_IM=7,
+    READ_DD_SM=8,
+    READ_DD_SDR=9,
+    SLEEPIN=10,
+    SLEEPOUT=11,
+    PT_DIS_ON=12,
+    NOR_DIS_ON=13,
+    DIS_INV_OFF=14,
+    DIS_INV_ON=15,
     GAM_SET=16,
-    TURN_OFF_DIS=18,
-    TURN_ON_DIS=19,
-    COL_ADD=20,
-    ROW_ADD=21,
-    MEMO_WRI=22,
-    MEMO_REA=23,
-    PAR_ARE=24,
-    VER_SCRO_DEF=25,
-    TEA_EFF_LIN_OFF=26,
-    TEA_EFF_LIN_ON=27,
-    MEMO_ACCESS=28,
-    VER_SCROL_ADD_RAM=29,
-    IDLE_MO_OFF=30,
-    IDLE_MO_ON=31,
-    INTER_PIX_FOR=32,
-    WRI_MEM_CON=33,
-    REA_MEM_CON=34,
-    SET_TEAR_SCAN=35,
-    GET_SCAN_LINE=36,
-    WRI_DIS_BRI=37,
-    REA_DIS_BRI_VAL=38,
-    WRI_CTRL_DIS=39,
-    REA_CTRL_VAL_DIS=40,
-    WRI_CON_ADAP_BRI_CC=41,
-    REA_CON_ADP_BRI_CTRL=42,
-    WRI_CABC=43,
-    REA_CABC=44,
-    REA_BRI_CTRL_SELF_DIA=45,
-    REA_ID1=46,
-    REA_ID2=47,
-    REA_ID3=48,
-    RAM_CTRL=921,
-    RGB_CTRL=922,
-    POR_SET=923,
-    FRA_CTRL=924,
-    PAR_CTRL=925,
-    GATE_CTRL_VGH_VGL=926,
-    GATE_TIME_ADJ=927,
-    DIG_GAM_ENA=928,
-    VCOMS_SET=929,
-    LCM_CTRL=9210,
-    ID_COD_SET=9211,
-    VDV_VDR=9212,
-    VRH_SET=9213,
-    VDV_SET=9214,
-    VCOMS_OFF_SET=9215,
-    FRA_CTRL_NOR=9216,
-    CABC_CTRL=9217,
-    REG_VAL_SEL_1=9218,
-    REG_VAL_SEL_2=9219,
-    PMW_FREQ=9220,
-    POW_CTRL_1=9221,
-    VAP_VAN=9222,
-    COM_2_ENA=9223,
-    POS_VOL_GAM_CTRL=9224,
-    NEG_VOL_GAM_CTRL=9225,
-    DIG_GAM_RED=9226,
-    DIG_GAM_BLUE=9227,
-    GATE_CTRL=9228,
-    SPI2_ENA=9229,
-    POW_CTRL_2=9230,
-    EQUA_TIM_CTRL=9231,
-    PRO_MODE_CTRL=9232,
-    PRO_MODE_ENA=9233,
-    NVM_SET=9234,
-    PRO_ACT=9235
+    TURN_OFF_DIS=17,
+    TURN_ON_DIS=18,
+    COL_ADD=19,
+    ROW_ADD=20,
+    MEMO_WRI=21,
+    MEMO_REA=22,
+    PAR_ARE=23,
+    VER_SCRO_DEF=24,
+    TEA_EFF_LIN_OFF=25,
+    TEA_EFF_LIN_ON=26,
+    MEMO_ACCESS=27,
+    VER_SCROL_ADD_RAM=28,
+    IDLE_MO_OFF=29,
+    IDLE_MO_ON=30,
+    INTER_PIX_FOR=31,
+    WRI_MEM_CON=32,
+    REA_MEM_CON=33,
+    SET_TEAR_SCAN=34,
+    GET_SCAN_LINE=35,
+    WRI_DIS_BRI=36,
+    REA_DIS_BRI_VAL=37,
+    WRI_CTRL_DIS=38,
+    REA_CTRL_VAL_DIS=39,
+    WRI_CON_ADAP_BRI_CC=40,
+    REA_CON_ADP_BRI_CTRL=41,
+    WRI_CABC=42,
+    REA_CABC=43,
+    REA_BRI_CTRL_SELF_DIA=44,
+    REA_ID1=45,
+    REA_ID2=46,
+    REA_ID3=47,
+    RAM_CTRL=48,
+    RGB_CTRL=49,
+    POR_SET=50,
+    FRA_CTRL=51,
+    PAR_CTRL=52,
+    GATE_CTRL_VGH_VGL=53,
+    GATE_TIME_ADJ=54,
+    DIG_GAM_ENA=55,
+    VCOMS_SET=56,
+    LCM_CTRL=57,
+    ID_COD_SET=58,
+    VDV_VDR=59,
+    VRH_SET=60,
+    VDV_SET=61,
+    VCOMS_OFF_SET=62,
+    FRA_CTRL_NOR=63,
+    CABC_CTRL=64,
+    REG_VAL_SEL_1=65,
+    REG_VAL_SEL_2=66,
+    PMW_FREQ=67,
+    POW_CTRL_1=68,
+    VAP_VAN=69,
+    COM_2_ENA=70,
+    POS_VOL_GAM_CTRL=71,
+    NEG_VOL_GAM_CTRL=72,
+    DIG_GAM_RED=73,
+    DIG_GAM_BLUE=74,
+    GATE_CTRL=75,
+    SPI2_ENA=76,
+    POW_CTRL_2=77,
+    EQUA_TIM_CTRL=78,
+    PRO_MODE_CTRL=79,
+    PRO_MODE_ENA=80,
+    NVM_SET=81,
+    PRO_ACT=82
 };
 
 struct SAMPLE {
@@ -260,418 +260,418 @@ struct SAMPLE {
 #define MATRIX_COMMAND 240
 SAMPLE command_lookup[MATRIX_COMMAND] 
 {
-    // 1 NOP
+    // 0 NOP
     {
         .address =0X00,
         .length = 1,
     },
-    // 2 SWRESET
+    // 1 SWRESET
     {
         .address=0x01,
         .length=1,
 
     },
-    // 3 RD_ID
+    // 2 RD_ID
     {
         .address=0x04,
         .length=5, 
     },
-    // 4 RD_DIS
+    // 3 RD_DIS
     {
         .address=0x09,
         .length=6,
     },
-    // 5 RD_DIS_PW
+    // 4 RD_DIS_PW
     {
         .address=0x0A,
         .length=3,
     },
-    // 6 RD_DIS_MADCTL
+    // 5 RD_DIS_MADCTL
     {
         .address=0x0B,
         .length=3,
     },
-     //7 RD_DIS_COLMOD
+     //6 RD_DIS_COLMOD
     {
         .address=0x0C,
         .length=3,
     },
-      //8 RD_DD_IM
+      //7 RD_DD_IM
     {
         .address=0x0D,
         .length=3,
     },
-      //9 RD_DIS_SM
+      //8 RD_DIS_SM
     {
         .address=0x0E,
         .length=3,
     },
-        //10 READ_DD_SDR
+        //9 READ_DD_SDR
     {
         .address=0x0F,
         .length=3,
     },
-        //11 SLEEP_IN
+        //10 SLEEP_IN
     {
         .address=0x10,
         .length=1,
     },
-        //12 SLEEP_OUT
+        //11 SLEEP_OUT
     {
         .address=0x11,
         .length=1,
     },
-        //13 PT_DIS_ON
+        //12 PT_DIS_ON
     {
         .address=0x12,
         .length=1,
     },
-        //14 NOR_DIS_ON
+        //13 NOR_DIS_ON
     {
         .address=0x13,
         .length=1,
     },
-        //15 DIS_INV_OFF
+        //14 DIS_INV_OFF
     {
         .address=0x20,
         .length=1,
     },
-        //16 DIS_INV_ON
+        //15 DIS_INV_ON
     {
         .address=0x21,
         .length=1,
     },
-        //17 GAM_SET
+        //16 GAM_SET
     {
         .address=0x26,
         .length=2,
     },
-        //18 TURN_OFF_DIS
+        //17 TURN_OFF_DIS
     {
         .address=0x28,
         .length=1,
     },
-        //19 TURN_ON_DIS
+        //18 TURN_ON_DIS
     {
         .address=0x29,
         .length=1,
     },
-        //20 COL_ADD
+        //19 COL_ADD
     {
         .address=0x2A,
         .length=5,
     },
-        //21 ROW_ADD
+        //20 ROW_ADD
     {
         .address=0x2B,
         .length=5,
     },
-        //22 MEMO_WRI
+        //21 MEMO_WRI
     {
         .address=0x2C,
         .length=320, //what length for data
     },
-        //23 MEMO_REA
+        //22 MEMO_REA
     {
         .address=0x2E,
         .length=320, //what length for data
     },
-        //24 PAR_ARE
+        //23 PAR_ARE
     {
         .address=0x30,
         .length=5, 
     },
-        //25 VER_SCRO_DEF
+        //24 VER_SCRO_DEF
     {
         .address=0x33,
         .length=7, 
     },
-        //26 TEA_EFF_LIN_OFF
+        //25 TEA_EFF_LIN_OFF
     {
         .address=0x34,
         .length=1, 
     },
-        //27 TEA_EFF_LIN_ON
+        //26 TEA_EFF_LIN_ON
     {
         .address=0x35,
         .length=2, 
     },
-        //28 MEMO_ACCESS
+        //27 MEMO_ACCESS
     {
         .address=0x36,
         .length=2, 
     },
-        //29 VER_SCROL_ADD_RAM
+        //28 VER_SCROL_ADD_RAM
     {
         .address=0x37,
         .length=3, 
     },
-        //30 IDLE_MO_OFF
+        //29 IDLE_MO_OFF
     {
         .address=0x38,
         .length=2, 
     },
-        //31 IDLE_MO_ON
+        //30 IDLE_MO_ON
     {
         .address=0x39,
         .length=2, 
     },
-        //32 INTER_PIX_FOR
+        //31 INTER_PIX_FOR
     {
         .address=0x3A,
         .length=2, 
     },
-        //33 WRI_MEM_CON
+        //32 WRI_MEM_CON
     {
         .address=0x3C,
         .length=320, 
     },
-        //34 REA_MEM_CON
+        //33 REA_MEM_CON
     {
         .address=0x3E,
         .length=320, 
     },
-        //35 SET_TEAR_SCAN
+        //34 SET_TEAR_SCAN
     {
         .address=0x44,
         .length=3, 
     },
-        //36 GET_SCAN_LINE
+        //35 GET_SCAN_LINE
     {
         .address=0x45,
         .length=4, 
     },
-        //37 WRI_DIS_BRI
+        //36 WRI_DIS_BRI
     {
         .address=0x51,
         .length=2, 
     },
-        //38 REA_DIS_BRI_VAL
+        //37 REA_DIS_BRI_VAL
     {
         .address=0x52,
         .length=3, 
     },
-        //39 WRI_CTRL_DIS
+        //38 WRI_CTRL_DIS
     {
         .address=0x53,
         .length=2, 
     },
-        //40 REA_CTRL_VAL_DIS
+        //39 REA_CTRL_VAL_DIS
     {
         .address=0x54,
         .length=3, 
     },
-        //41 WRI_CON_ADAP_BRI_CC
+        //40 WRI_CON_ADAP_BRI_CC
     {
         .address=0x55,
         .length=2, 
     },
-        //42 REA_CON_ADAP_BRI_CC
+        //41 REA_CON_ADAP_BRI_CC
     {
         .address=0x56,
         .length=3, 
     },
-        //43 WRI_CABC
+        //42 WRI_CABC
     {
         .address=0x5E,
         .length=2, 
     },
-        //44 REA_CABC
+        //43 REA_CABC
     {
         .address=0x5F,
         .length=3, 
     },
-        //45 REA_BRI_CTRL_SELF_DIA
+        //44 REA_BRI_CTRL_SELF_DIA
     {
         .address=0x68,
         .length=3, 
     },
-        //46 REA_ID1
+        //45 REA_ID1
     {
         .address=0xDA,
         .length=3, 
     },
-        //47 REA_ID2
+        //46 REA_ID2
     {
         .address=0xDB,
         .length=3, 
     },
-        //48 REA_ID3
+        //47 REA_ID3
     {
         .address=0xDC,
         .length=3, 
     },
-        //921 RAM_CTRL
+        //48 RAM_CTRL
     {
         .address=0xB0,
         .length=3, 
     },
-        //922 RGB_CTRL
+        //49 RGB_CTRL
     {
         .address=0xB1,
         .length=4, 
     },
-        //923 POR_SET
+        //50 POR_SET
     {
         .address=0xB2,
         .length=6, 
     },
-        //924 FRA_CTRL
+        //51 FRA_CTRL
     {
         .address=0xB3,
         .length=4, 
     },
-        //925 PAR_CTRL
+        //52 PAR_CTRL
     {
         .address=0xB5,
         .length=2, 
     },
-        //926 GATE_CTRL_VGH_VGL
+        //53 GATE_CTRL_VGH_VGL
     {
         .address=0xB7,
         .length=2, 
     },
-        //927 GATE_TIME_ADJ
+        //54 GATE_TIME_ADJ
     {
         .address=0xB8,
         .length=5, 
     },
-        //928 DIG_GAM_ENA
+        //55 DIG_GAM_ENA
     {
         .address=0xBA,
         .length=2, 
     },
-        //929 VCOMS_SET
+        //56 VCOMS_SET
     {
         .address=0xBB,
         .length=2, 
     },
-        //9210 LCM_CTRL
+        //57 LCM_CTRL
     {
         .address=0xC0,
         .length=2, 
     },
-        //9211 ID_COD_SET
+        //58 ID_COD_SET
     {
         .address=0xC1,
         .length=4, 
     },
-        //9212 VDV_VDR
+        //59 VDV_VDR
     {
         .address=0xC2,
         .length=3, 
     },
-        //9213 VRH_SET
+        //60 VRH_SET
     {
         .address=0xC3,
         .length=2, 
     },
-        //9214 VDV_SET
+        //61 VDV_SET
     {
         .address=0xC4,
         .length=2, 
     },
-        //9215 VCOM_OFF_SET
+        //62 VCOM_OFF_SET
     {
         .address=0xC5,
         .length=2, 
     },
-        //9216 FRA_CTRL_NOR
+        //63 FRA_CTRL_NOR
     {
         .address=0xC6,
         .length=2, 
     },
-        //9217 CABC_CTRL
+        //64 CABC_CTRL
     {
         .address=0xC7,
         .length=2, 
     },
-        //9218 REG_VAL_SEL_1
+        //65 REG_VAL_SEL_1
     {
         .address=0xC8,
         .length=2, 
     },
-        //9219 REG_VAL_SEL_2
+        //66 REG_VAL_SEL_2
     {
         .address=0xCA,
         .length=2, 
     },
-        //9220 PMW_FREQ
+        //67 PMW_FREQ
     {
         .address=0xCC,
         .length=2, 
     },
-        //9221 POW_CTRL_1
+        //68 POW_CTRL_1
     {
         .address=0xD0,
         .length=3, 
     },
-        //9222 VAP_VAN
+        //69 VAP_VAN
     {
         .address=0xD2,
         .length=2, 
     },
-        //9223 COM_2_ENA
+        //70 COM_2_ENA
     {
         .address=0xDF,
         .length=5, 
     },
-        //9224 POS_VOL_GAM_CTRL
+        //71 POS_VOL_GAM_CTRL
     {
         .address=0xE0,
         .length=15, 
     },
-        //9225 NEG_VOL_GAM_CTRL
+        //72 NEG_VOL_GAM_CTRL
     {
         .address=0xE1,
         .length=15, 
     },
-        //9226 DIG_RAM_RED
+        //73 DIG_RAM_RED
     {
         .address=0xE2,
         .length=65, 
     },
-        //9227 DIG_RAM_BLUE
+        //74 DIG_RAM_BLUE
     {
         .address=0xE3,
         .length=65, 
     },
-        //9228 GATE_CTRL
+        //75 GATE_CTRL
     {
         .address=0xE4,
         .length=4, 
     },
-        //9229 SPI2_ENA
+        //76 SPI2_ENA
     {
         .address=0xE7,
         .length=2, 
     },
-        //9230 POW_CTRL_2
+        //77 POW_CTRL_2
     {
         .address=0xE8,
         .length=2, 
     },
-        //9231 EQUA_TIM_CTRL
+        //78 EQUA_TIM_CTRL
     {
         .address=0xE9,
         .length=4, 
     },
-        //9232 PRO_MODE_CTRL
+        //79 PRO_MODE_CTRL
     {
         .address=0xEC,
         .length=2, 
     },
-        //9233 PRO_MODE_ENA
+        //80 PRO_MODE_ENA
     {
         .address=0xFA,
         .length=5, 
     },
-        //9234 NVM_SET
+        //81 NVM_SET
     {
         .address=0xFC,
         .length=3, 
     },
-        //9235 PRO_ACT
+        //82 PRO_ACT
     {
         .address=0xFE,
         .length=3, 
