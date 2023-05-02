@@ -1,929 +1,252 @@
-#include <Arduino.h>
+/*
+ * This is an example sketch that shows how to toggle the display
+ * on and off at runtime to avoid screen burn-in.
+ * 
+ * The sketch also demonstrates how to erase a previous value by re-drawing the 
+ * older value in the screen background color prior to writing a new value in
+ * the same location. This avoids the need to call fillScreen() to erase the
+ * entire screen followed by a complete redraw of screen contents.
+ * 
+ * Originally written by Phill Kelley. BSD license.
+ * Adapted for ST77xx by Melissa LeBlanc-Williams
+ */
+
+#include <Adafruit_GFX.h>    // Core graphics library
+#include <Adafruit_ST7735.h> // Hardware-specific library for ST7735
+#include <Adafruit_ST7789.h> // Hardware-specific library for ST7789
 #include <SPI.h>
-#include<Arduino_GFX.h>
-#include <Adafruit_ST7789.h> 
-#include <avr/interrupt.h>
-#include <stdint.h>
-#include <iostream>
-#include "dyno_framework.h"
-#include "sensors.h"
-#include "pins.h"
 
-#define MOSI_P 11  //receive data
-#define MISO_P 12 //sending data
-#define SCK_P 13  //clock signal
-#define DC_P  9   //data selection
-//#define DC_P     //data selection
+#ifdef ADAFRUIT_HALLOWING
+  #define TFT_CS        39 // Hallowing display control pins: chip select
+  #define TFT_RST       37 // Display reset
+  #define TFT_DC        38 // Display data/command select
+  #define TFT_BACKLIGHT  7 // Display backlight pin
 
-#define CS_P   10   //pin controller, connect to slave
-#define RES_P 7   //pin for reset signal
-#define IM0_P     // IM0=0, IM1=1 
-#define IM1_P    //4 line 8 bit serial mode
-   
+#elif defined(ARDUINO_FEATHER_ESP32) // Feather Huzzah32
+  #define TFT_CS         14
+  #define TFT_RST        15
+  #define TFT_DC         32
 
+#elif defined(ESP8266)
+  #define TFT_CS         4
+  #define TFT_RST        16                                            
+  #define TFT_DC         5
 
-// ****************************************************************************
-// SPISettings settings = SPISettings(1000000, MSBFIRST, SPI_MODE0);//setting update to the following line:
+#else
+  // For the breakout board, you can use any 2 or 3 pins.
+  // These pins will also work for the 1.8" TFT shield.
+  #define TFT_CS        8
+  #define TFT_RST        1 // Or set to -1 and connect to Arduino RESET pin
+  #define TFT_DC         9
+#endif
 
-SPISettings settings = SPISettings(1000000, MSBFIRST, SPI_MODE3); //SPI packet formating and clock settings
+#define SerialDebugging true
 
+// OPTION 1 (recommended) is to use the HARDWARE SPI pins, which are unique
+// to each board and not reassignable. For Arduino Uno: MOSI = pin 11 and
+// SCLK = pin 13. This is the fastest mode of operation and is required if
+// using the breakout board's microSD card.
 
-    // ***********************************************************************************
-//make sure all lines of code are indented correctly (see next stared section for example)
-void sendCommand(uint8_t cmd)
-{
-        Serial.println("send Command");
-    digitalWrite(DC_P, LOW); //Setting Data/command pin to command 
+// For 1.44" and 1.8" TFT with ST7735 (including HalloWing) use:
+// Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
 
-    digitalWrite(CS_P, LOW);
-    delay(5);
-        // Serial.println("f222");
+// For 1.3", 1.54", and 2.0" TFT with ST7789:
+Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_RST);
 
-        // Serial.println("f333");
-    SPI.beginTransaction(settings);
-    delay(5);
-            // Serial.println("f321");
+// OPTION 2 lets you interface the display using ANY TWO or THREE PINS,
+// tradeoff being that performance is not as fast as hardware SPI above.
+//#define TFT_MOSI 11  // Data out
+//#define TFT_SCLK 13  // Clock out
+//Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);
 
-    SPI.transfer(cmd);
-    // ***********************************************************************************
-                // Serial.println("f444");// not indented correctly
-    delay(5);//indented correctly
+// connect a push button between ground and...
+const uint8_t   Button_pin              = 2;
 
-    // digitalWrite(CS_P, HIGH);
-        Serial.println("done send Command");
-    // SPI.endTransaction();
-}
+// color definitions
+const uint16_t  Display_Color_Black        = 0x0000;
+const uint16_t  Display_Color_Blue         = 0x001F;
+const uint16_t  Display_Color_Red          = 0xF800;
+const uint16_t  Display_Color_Green        = 0x07E0;
+const uint16_t  Display_Color_Cyan         = 0x07FF;
+const uint16_t  Display_Color_Magenta      = 0xF81F;
+const uint16_t  Display_Color_Yellow       = 0xFFE0;
+const uint16_t  Display_Color_White        = 0xFFFF;
 
-uint8_t sendData(uint8_t data)
-{   
-    uint8_t data_in = 0;
+// The colors we actually want to use
+uint16_t        Display_Text_Color         = Display_Color_Blue;
+uint16_t        Display_Backround_Color    = 0xFF6F;
 
-        Serial.println("sendData");
-    digitalWrite(DC_P, HIGH);
+// assume the display is off until configured in setup()
+bool            isDisplayVisible        = false;
 
-    // digitalWrite(CS_P,LOW);
-        Serial.println("222");
-    delay(5);
-    // SPI.beginTransaction(settings);
+// declare size of working string buffers. Basic strlen("d hh:mm:ss") = 10
+const size_t    MaxString               = 16;
 
-        Serial.println("333.555");
-    delay(5);
-    
-    data_in = SPI.transfer(data);
-    
-        Serial.println("333");
-    delay(5);
-    digitalWrite(CS_P, HIGH);
-        Serial.println("444");
+// the string being displayed on the SSD1331 (initially empty)
+char oldTimeString[MaxString]           = { 0 };
 
-    // SPI.endTransaction();
-        Serial.println("done sendData");
-    return data_in;
- }
+// the interrupt service routine affects this
+volatile bool   isButtonPressed         = false;
 
 
-
-
-/*void command(unsigned int d)
-{
-    unsigned char i;
-    unsigned char mask = 0x80;
-    digitalWrite(DC_P, LOW); //Setting Data/command pin to command 
-    digitalWrite(CS_P, LOW); //Enabling controller
-    //For loop to pass data one bit at a time 
-    for(i=0;i<8;i++)
-    {
-        digitalWrite(SCK_P, LOW); //Setting clock low
-        //Determine if 1 or zero
-        if((d & mask) >> 7 == 1)
-         {
-            digitalWrite(MOSI,HIGH);
-         }
-        else
-        {
-            digitalWrite(MOSI,LOW);
-        }
-        digitalWrite(SCK_P, HIGH); //Data clocked in on rising edge
-        d = d << 1; //shift byte value over by one bit
+// interrupt service routine
+void senseButtonPressed() {
+    if (!isButtonPressed) {
+        isButtonPressed = true;
     }
-    digitalWrite(CS_P, HIGH); //disabling controller
 }
-void data(unsigned int d)
-{
-    unsigned char i;
-    unsigned char mask = 0x80;
 
-    digitalWrite(DC_P, HIGH); //Setting Data/command pin to data 
-    digitalWrite(CS_P, LOW); //Enabling controller
-    //For loop to pass data one bit at a time in each byte 
-    for(i=0;i<8;i++)
-    {
-        digitalWrite(SCK_P, LOW); //Setting clock low
-        //Determine if 1 or 0
-        if((d & mask) >> 7 == 1)
-        {
-            digitalWrite(MOSI, HIGH); //Sending bit as 1 }
-        }
-        else 
-        {
-            digitalWrite(MOSI, LOW); //Sending bit as 0
-        }
-    digitalWrite(SCK_P, HIGH); //Data clocked in on rising edge 
-    d = d << 1; //shift byte value over by one bit
+
+void displayUpTime() {
+
+    // calculate seconds, truncated to the nearest whole second
+    unsigned long upSeconds = millis() / 1000;
+
+    // calculate days, truncated to nearest whole day
+    unsigned long days = upSeconds / 86400;
+
+    // the remaining hhmmss are
+    upSeconds = upSeconds % 86400;
+
+    // calculate hours, truncated to the nearest whole hour
+    unsigned long hours = upSeconds / 3600;
+
+    // the remaining mmss are
+    upSeconds = upSeconds % 3600;
+
+    // calculate minutes, truncated to the nearest whole minute
+    unsigned long minutes = upSeconds / 60;
+
+    // the remaining ss are
+    upSeconds = upSeconds % 60;
+
+    // allocate a buffer
+    char newTimeString[MaxString] = { 0 };
+
+    // construct the string representation
+    sprintf(
+        newTimeString,
+        "%lu %02lu:%02lu:%02lu",
+        days, hours, minutes, upSeconds
+    );
+
+    // has the time string changed since the last tft update?
+    if (strcmp(newTimeString,oldTimeString) != 0) {
+
+        // yes! home the cursor
+        tft.setCursor(0,0);
+
+        // change the text color to the background color
+        tft.setTextColor(Display_Backround_Color);
+
+        // redraw the old value to erase
+        tft.print(oldTimeString);
+
+        // home the cursor
+        tft.setCursor(0,0);
+        
+        // change the text color to foreground color
+        tft.setTextColor(Display_Text_Color);
+    
+        // draw the new time value
+        tft.print(newTimeString);
+    
+        // and remember the new value
+        strcpy(oldTimeString,newTimeString);
     }
- digitalWrite(CS_P, HIGH); //disabling controller
-}*/
-const uint32_t NORMAL_DIS_ON=0X13;
-const uint32_t IDLE_ON=0X39;
+}
 
-const uint32_t EXIT_SLEEP=0x11u;
+void setup() {
 
-const uint32_t PIXEL_FORMAT = 0x3A;
-const uint32_t PORCH_SET= 0xB2;
+    // button press pulls pin LOW so configure HIGH
+    pinMode(Button_pin,INPUT_PULLUP);
 
-const uint32_t VCOM_SET=0xBB;
-const uint32_t LCM_CONT=0xC0;;
-const uint32_t  VDV_VRH=0xC2;
+    // use an interrupt to sense when the button is pressed
+    attachInterrupt(digitalPinToInterrupt(Button_pin), senseButtonPressed, FALLING);
 
-const uint32_t FRAME_CTRL=0xC6;
-const uint32_t POWER_CTRL=0xD0;
+    #if (SerialDebugging)
+    Serial.begin(115200); while (!Serial); Serial.println();
+    #endif
 
-const uint32_t X_ADDRESS=0x2A;
-const uint32_t Y_ADDRESS=0x2B;
+    // settling time
+    delay(250);
 
-uint16_t config_old;
+    // ignore any power-on-reboot garbage
+    isButtonPressed = false;
+
+    #ifdef ADAFRUIT_HALLOWING
+      // HalloWing is a special case. It uses a ST7735R display just like the
+      // breakout board, but the orientation and backlight control are different.
+      tft.initR(INITR_HALLOWING);        // Initialize HalloWing-oriented screen
+      pinMode(TFT_BACKLIGHT, OUTPUT);
+      digitalWrite(TFT_BACKLIGHT, HIGH); // Backlight on
+    #else
+      // Use this initializer if using a 1.8" TFT screen:
+    //   tft.initR(INITR_BLACKTAB);      // Init ST7735S chip, black tab
+    
+      // OR use this initializer (uncomment) if using a 1.44" TFT:
+      //tft.initR(INITR_144GREENTAB); // Init ST7735R chip, green tab
+    
+      // OR use this initializer (uncomment) if using a 0.96" 180x60 TFT:
+      //tft.initR(INITR_MINI160x80);  // Init ST7735S mini display
+    
+      // OR use this initializer (uncomment) if using a 1.54" 240x240 TFT:
+      //tft.init(240, 240);           // Init ST7789 240x240
+
+      // OR use this initializer (uncomment) if using a 2.0" 320x240 TFT:
+      tft.init(240, 320);           // Init ST7789 320x240
+  
+      // SPI speed defaults to SPI_DEFAULT_FREQ defined in the library, you can override it here
+      // Note that speed allowable depends on chip and quality of wiring, if you go too fast, you
+      // may end up with a black screen some times, or all the time.
+      tft.setSPISpeed(5000000);
+    #endif
+
+    // initialise the display
+    tft.setFont();
+    tft.fillScreen(Display_Backround_Color);
+    tft.setTextColor(Display_Text_Color);
+    tft.setTextSize(3);
+    tft.invertDisplay(false);//GOOD JOB JEREMY
+    // the display is now on
+    isDisplayVisible = true;
+    tft.drawCircle(40, 40, 20, Display_Color_Blue );
+    tft.drawCircle(20,20,10, Display_Color_Green);
+    
+
+    // while (1) {
+    //     ;
+    // }
+}
 
 
+void loop() {
 
+    // unconditional display, regardless of whether display is visible
+    displayUpTime();
 
-// millis
+    // has the button been pressed?
+    if (isButtonPressed) {
+        
+        // yes! toggle display visibility
+        isDisplayVisible = !isDisplayVisible;
 
-unsigned long starttime1=0;// variable to store the start time
-unsigned long target=1000; //how often the code should update
-void SPI_init(uint8_t, uint8_t, uint8_t);
-void config_chip(void);
-int SPI_chip_read(uint16_t);
+        // apply
+        tft.enableDisplay(isDisplayVisible);
 
-// Adafruit_ST7789 tft= Adafruit_ST7789(CS_P, DC_P, RES_P);
+        #if (SerialDebugging)
+        Serial.print("button pressed @ ");
+        Serial.print(millis());
+        Serial.print(", display is now ");
+        Serial.println((isDisplayVisible ? "ON" : "OFF"));
+        #endif
 
-enum INDEX  {
-    NOP=0,
-    SWRESET=1,
-    RD_ID=2,
-    RD_DIS=3,
-    RD_DIS_PW=4,
-    RD_DIS_MADCTL=5,
-    RD_DIS_COLMOD=6,
-    READ_DD_IM=7,
-    READ_DD_SM=8,
-    READ_DD_SDR=9,
-    SLEEPIN=10,
-    SLEEPOUT=11,
-    PT_DIS_ON=12,
-    NOR_DIS_ON=13,
-    DIS_INV_OFF=14,
-    DIS_INV_ON=15,
-    GAM_SET=16,
-    TURN_OFF_DIS=17,
-    TURN_ON_DIS=18,
-    COL_ADD=19,
-    ROW_ADD=20,
-    MEMO_WRI=21,
-    MEMO_REA=22,
-    PAR_ARE=23,
-    VER_SCRO_DEF=24,
-    TEA_EFF_LIN_OFF=25,
-    TEA_EFF_LIN_ON=26,
-    MEMO_ACCESS=27,
-    VER_SCROL_ADD_RAM=28,
-    IDLE_MO_OFF=29,
-    IDLE_MO_ON=30,
-    INTER_PIX_FOR=31,
-    WRI_MEM_CON=32,
-    REA_MEM_CON=33,
-    SET_TEAR_SCAN=34,
-    GET_SCAN_LINE=35,
-    WRI_DIS_BRI=36,
-    REA_DIS_BRI_VAL=37,
-    WRI_CTRL_DIS=38,
-    REA_CTRL_VAL_DIS=39,
-    WRI_CON_ADAP_BRI_CC=40,
-    REA_CON_ADP_BRI_CTRL=41,
-    WRI_CABC=42,
-    REA_CABC=43,
-    REA_BRI_CTRL_SELF_DIA=44,
-    REA_ID1=45,
-    REA_ID2=46,
-    REA_ID3=47,
-    RAM_CTRL=48,
-    RGB_CTRL=49,
-    POR_SET=50,
-    FRA_CTRL=51,
-    PAR_CTRL=52,
-    GATE_CTRL_VGH_VGL=53,
-    GATE_TIME_ADJ=54,
-    DIG_GAM_ENA=55,
-    VCOMS_SET=56,
-    LCM_CTRL=57,
-    ID_COD_SET=58,
-    VDV_VDR=59,
-    VRH_SET=60,
-    VDV_SET=61,
-    VCOMS_OFF_SET=62,
-    FRA_CTRL_NOR=63,
-    CABC_CTRL=64,
-    REG_VAL_SEL_1=65,
-    REG_VAL_SEL_2=66,
-    PMW_FREQ=67,
-    POW_CTRL_1=68,
-    VAP_VAN=69,
-    COM_2_ENA=70,
-    POS_VOL_GAM_CTRL=71,
-    NEG_VOL_GAM_CTRL=72,
-    DIG_GAM_RED=73,
-    DIG_GAM_BLUE=74,
-    GATE_CTRL=75,
-    SPI2_ENA=76,
-    POW_CTRL_2=77,
-    EQUA_TIM_CTRL=78,
-    PRO_MODE_CTRL=79,
-    PRO_MODE_ENA=80,
-    NVM_SET=81,
-    PRO_ACT=82
-};
-
-struct SAMPLE {
-    uint8_t address;
-    int length;
-};
-
-#define MATRIX_COMMAND 240
-SAMPLE command_lookup[MATRIX_COMMAND] 
-{
-    // 0 NOP
-    {
-        .address =0X00,
-        .length = 1,
-    },
-    // 1 SWRESET
-    {
-        .address=0x01,
-        .length=1,
-
-    },
-    // 2 RD_ID
-    {
-        .address=0x04,
-        .length=5, 
-    },
-    // 3 RD_DIS
-    {
-        .address=0x09,
-        .length=6,
-    },
-    // 4 RD_DIS_PW
-    {
-        .address=0x0A,
-        .length=3,
-    },
-    // 5 RD_DIS_MADCTL
-    {
-        .address=0x0B,
-        .length=3,
-    },
-     //6 RD_DIS_COLMOD
-    {
-        .address=0x0C,
-        .length=3,
-    },
-      //7 RD_DD_IM
-    {
-        .address=0x0D,
-        .length=3,
-    },
-      //8 RD_DIS_SM
-    {
-        .address=0x0E,
-        .length=3,
-    },
-        //9 READ_DD_SDR
-    {
-        .address=0x0F,
-        .length=3,
-    },
-        //10 SLEEP_IN
-    {
-        .address=0x10,
-        .length=1,
-    },
-        //11 SLEEP_OUT
-    {
-        .address=0x11,
-        .length=1,
-    },
-        //12 PT_DIS_ON
-    {
-        .address=0x12,
-        .length=1,
-    },
-        //13 NOR_DIS_ON
-    {
-        .address=0x13,
-        .length=1,
-    },
-        //14 DIS_INV_OFF
-    {
-        .address=0x20,
-        .length=1,
-    },
-        //15 DIS_INV_ON
-    {
-        .address=0x21,
-        .length=1,
-    },
-        //16 GAM_SET
-    {
-        .address=0x26,
-        .length=2,
-    },
-        //17 TURN_OFF_DIS
-    {
-        .address=0x28,
-        .length=1,
-    },
-        //18 TURN_ON_DIS
-    {
-        .address=0x29,
-        .length=1,
-    },
-        //19 COL_ADD
-    {
-        .address=0x2A,
-        .length=5,
-    },
-        //20 ROW_ADD
-    {
-        .address=0x2B,
-        .length=5,
-    },
-        //21 MEMO_WRI
-    {
-        .address=0x2C,
-        .length=320, //what length for data
-    },
-        //22 MEMO_REA
-    {
-        .address=0x2E,
-        .length=320, //what length for data
-    },
-        //23 PAR_ARE
-    {
-        .address=0x30,
-        .length=5, 
-    },
-        //24 VER_SCRO_DEF
-    {
-        .address=0x33,
-        .length=7, 
-    },
-        //25 TEA_EFF_LIN_OFF
-    {
-        .address=0x34,
-        .length=1, 
-    },
-        //26 TEA_EFF_LIN_ON
-    {
-        .address=0x35,
-        .length=2, 
-    },
-        //27 MEMO_ACCESS
-    {
-        .address=0x36,
-        .length=2, 
-    },
-        //28 VER_SCROL_ADD_RAM
-    {
-        .address=0x37,
-        .length=3, 
-    },
-        //29 IDLE_MO_OFF
-    {
-        .address=0x38,
-        .length=2, 
-    },
-        //30 IDLE_MO_ON
-    {
-        .address=0x39,
-        .length=2, 
-    },
-        //31 INTER_PIX_FOR
-    {
-        .address=0x3A,
-        .length=2, 
-    },
-        //32 WRI_MEM_CON
-    {
-        .address=0x3C,
-        .length=320, 
-    },
-        //33 REA_MEM_CON
-    {
-        .address=0x3E,
-        .length=320, 
-    },
-        //34 SET_TEAR_SCAN
-    {
-        .address=0x44,
-        .length=3, 
-    },
-        //35 GET_SCAN_LINE
-    {
-        .address=0x45,
-        .length=4, 
-    },
-        //36 WRI_DIS_BRI
-    {
-        .address=0x51,
-        .length=2, 
-    },
-        //37 REA_DIS_BRI_VAL
-    {
-        .address=0x52,
-        .length=3, 
-    },
-        //38 WRI_CTRL_DIS
-    {
-        .address=0x53,
-        .length=2, 
-    },
-        //39 REA_CTRL_VAL_DIS
-    {
-        .address=0x54,
-        .length=3, 
-    },
-        //40 WRI_CON_ADAP_BRI_CC
-    {
-        .address=0x55,
-        .length=2, 
-    },
-        //41 REA_CON_ADAP_BRI_CC
-    {
-        .address=0x56,
-        .length=3, 
-    },
-        //42 WRI_CABC
-    {
-        .address=0x5E,
-        .length=2, 
-    },
-        //43 REA_CABC
-    {
-        .address=0x5F,
-        .length=3, 
-    },
-        //44 REA_BRI_CTRL_SELF_DIA
-    {
-        .address=0x68,
-        .length=3, 
-    },
-        //45 REA_ID1
-    {
-        .address=0xDA,
-        .length=3, 
-    },
-        //46 REA_ID2
-    {
-        .address=0xDB,
-        .length=3, 
-    },
-        //47 REA_ID3
-    {
-        .address=0xDC,
-        .length=3, 
-    },
-        //48 RAM_CTRL
-    {
-        .address=0xB0,
-        .length=3, 
-    },
-        //49 RGB_CTRL
-    {
-        .address=0xB1,
-        .length=4, 
-    },
-        //50 POR_SET
-    {
-        .address=0xB2,
-        .length=6, 
-    },
-        //51 FRA_CTRL
-    {
-        .address=0xB3,
-        .length=4, 
-    },
-        //52 PAR_CTRL
-    {
-        .address=0xB5,
-        .length=2, 
-    },
-        //53 GATE_CTRL_VGH_VGL
-    {
-        .address=0xB7,
-        .length=2, 
-    },
-        //54 GATE_TIME_ADJ
-    {
-        .address=0xB8,
-        .length=5, 
-    },
-        //55 DIG_GAM_ENA
-    {
-        .address=0xBA,
-        .length=2, 
-    },
-        //56 VCOMS_SET
-    {
-        .address=0xBB,
-        .length=2, 
-    },
-        //57 LCM_CTRL
-    {
-        .address=0xC0,
-        .length=2, 
-    },
-        //58 ID_COD_SET
-    {
-        .address=0xC1,
-        .length=4, 
-    },
-        //59 VDV_VDR
-    {
-        .address=0xC2,
-        .length=3, 
-    },
-        //60 VRH_SET
-    {
-        .address=0xC3,
-        .length=2, 
-    },
-        //61 VDV_SET
-    {
-        .address=0xC4,
-        .length=2, 
-    },
-        //62 VCOM_OFF_SET
-    {
-        .address=0xC5,
-        .length=2, 
-    },
-        //63 FRA_CTRL_NOR
-    {
-        .address=0xC6,
-        .length=2, 
-    },
-        //64 CABC_CTRL
-    {
-        .address=0xC7,
-        .length=2, 
-    },
-        //65 REG_VAL_SEL_1
-    {
-        .address=0xC8,
-        .length=2, 
-    },
-        //66 REG_VAL_SEL_2
-    {
-        .address=0xCA,
-        .length=2, 
-    },
-        //67 PMW_FREQ
-    {
-        .address=0xCC,
-        .length=2, 
-    },
-        //68 POW_CTRL_1
-    {
-        .address=0xD0,
-        .length=3, 
-    },
-        //69 VAP_VAN
-    {
-        .address=0xD2,
-        .length=2, 
-    },
-        //70 COM_2_ENA
-    {
-        .address=0xDF,
-        .length=5, 
-    },
-        //71 POS_VOL_GAM_CTRL
-    {
-        .address=0xE0,
-        .length=15, 
-    },
-        //72 NEG_VOL_GAM_CTRL
-    {
-        .address=0xE1,
-        .length=15, 
-    },
-        //73 DIG_RAM_RED
-    {
-        .address=0xE2,
-        .length=65, 
-    },
-        //74 DIG_RAM_BLUE
-    {
-        .address=0xE3,
-        .length=65, 
-    },
-        //75 GATE_CTRL
-    {
-        .address=0xE4,
-        .length=4, 
-    },
-        //76 SPI2_ENA
-    {
-        .address=0xE7,
-        .length=2, 
-    },
-        //77 POW_CTRL_2
-    {
-        .address=0xE8,
-        .length=2, 
-    },
-        //78 EQUA_TIM_CTRL
-    {
-        .address=0xE9,
-        .length=4, 
-    },
-        //79 PRO_MODE_CTRL
-    {
-        .address=0xEC,
-        .length=2, 
-    },
-        //80 PRO_MODE_ENA
-    {
-        .address=0xFA,
-        .length=5, 
-    },
-        //81 NVM_SET
-    {
-        .address=0xFC,
-        .length=3, 
-    },
-        //82 PRO_ACT
-    {
-        .address=0xFE,
-        .length=3, 
-    },
-
-};
-
-int read_lcd_register(INDEX idx, uint8_t* buffer)
-{
-    const SAMPLE* sample =&command_lookup[idx];
-    int idy=0;
-    int status =0;
-    Serial.println("read_lcd_register -> Reading register...\n");
-
-    //Set data/command //digitalWrite(DC_P,LOW);//Activate SPI 
-    digitalWrite(CS_P, LOW);
-    //for debug
-    delay(5);
-    // Check the datasheet if this should be a transfer16. NOTE THE 16 PART DEPENDS ON THE WAVEFORM!
-    SPI.transfer(sample->address);
-    //  SPI.transfer(0);
-    // TODO: Determine if the DC pin needs to be flipped here by the LCD driver datasheet.
-        digitalWrite(DC_P,LOW);//ADD
-
-    //Read data into the buffer. 
-    //The data length will change per command structure (based on the length that defined)
-    //Draw the data through the buffer
-    for (idy = 0; idy<sample->length; idy++)
-    {
-        buffer[idy]= SPI.transfer(0x00);
-        Serial.print("buffer: ");Serial.println(buffer[idy],HEX);  
-        delay(1);
+        // confirm button handled
+        isButtonPressed = false;
+        
     }
-            Serial.print(sample->address,HEX);
 
-    //For debug
-    delay(5);
-    //end SPI transaction
-    SPI.endTransaction();
-    //Set CS high
-    digitalWrite(CS_P,HIGH);
-    return status;
-
-}
-void setup()
-{
-    delay(5000);
-    Serial.begin(9600);
-        Serial.println("hh");
-
-    SPI.begin(); 
-        Serial.println("b");
-    //intitalizing pinMode
-    // pinMode(13, OUTPUT);
-
-    // clock was not initialized as output
-    // *****************************************************
-    pinMode(SCK_P, OUTPUT);
-    pinMode(MOSI_P, OUTPUT);
-    pinMode(MISO_P, INPUT);
-
-    pinMode(DC_P, OUTPUT);
-    pinMode(CS_P, OUTPUT);
-    pinMode(RES_P, OUTPUT);
-    digitalWrite(RES_P, HIGH);
-    delay(500);
-    // pinMode(IM1_P, OUTPUT);
-    //pinMode(SS_P, INPUT);
-        Serial.println("pinMode");
-        SPI_init(MOSI_P, MISO_P,SCK_P);
-
-    //Factory initialization
-    // sendCommand(TURN_OFF_DIS);//Turn off display
-    //     Serial.println("off done");
-
-    // sendCommand(EXIT_SLEEP);//Exit sleep mode
-    // sendCommand(MEMO_ACCESS); //MADCTL: memory sendData access control Old: 0x88 
-    // sendData(0x88); 
-    // sendCommand(PIXEL_FORMAT);
-    // sendData(0x66); //COLMOD: Interface Pixel format (18-bits per pixel @ 262K colors)
-    // sendCommand(PORCH_SET);
-    // sendData(0x0C);
-    // sendData(0x0C);
-    // sendData(0x00);
-    // sendData(0x33);
-    // sendData(0x33); //PORCTRK: Porch setting
-    // sendCommand(GATE_CTRL);
-    // sendData(0x35); //GCTRL: Gate Control
-    // sendCommand(VCOM_SET);
-    // sendData(0x2B); //VCOMS: VCOM setting
-    // sendCommand(LCM_CONT);
-    // sendData(0x2C); //LCMCTRL: LCM Control
-    // sendCommand(VDV_VRH);
-    // sendData(0x01);
-    // sendData(0xFF); //VDVVRHEN: VDV and VRH sendCommand Enable
-    // sendCommand(VRH_SET);
-    // sendData(0x11); //VRHS: VRH set
-    // sendCommand(VDV_SET);
-    // sendData(0x20); //VDVS: VDV Set
-    // sendCommand(FRAME_CTRL);
-    // sendData(0x0F); //FRCTRL2: Frame Rate control in normal mode 
-    // sendCommand(POWER_CTRL);
-    // sendData(0xA4);
-    // sendData(0xA1);//PWCTRL1: Power Control 1
-    // sendCommand(POS_VOL_GAM_CTRL);
-    // sendData(0xD0);
-    // sendData(0x00);
-    // sendData(0x05);
-    // sendData(0x0E);
-    // sendData(0x15);
-    // sendData(0x0D);
-    // sendData(0x37);
-    // sendData(0x43);
-    // sendData(0x47);
-    // sendData(0x09);
-    // sendData(0x15);
-    // sendData(0x12);
-    // sendData(0x16);
-    // sendData(0x19); //PVGAMCTRL: Positive Voltage Gamma control
-    // sendCommand(NEG_VOL_GAM_CTRL);
-    // sendData(0xD0);
-    // sendData(0x00);
-    // sendData(0x05);
-    // sendData(0x0D);
-    // sendData(0x0C);
-    // sendData(0x06);
-    // sendData(0x2D);
-    // sendData(0x44);
-    // sendData(0x40);
-    // sendData(0x0E);
-    // sendData(0x1C);
-    // sendData(0x18);
-    // sendData(0x16);
-    // sendData(0x19); //NVGAMCTRL: Negative Voltage Gamma Control
-    // sendCommand(X_ADDRESS);
-    // sendData(0x00);
-    // sendData(0x00);
-    // sendData(0x00);
-    // sendData(0xEF); //X address set
-    // sendCommand(Y_ADDRESS);
-    // sendData(0x00);
-    // sendData(0x00);
-    // sendData(0x01);
-    // sendData(0x3F); //Y address set
-    // sendCommand(0x29);  
-    // delay(10);      
-
-    
-    // ******************************************************
-    // config_chip(); //this line was for my specific code. It is not applicable here
-    Serial.println("Done Init");
-    uint8_t buffer[100] = { 0 };
-    
-    read_lcd_register(RD_ID, &buffer[0]);
-    while(1);
-}
-
-void loop()
-{
-    Serial.println("start void loop");
-
-    //direction to read value
-    /*sendCommand(MEMO_ACCESS);
-    sendData(000000); //top to bottom,left to right,
-    sendCommand(NORMAL_DIS_ON);    //normal mode,refresh top to bottom,RGB,refresh left to right
-    sendCommand(TURN_ON_DIS);
-    sendCommand(IDLE_ON);*/
-
-    /************************************************************************************************/
-    //add WRCTRLD commands here to turn screen on or off.
-
-    // sendCommand(0x0C); //Read RDDCOLMOD
-    // uint8_t data_out_1 = sendData(0x00); 
-    // Serial.print("Read Value 1: ");Serial.println(data_out_1);
-
-    sendCommand(0x04);  
-    uint8_t data_out = sendData(0x00);
-    Serial.print("Read Value1: ");Serial.println(data_out,HEX);
-    
-     data_out = sendData(0x00);
-    Serial.print("Read Value2: ");Serial.println(data_out,HEX);
-
-     data_out = sendData(0x00);
-    Serial.print("Read Value3: ");Serial.println(data_out,HEX);
-
-     data_out = sendData(0x00);
-    Serial.print("Read Value4: ");Serial.println(data_out,HEX);
-
-     data_out = sendData(0x00);
-    Serial.print("Read Value5: ");Serial.println(data_out,HEX);
-
-
-    // sendData(0b00000010);
-    
-
-    // sendData(0b10101010);
-
-    Serial.println("1");
-    delay(1000);
-    
-    
-}
-
-
-void SPI_init(uint8_t MOSI, uint8_t MISO, uint8_t SCK)
-{
-    SPI.setMOSI(MOSI);
-    SPI.setMISO(MISO);
-    SPI.setSCK(SCK);
-    SPI.begin();
-
-}
-void config_chip(void)
-{
-    digitalWrite(CS_P, LOW);
-    config_old=SPI.transfer(ROW_ADD);
-    SPI.transfer(config_old & !(1<<6));
-    
-}
-
-int SPI_Chip_Read(uint16_t address)
-{
-    SPI.transfer(address);
-    uint16_t value =SPI.transfer(0);
-    return value;
-}
-// send a single pixel(ChatGPT)
-
-void test(void)
- {
-   //digitalWrite(RES_P,LOW);
-    SPI.beginTransaction(settings);
-        Serial.println("begin test");
-
-    digitalWrite(CS_P,LOW);
-    sendCommand(COL_ADD); //columns 
-    sendData(0x00);
-    sendData(0x77); //77
-        Serial.println("col add");
-
-    sendCommand(ROW_ADD); //row 
-    sendData(0x00);
-    sendData(0x63); //99
-          Serial.println("row add");
-
-    sendCommand(MEMO_WRI);
-   // SPI.transfer(MEMO_WRI);
-    SPI.transfer16(0xF800);
-    digitalWrite(CS_P, HIGH);
-    SPI.endTransaction();
-        Serial.println("end test");
-
+    // no need to be in too much of a hurry
+    delay(100);
    
 }
-
