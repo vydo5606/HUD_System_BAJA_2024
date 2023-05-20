@@ -16,8 +16,8 @@
 
   // These pins will also work for the 1.8" TFT shield.
   #define TFT_CS        10
-  #define TFT_RST        1 // Or set to -1 and connect to Arduino RESET pin
-  #define TFT_DC         9
+  #define TFT_RST        9 // Or set to -1 and connect to Arduino RESET pin
+  #define TFT_DC         8
   #define TFT_MOSI       11
   #define TFT_MISO       12
   #define TFT_SCLK       13
@@ -27,9 +27,6 @@
 // to each board and not reassignable. For Arduino Uno: MOSI = pin 11 and
 // SCLK = pin 13. This is the fastest mode of operation and is required if
 // using the breakout board's microSD card.
-
-// For 1.44" and 1.8" TFT with ST7735 (including HalloWing) use:
-// Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
 
 // For 1.3", 1.54", and 2.0" TFT with ST7789:
 Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_RST);
@@ -61,10 +58,10 @@ const size_t    MaxString               = 16;
 char oldTimeString[MaxString]           = { 0 };
 
 // the interrupt service routine affects this
-volatile bool   isButtonPressed         = false;
+//volatile bool   isButtonPressed         = false;
 
 
-// interrupt service routine
+//interrupt service routine
 /*void senseButtonPressed() {
     if (!isButtonPressed) {
         isButtonPressed = true;
@@ -139,7 +136,7 @@ void setup()
 {
 
     // button press pulls pin LOW so configure HIGH
-    //pinMode(Button_pin,INPUT_PULLUP);
+   // pinMode(Button_pin,INPUT_PULLUP);
 
     // use an interrupt to sense when the button is pressed
     //attachInterrupt(digitalPinToInterrupt(Button_pin), senseButtonPressed, FALLING);
@@ -156,7 +153,7 @@ void setup()
     delay(250);
 
     // ignore any power-on-reboot garbage
-    isButtonPressed = false;
+    //isButtonPressed = false;
       //use this initializer (uncomment) if using a 2.0" 320x240 TFT:
       tft.init(240, 320);           // Init ST7789 320x240
       tft.setSPISpeed(20000000);
@@ -170,8 +167,7 @@ void setup()
     tft.invertDisplay(false);//GOOD JOB JEREMY
     // the display is now on
     isDisplayVisible = true;
-   
-
+    Serial.println("Screen is in IDLE mode");
 }
 
 
@@ -182,7 +178,7 @@ void loop()
     displayUpTime();
 
     // has the button been pressed?
-    if (isButtonPressed) {
+   /* if (isButtonPressed) {
         
         // yes! toggle display visibility
         isDisplayVisible = !isDisplayVisible;
@@ -200,7 +196,7 @@ void loop()
         // confirm button handled
         isButtonPressed = false;
         
-    }
+    }*/
 
     delay(100);
    
