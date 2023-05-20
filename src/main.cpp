@@ -167,7 +167,11 @@ void setup()
     tft.invertDisplay(false);//GOOD JOB JEREMY
     // the display is now on
     isDisplayVisible = true;
+    //Show the screen is in IDLE Mode
     Serial.println("Screen is in IDLE mode");
+    tft.setCursor(30,30);
+    tft.setTextColor(COLOR_RED);
+    tft.println("IDLE Mode");
 }
 
 
@@ -195,6 +199,8 @@ void loop()
 
         // confirm button handled
         //isButtonPressed = false;*/
+        // yes! home the cursor
+        
         
        
 
