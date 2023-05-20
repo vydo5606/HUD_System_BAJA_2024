@@ -15,9 +15,9 @@
 
 
   // These pins will also work for the 1.8" TFT shield.
-  #define TFT_CS        10
-  #define TFT_RST        9 // Or set to -1 and connect to Arduino RESET pin
-  #define TFT_DC         8
+  #define TFT_CS       8
+  #define TFT_RST        1 // Or set to -1 and connect to Arduino RESET pin
+  #define TFT_DC         9
   #define TFT_MOSI       11
   #define TFT_MISO       12
   #define TFT_SCLK       13
@@ -178,7 +178,7 @@ void loop()
     displayUpTime();
 
     // has the button been pressed?
-   /* if (isButtonPressed) {
+    /*if (isButtonPressed) {
         
         // yes! toggle display visibility
         isDisplayVisible = !isDisplayVisible;
@@ -194,10 +194,9 @@ void loop()
         #endif
 
         // confirm button handled
-        isButtonPressed = false;
+        //isButtonPressed = false;*/
         
-    }*/
+       
 
     delay(100);
-   
 }
