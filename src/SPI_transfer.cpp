@@ -2,54 +2,62 @@
 #include "SPI_transfer.h"
 
 SPISettings settings = SPISettings(20000000, MSBFIRST, SPI_MODE0);
-void sendCommand(uint8_t cmd)
+
+int send_lcd_register(INDEX idx, uint8_t* buffer_send)
 {
-        Serial.println("send Command");
-    digitalWrite(TFT_DC, LOW); //Setting Data/command pin to command 
+    const SAMPLE* sample =&command_lookup[idx];
+    int idy=0;
+    int status =0;
+    Serial.println("send_lcd_register -> Sending register...\n");
 
-    digitalWrite(TFT_CS, LOW);
+    digitalWrite(TFT_DATA_COMMAND,LOW);
+    digitalWrite(TFT_CHIP_SELECT, LOW);
     delay(5);
-        // Serial.println("f222");
+    SPI.transfer(sample->address);
 
-        // Serial.println("f333");
-    SPI.beginTransaction(settings);
+    //Read data into the buffer. 
+    //The data length will change per command structure (based on the length that defined)
+    //Draw the data through the buffer
+    for (idy = 0; idy<sample->length; idy++)
+    {
+        buffer_send[idy]= SPI.transfer(0x00);
+
+    }
     delay(5);
-            // Serial.println("f321");
+    SPI.endTransaction();
+    digitalWrite(TFT_CHIP_SELECT,HIGH);
 
-    SPI.transfer(cmd);
-    // ***********************************************************************************
-                // Serial.println("f444");// not indented correctly
-    delay(5);
+    return status;
 
-    // digitalWrite(CS_P, HIGH);
-        Serial.println("done send Command");
-    // SPI.endTransaction();
 }
 
-void sendData(uint8_t data)
-{   
-    uint8_t data_in = 0;
 
-        Serial.println("sendData");
-    digitalWrite(TFT_DC, HIGH);
+int read_lcd_register(INDEX idx, uint8_t* buffer_read)
+{
+    const SAMPLE* sample =&command_lookup[idx];
+    int idy=0;
+    int status =0;
+    Serial.println("read_lcd_register -> Reading register...\n");
 
-    // digitalWrite(CS_P,LOW);
-        Serial.println("222");
+    digitalWrite(TFT_DATA_COMMAND,LOW);
+    digitalWrite(TFT_CHIP_SELECT, LOW);
     delay(5);
-    // SPI.beginTransaction(settings);
+    SPI.transfer(sample->address);
 
-        Serial.println("333.555");
-    delay(5);
-    
-    data_in = SPI.transfer(data);
-    
-        Serial.println("333");
-    delay(5);
-    digitalWrite(TFT_CS, HIGH);
-        Serial.println("444");
+    //Read data into the buffer. 
+    //The data length will change per command structure (based on the length that defined)
+    //Draw the data through the buffer
+    for (idy = 0; idy<sample->length; idy++)
+    {
+        buffer_read[idy]= SPI.transfer(0x00);
 
-    // SPI.endTransaction();
-        Serial.println("done sendData");
+    }
+    delay(5);
+    SPI.endTransaction();
+    digitalWrite(TFT_CHIP_SELECT,HIGH);
+
+    return status;
+
 }
 
 

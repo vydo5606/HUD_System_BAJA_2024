@@ -1,13 +1,13 @@
 #pragma once 
-#define TFT_CS         8
-#define TFT_RST        1 // Or set to -1 and connect to Arduino RESET pin
-#define TFT_DC         9
-#define TFT_MOSI       11
-#define TFT_MISO       12
-#define TFT_SCLK       13
+#define TFT_CHIP_SELECT         8
+#define TFT_RESET               1 // Or set to -1 and connect to Arduino RESET pin
+#define TFT_DATA_COMMAND        9
+#define TFT_MOSI                11
+#define TFT_MISO                12
+#define TFT_SERIAL_CLOCK        13
 
-void sendCommand(uint8_t cmd);
-void sendData(uint8_t data)
+int send_lcd_register(INDEX idx, uint8_t* buffer_send);
+int read_lcd_register(INDEX idx, uint8_t* buffer);
 
 enum INDEX  {
     NOP=0,

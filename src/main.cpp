@@ -21,7 +21,7 @@
 // using the breakout board's microSD card.
 
 // For 1.3", 1.54", and 2.0" TFT with ST7789:
-Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CS, TFT_DC, TFT_RST);
+Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CHIP_SELECT, TFT_DATA_COMMAND, TFT_RESET);
 
 // connect a push button between ground and...
 //const uint8_t   Button_pin              = 2;
@@ -145,9 +145,8 @@ void setup()
 
     // ignore any power-on-reboot garbage
     //isButtonPressed = false;
-      //use this initializer (uncomment) if using a 2.0" 320x240 TFT:
-      tft.init(240, 320);           // Init ST7789 320x240
-      tft.setSPISpeed(20000000);
+    tft.init(240, 320);           // Init ST7789 320x240
+    tft.setSPISpeed(20000000);
   
 
     // initialise the display
@@ -163,8 +162,10 @@ void setup()
     tft.setCursor(30,30);
     tft.setTextColor(COLOR_RED);
     tft.println("IDLE Mode");
-    sendCommand(WRI_CTRL_DIS);
-    sendData(00000100);
+
+    uint8_t buffer[100] = { 0 };
+    read_lcd_register(RD_ID, &buffer[0]);
+    while(1);
 }
 
 
