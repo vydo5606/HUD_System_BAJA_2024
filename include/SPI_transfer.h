@@ -6,10 +6,9 @@
 #define TFT_MISO                12
 #define TFT_SERIAL_CLOCK        13
 
-int send_lcd_register(INDEX idx, uint8_t* buffer_send);
-int read_lcd_register(INDEX idx, uint8_t* buffer);
 
-enum INDEX  {
+
+enum Index  {
     NOP=0,
     SWRESET,
     RD_ID,
@@ -93,3 +92,6 @@ enum INDEX  {
     NVM_SET,
     PRO_ACT
 };
+
+int send_lcd_register(Index idx, uint8_t* buffer_send);
+int read_lcd_register(Index idx, uint8_t* buffer_read);

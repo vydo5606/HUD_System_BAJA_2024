@@ -163,40 +163,13 @@ void setup()
     tft.setTextColor(COLOR_RED);
     tft.println("IDLE Mode");
 
-    uint8_t buffer[100] = { 0 };
-    read_lcd_register(RD_ID, &buffer[0]);
-    while(1);
+    uint8_t buffer_read[100] = { 0 };
+    read_lcd_register(RD_ID, &buffer_read[0]);
+    
 }
-
 
 void loop() 
 {
-
-    // unconditional display, regardless of whether display is visible
-    displayUpTime();
-
-    // has the button been pressed?
-    /*if (isButtonPressed) {
-        
-        // yes! toggle display visibility
-        isDisplayVisible = !isDisplayVisible;
-
-        // apply
-        tft.enableDisplay(isDisplayVisible);
-
-        #if (SerialDebugging)
-        Serial.print("button pressed @ ");
-        Serial.print(millis());
-        Serial.print(", display is now ");
-        Serial.println((isDisplayVisible ? "ON" : "OFF"));
-        #endif
-
-        // confirm button handled
-        //isButtonPressed = false;*/
-        // yes! home the cursor
-        
-        
-       
-
+    displayUpTime();// display time 
     delay(100);
 }

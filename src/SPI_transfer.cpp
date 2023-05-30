@@ -3,65 +3,6 @@
 
 SPISettings settings = SPISettings(20000000, MSBFIRST, SPI_MODE0);
 
-int send_lcd_register(INDEX idx, uint8_t* buffer_send)
-{
-    const SAMPLE* sample =&command_lookup[idx];
-    int idy=0;
-    int status =0;
-    Serial.println("send_lcd_register -> Sending register...\n");
-
-    digitalWrite(TFT_DATA_COMMAND,LOW);
-    digitalWrite(TFT_CHIP_SELECT, LOW);
-    delay(5);
-    SPI.transfer(sample->address);
-
-    //Read data into the buffer. 
-    //The data length will change per command structure (based on the length that defined)
-    //Draw the data through the buffer
-    for (idy = 0; idy<sample->length; idy++)
-    {
-        buffer_send[idy]= SPI.transfer(0x00);
-
-    }
-    delay(5);
-    SPI.endTransaction();
-    digitalWrite(TFT_CHIP_SELECT,HIGH);
-
-    return status;
-
-}
-
-
-int read_lcd_register(INDEX idx, uint8_t* buffer_read)
-{
-    const SAMPLE* sample =&command_lookup[idx];
-    int idy=0;
-    int status =0;
-    Serial.println("read_lcd_register -> Reading register...\n");
-
-    digitalWrite(TFT_DATA_COMMAND,LOW);
-    digitalWrite(TFT_CHIP_SELECT, LOW);
-    delay(5);
-    SPI.transfer(sample->address);
-
-    //Read data into the buffer. 
-    //The data length will change per command structure (based on the length that defined)
-    //Draw the data through the buffer
-    for (idy = 0; idy<sample->length; idy++)
-    {
-        buffer_read[idy]= SPI.transfer(0x00);
-
-    }
-    delay(5);
-    SPI.endTransaction();
-    digitalWrite(TFT_CHIP_SELECT,HIGH);
-
-    return status;
-
-}
-
-
-
 struct SAMPLE {
     uint8_t address;
     int length;
@@ -487,3 +428,64 @@ SAMPLE command_lookup[MATRIX_COMMAND]
         .length=3,  
     },
 };
+
+
+int send_lcd_register(Index idx, uint8_t* buffer_send)
+{
+    const SAMPLE* sample =&command_lookup[idx];
+    int idy=0;
+    int status =0;
+    Serial.println("send_lcd_register -> Sending register...\n");
+
+    digitalWrite(TFT_DATA_COMMAND,LOW);
+    digitalWrite(TFT_CHIP_SELECT, LOW);
+    delay(5);
+    SPI.transfer(sample->address);
+
+    //Read data into the buffer. 
+    //The data length will change per command structure (based on the length that defined)
+    //Draw the data through the buffer
+    for (idy = 0; idy<sample->length; idy++)
+    {
+        buffer_send[idy]= SPI.transfer(0x00);
+        Serial.print("buffer: "); Serial.println(buffer_send[idy],HEX);   
+        delay(1);
+    }
+
+    delay(5);
+    SPI.endTransaction();
+    digitalWrite(TFT_CHIP_SELECT,HIGH);
+
+    return status;
+
+}
+
+
+int read_lcd_register(Index idx, uint8_t* buffer_read)
+{
+    const SAMPLE* sample =&command_lookup[idx];
+    int idy=0;
+    int status =0;
+    Serial.println("read_lcd_register -> Reading register...\n");
+
+    digitalWrite(TFT_DATA_COMMAND,LOW);
+    digitalWrite(TFT_CHIP_SELECT, LOW);
+    delay(5);
+    SPI.transfer(sample->address);
+
+    //Read data into the buffer. 
+    //The data length will change per command structure (based on the length that defined)
+    //Draw the data through the buffer
+    for (idy = 0; idy<sample->length; idy++)
+    {
+        buffer_read[idy]= SPI.transfer(0x00);
+        Serial.print("buffer: "); Serial.println(buffer_read[idy],HEX);   
+        delay(1);
+    }
+    delay(5);
+    SPI.endTransaction();
+    digitalWrite(TFT_CHIP_SELECT,HIGH);
+
+    return status;
+
+}
