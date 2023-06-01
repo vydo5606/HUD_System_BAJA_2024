@@ -1,15 +1,12 @@
 #include <SPI.h>
+#include <Adafruit_ST7789.h> 
 #include "SPI_transfer.h"
 
 SPISettings settings = SPISettings(20000000, MSBFIRST, SPI_MODE0);
 
-struct SAMPLE {
-    uint8_t address;
-    int length;
-};
 
-#define MATRIX_COMMAND 240
-SAMPLE command_lookup[MATRIX_COMMAND] 
+#define ST7789V 240
+SAMPLE command_lookup[ST7789V] 
 {
     // 0 NOP
     {

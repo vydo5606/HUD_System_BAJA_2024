@@ -7,7 +7,10 @@
 #define TFT_SERIAL_CLOCK        13
 
 
-
+struct SAMPLE {
+    uint8_t address;
+    int length;
+};
 enum Index  {
     NOP=0,
     SWRESET,
