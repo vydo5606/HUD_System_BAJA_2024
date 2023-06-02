@@ -1,5 +1,6 @@
 #pragma once
 #include "SPI_transfer.h"
+const uint16_t  NAVY               = 0x000F;
 const uint16_t  COLOR_BLACK        = 0x0000;
 const uint16_t  COLOR_BLUE         = 0x001F;
 const uint16_t  COLOR_RED          = 0xF800;
