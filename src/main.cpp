@@ -4,15 +4,17 @@
  */
 #include <Adafruit_GFX.h>    
 #include <Adafruit_ST7789.h> 
+#include "Adafruit_ST77xx.h"
 #include <Adafruit_ST7735.h>
 #include <Arduino.h>
 #include <SPI.h>
-#include <string>
 
 #include "SPI_transfer.h"
 #include "displayUpTime.h"
+#include "window.h"
+
 #define SerialDebugging true
-void window_A();
+void window_1();
 
 // connect a push button between ground and...
 //const uint8_t   Button_pin              = 2;
@@ -70,6 +72,7 @@ void setup()
     tft.setCursor(125,0);
     tft.setTextColor(COLOR_RED);
     tft.println("IDLE Mode");
+    tft.setRotation(uint8_t 3);
 
     //uint8_t buffer_read[100] = { 0 };
     //read_lcd_register(RD_ID, &buffer_read[0]);
@@ -80,40 +83,18 @@ void loop()
 {
     displayUpTime();
     tft.setCursor(0,30);
-    tft.println("E. Speed");
-    window_A();
+    window_1();
     delay(100);
 }
-class tft_window 
-{
-    public:
-    String ID0; 
-    String ID1;
-    String ID2;
-    String ID3;
-    String ID4;
-    String ID5;
-    String ID6;
-    String ID7;
 
-    
-};
-void window_A()
-{
-    tft_window screen_A;
 
-    screen_A.ID0= "Custom Message";
-    screen_A.ID1= "Engine Speed";
-    screen_A.ID2= "Vehicle Speed";
-    screen_A.ID3= "Mode";
-    screen_A.ID4= "Voltage";
-    screen_A.ID5= "Error";
-    screen_A.ID6= "Position";
-    screen_A.ID7= "Fan On";    
-    tft.setTextColor(COLOR_CYAN);
-    tft.println(screen_A.ID0);
-    
-    
-};
+
+
+
+
+
+
+
+
 
    
