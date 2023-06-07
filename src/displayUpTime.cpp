@@ -55,7 +55,7 @@ void displayUpTime()
     {
 
         // yes! home the cursor
-        tft.setCursor(0, 0);
+        tft.setCursor(0, 10);
 
         // change the text color to the background color
         tft.setTextColor(Display_Backround_Color);
@@ -64,7 +64,7 @@ void displayUpTime()
         tft.print(oldTimeString);
 
         // home the cursor
-        tft.setCursor(0, 0);
+        tft.setCursor(0, 10);
         
         // change the text color to foreground color
         tft.setTextColor(Display_Text_Color);
