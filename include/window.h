@@ -1,3 +1,13 @@
+#pragma once
+#include <Arduino.h>
+#include <displayUpTime.h>
+#include <SPI_transfer.h>
+
+
+void window_1();
+void window_2();
+void window_3();
+void window_4();
 
 
 
