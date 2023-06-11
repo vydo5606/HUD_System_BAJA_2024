@@ -2,8 +2,13 @@
 #include <displayUpTime.h>
 #include <SPI_transfer.h>
 
-/*This file is for te different windows of the screen
+/*This file is for the different windows of the screen
 */
+//Class for window
+
+
+
+
 class TextBox
 {
     public:
@@ -121,37 +126,37 @@ void window_2()
     screen_2.rows[0].id = 0;
 
     //2
-    screen_2.rows[1].static_label = "Custom Message";
+    screen_2.rows[1].static_label = "Engine Speed";
     screen_2.rows[1].dynamic_label = "";
     screen_2.rows[1].id = 0;
     
     //3
-    screen_2.rows[2].static_label = "Custom Message";
+    screen_2.rows[2].static_label = "Vehicle Speed";
     screen_2.rows[2].dynamic_label = "";
     screen_2.rows[2].id = 0;
 
     //4
-    screen_2.rows[3].static_label = "Custom Message";
+    screen_2.rows[3].static_label = "Mode";
     screen_2.rows[3].dynamic_label = "";
     screen_2.rows[3].id = 0;
 
     //5
-    screen_2.rows[4].static_label = "Custom Message";
+    screen_2.rows[4].static_label = "Voltage";
     screen_2.rows[4].dynamic_label = "";
     screen_2.rows[4].id = 0;
 
     //6
-    screen_2.rows[5].static_label = "Custom Message";
+    screen_2.rows[5].static_label = "Error";
     screen_2.rows[5].dynamic_label = "";
     screen_2.rows[5].id = 0;
 
     //7
-    screen_2.rows[6].static_label = "Custom Message";
+    screen_2.rows[6].static_label = "Position";
     screen_2.rows[6].dynamic_label = "";
     screen_2.rows[6].id = 0;
 
     //8
-    screen_2.rows[7].static_label = "Custom Message";
+    screen_2.rows[7].static_label = "Fan On";
     screen_2.rows[7].dynamic_label = "";
     screen_2.rows[7].id = 0;    
 
@@ -208,42 +213,42 @@ void window_3()
     Window screen_3; //array starts at 0
 
     //1
-    screen_3.rows[0].static_label = "Custom Message";
+    screen_3.rows[0].static_label = "Temperature A";
     screen_3.rows[0].dynamic_label = "";
     screen_3.rows[0].id = 0;
 
     //2
-    screen_3.rows[1].static_label = "Custom Message";
+    screen_3.rows[1].static_label = "Temperature B";
     screen_3.rows[1].dynamic_label = "";
     screen_3.rows[1].id = 0;
     
     //3
-    screen_3.rows[2].static_label = "Custom Message";
+    screen_3.rows[2].static_label = "Temperature C";
     screen_3.rows[2].dynamic_label = "";
     screen_3.rows[2].id = 0;
 
     //4
-    screen_3.rows[3].static_label = "Custom Message";
+    screen_3.rows[3].static_label = "Fan Current";
     screen_3.rows[3].dynamic_label = "";
     screen_3.rows[3].id = 0;
 
     //5
-    screen_3.rows[4].static_label = "Custom Message";
+    screen_3.rows[4].static_label = "Error";
     screen_3.rows[4].dynamic_label = "";
     screen_3.rows[4].id = 0;
 
     //6
-    screen_3.rows[5].static_label = "Custom Message";
+    screen_3.rows[5].static_label = "Belt Speed";
     screen_3.rows[5].dynamic_label = "";
     screen_3.rows[5].id = 0;
 
     //7
-    screen_3.rows[6].static_label = "Custom Message";
+    screen_3.rows[6].static_label = "Belt Slip";
     screen_3.rows[6].dynamic_label = "";
     screen_3.rows[6].id = 0;
 
     //8
-    screen_3.rows[7].static_label = "Custom Message";
+    screen_3.rows[7].static_label = "Master ID";
     screen_3.rows[7].dynamic_label = "";
     screen_3.rows[7].id = 0;    
 
@@ -300,42 +305,42 @@ void window_4()
     Window screen_4; //array starts at 0
 
     //1
-    screen_4.rows[0].static_label = "Custom Message";
+    screen_4.rows[0].static_label = "Run Time";
     screen_4.rows[0].dynamic_label = "";
     screen_4.rows[0].id = 0;
 
     //2
-    screen_4.rows[1].static_label = "Custom Message";
+    screen_4.rows[1].static_label = "Error";
     screen_4.rows[1].dynamic_label = "";
     screen_4.rows[1].id = 0;
     
     //3
-    screen_4.rows[2].static_label = "Custom Message";
+    screen_4.rows[2].static_label = "Input 0 State";
     screen_4.rows[2].dynamic_label = "";
     screen_4.rows[2].id = 0;
 
     //4
-    screen_4.rows[3].static_label = "Custom Message";
+    screen_4.rows[3].static_label = "Input 1 State";
     screen_4.rows[3].dynamic_label = "";
     screen_4.rows[3].id = 0;
 
     //5
-    screen_4.rows[4].static_label = "Custom Message";
+    screen_4.rows[4].static_label = "Input 2 State";
     screen_4.rows[4].dynamic_label = "";
     screen_4.rows[4].id = 0;
 
     //6
-    screen_4.rows[5].static_label = "Custom Message";
+    screen_4.rows[5].static_label = "Input 3 State";
     screen_4.rows[5].dynamic_label = "";
     screen_4.rows[5].id = 0;
 
     //7
-    screen_4.rows[6].static_label = "Custom Message";
+    screen_4.rows[6].static_label = "Input 4 State";
     screen_4.rows[6].dynamic_label = "";
     screen_4.rows[6].id = 0;
 
     //8
-    screen_4.rows[7].static_label = "Custom Message";
+    screen_4.rows[7].static_label = "Input 5 State";
     screen_4.rows[7].dynamic_label = "";
     screen_4.rows[7].id = 0;   
 
@@ -392,7 +397,7 @@ void window_5()
     Window screen_5; //array starts at 0
 
     //1
-    screen_5.rows[0].static_label = "Custom Message";
+    screen_5.rows[0].static_label = "Mode";
     screen_5.rows[0].dynamic_label = "";
     screen_5.rows[0].id = 0;
 
