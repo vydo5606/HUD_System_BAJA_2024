@@ -25,7 +25,7 @@ class Window
 
 Window screen_1;//global variable
 
-void print_label()
+void print_label() //to print label
 {
     int y_axis = 35;
     tft.setTextColor(COLOR_CYAN);
@@ -45,8 +45,9 @@ void print_label()
 
 void window_1()
 {
-    //1
+    int window_id = 1; //define window ID
     
+    //1
     screen_1.rows[0].static_label = "Custom Message";
     screen_1.rows[0].dynamic_label = "";
     screen_1.rows[0].id = 0;
@@ -93,7 +94,7 @@ void window_1()
 
 void window_2()
 {
-
+    int window_id = 2;
     //1
     screen_1.rows[0].static_label = "Custom Message";
     screen_1.rows[0].dynamic_label = "";
@@ -141,6 +142,7 @@ void window_2()
 
 void window_3()
 {
+    int window_id = 3;
     //1
     screen_1.rows[0].static_label = "Custom Message";
     screen_1.rows[0].dynamic_label = "";
@@ -187,6 +189,7 @@ void window_3()
 
 void window_4()
 {
+    int window_id = 4;
     //1
     screen_1.rows[0].static_label = "Custom Message";
     screen_1.rows[0].dynamic_label = "";
@@ -233,6 +236,7 @@ void window_4()
 
 void window_5()
 {
+    int window_id = 5;
     //1
     screen_1.rows[0].static_label = "Custom Message";
     screen_1.rows[0].dynamic_label = "";
