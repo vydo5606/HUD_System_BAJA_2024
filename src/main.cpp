@@ -14,13 +14,12 @@
 #include "window.h"
 
 #define SerialDebugging true
-void window_1();
 
 // connect a push button between ground and...
 //const uint8_t   Button_pin              = 2;
 
 // assume the display is off until configured in setup()
-bool            isDisplayVisible        = false;
+//bool            isDisplayVisible        = false;
 
 // the interrupt service routine affects this
 //volatile bool   isButtonPressed         = false;
@@ -64,16 +63,22 @@ void setup()
     tft.setFont();
     tft.fillScreen(Display_Backround_Color);
     tft.setTextColor(Display_Text_Color);
-    tft.setTextSize(2);
+    
     tft.invertDisplay(false);//GOOD JOB JEREMY
-    isDisplayVisible = true;//control on/off
+    //isDisplayVisible = true;
 
     tft.setRotation(3);
 
     //Show the screen is in IDLE Mode
-    tft.setCursor(125,10);
-    tft.setTextColor(COLOR_RED);
+    //tft.setCursor(125,10);
+    tft.setTextSize(3);
+    tft.setCursor(125,110);
+    tft.setTextColor(COLOR_WHITE);
     tft.println("IDLE Mode");
+    delay(1000);
+
+    tft.fillScreen(COLOR_BLACK);
+    tft.setTextSize(2);
 
     //uint8_t buffer_read[100] = { 0 };
     //read_lcd_register(RD_ID, &buffer_read[0]);

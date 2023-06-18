@@ -1,5 +1,7 @@
 #pragma once
 #include <Arduino.h>
+#include <Adafruit_ST7789.h> 
+
 #include <displayUpTime.h>
 #include <SPI_transfer.h>
 
