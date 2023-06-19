@@ -82,14 +82,23 @@ void setup()
 
     //uint8_t buffer_read[100] = { 0 };
     //read_lcd_register(RD_ID, &buffer_read[0]);
-    
+    tft.setTextColor(COLOR_CYAN);
+    setup_window_1();
 }
 
 void loop() 
 {
     displayUpTime();
     tft.print("\n");
-    window_1();
+    tft.setCursor(0,0);
+    /*String data_1;
+    for (int i=0; i<10; i++)
+    {
+        String data_1=String(i);
+        tft.println(data_1);
+        
+        
+    }*/
     delay(100);
 }
 
