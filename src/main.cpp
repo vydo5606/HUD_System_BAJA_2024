@@ -14,6 +14,8 @@
 #include "window.h"
 
 #define SerialDebugging true
+unsigned long time_previous=0;
+int cord_y = 35; //short edge
 
 // connect a push button between ground and...
 //const uint8_t   Button_pin              = 2;
@@ -44,30 +46,28 @@ void setup()
     //attachInterrupt(digitalPinToInterrupt(Button_pin), senseButtonPressed, FALLING);
 
     #if (SerialDebugging)
-    Serial.begin(115200); 
-    while (!Serial); 
+        Serial.begin(115200); 
+        while (!Serial); 
 
-    Serial.println();
+        Serial.println();
 
     #endif
 
     // settling time
     delay(250);
+    Serial.begin(9600);
 
-    // ignore any power-on-reboot garbage
     //isButtonPressed = false;
     tft.init(240, 320);           // Init ST7789 320x240
     tft.setSPISpeed(20000000);
+    tft.setRotation(3);
 
-    // initialise the display
     tft.setFont();
     tft.fillScreen(Display_Backround_Color);
     tft.setTextColor(Display_Text_Color);
     
     tft.invertDisplay(false);//GOOD JOB JEREMY
     //isDisplayVisible = true;
-
-    tft.setRotation(3);
 
     //Show the screen is in IDLE Mode
     //tft.setCursor(125,10);
@@ -84,13 +84,61 @@ void setup()
     //read_lcd_register(RD_ID, &buffer_read[0]);
     tft.setTextColor(COLOR_CYAN);
     setup_window_1();
+    setup_window_2();
+    setup_window_3();
+    setup_window_4();
+    setup_window_5();
+
 }
 
 void loop() 
+
 {
-    displayUpTime();
-    tft.print("\n");
-    tft.setCursor(0,0);
+    
+    displayUpTime(); tft.print("\n");
+    
+    unsigned long time_current = millis();
+    unsigned long time_interval= time_current-time_previous;
+    //Serial.println(time_interval);
+    
+    /*Notes:It is more efficient to use "if else" because if the condition is true, 
+    it won't check the other "if"s.
+    */
+    if (time_interval > 3000)
+    {
+
+        tft.setCursor(5,cord_y);
+        tft.println(screen_1.rows[0].static_label);
+        tft.setCursor(160, cord_y);
+        tft.println(screen_1.rows[1].static_label);
+        tft.setCursor(10,180);
+        tft.println(screen_1.rows[2].static_label);
+        tft.setCursor(165,180);
+        tft.println(screen_1.rows[3].static_label);
+
+    }
+
+    if (time_interval == 5000)
+    {
+        
+        
+    }
+
+    if (time_interval == 7000)
+    {
+        
+    }
+
+    if (time_interval == 9000)
+    {
+        
+    }
+
+    if (time_interval == 11000)
+    {
+        
+    }
+
     /*String data_1;
     for (int i=0; i<10; i++)
     {
@@ -99,7 +147,7 @@ void loop()
         
         
     }*/
-    delay(100);
+    
 }
 
 

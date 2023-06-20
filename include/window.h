@@ -5,12 +5,34 @@
 #include <displayUpTime.h>
 #include <SPI_transfer.h>
 
+class TextBox
+{
+    public:
+    String static_label;
+    String dynamic_label;
+    unsigned int id;
+
+};
+class Window 
+{
+ 
+    public:
+    TextBox rows[8]; //number start with 1 but when declaring an array start with 0
+    int window_id;   //each window has its ID
+    
+};
+
+extern Window screen_1; //global variable: save time to process data
+extern Window screen_2;
+extern Window screen_3;
+extern Window screen_4;
+extern Window screen_5;
 
 void setup_window_1();
-void window_2();
-void window_3();
-void window_4();
-void window_5();
+void setup_window_2();
+void setup_window_3();
+void setup_window_4();
+void setup_window_5();
 
 
 
