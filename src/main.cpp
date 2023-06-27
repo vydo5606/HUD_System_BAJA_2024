@@ -5,18 +5,16 @@
 #include <Adafruit_GFX.h>    
 #include <Adafruit_ST7789.h> 
 #include "Adafruit_ST77xx.h"
-#include <Adafruit_ST7735.h>
 #include <Arduino.h>
 #include <SPI.h>
+#include <chrono>
 
 #include "SPI_transfer.h"
 #include "displayUpTime.h"
 #include "window.h"
 
 #define SerialDebugging true
-unsigned long time_previous=0;
-int cord_y = 35; //short edge
-
+boolean print_once_1, print_once_2, print_once_3, print_once_4, print_once_5; //control the screens
 // connect a push button between ground and...
 //const uint8_t   Button_pin              = 2;
 
@@ -48,7 +46,6 @@ void setup()
     #if (SerialDebugging)
         Serial.begin(115200); 
         while (!Serial); 
-
         Serial.println();
 
     #endif
@@ -67,10 +64,8 @@ void setup()
     tft.setTextColor(Display_Text_Color);
     
     tft.invertDisplay(false);//GOOD JOB JEREMY
-    //isDisplayVisible = true;
 
     //Show the screen is in IDLE Mode
-    //tft.setCursor(125,10);
     tft.setTextSize(3);
     tft.setCursor(125,110);
     tft.setTextColor(COLOR_WHITE);
@@ -93,52 +88,49 @@ void setup()
 
 void loop() 
 
-{
+{ 
+    //displayUpTime(); //tft.print("\n");
     
-    displayUpTime(); tft.print("\n");
+    unsigned long time_interval= millis();
+    Serial.println(time_interval);
     
-    unsigned long time_current = millis();
-    unsigned long time_interval= time_current-time_previous;
-    //Serial.println(time_interval);
+
+    if (time_interval > 3000 && time_interval<7000 && !print_once_1)
+    {
+        screen_1.print_static_label_1();
+        print_once_1 = true;
+        
+    }
+
+    if (time_interval > 7000 && time_interval < 11000 && !print_once_2)
+    {
+        tft.fillScreen(COLOR_BLACK);
+        screen_2.print_static_label();  
+        print_once_2 = true; 
+    }
+
+    if (time_interval > 11000 && time_interval < 15000 && !print_once_3)
+    {
+        tft.fillScreen(COLOR_BLACK);
+        screen_3.print_static_label();  
+        print_once_3 = true;
+    }
+
+    if (time_interval > 15000 && time_interval < 19000 && !print_once_4)
+    {
+        tft.fillScreen(COLOR_BLACK);
+        screen_4.print_static_label();  
+        print_once_4 = true;
+    }
+
+    if (time_interval > 19000 && time_interval < 23000 && !print_once_5)
+    {
+        tft.fillScreen(COLOR_BLACK);
+        screen_5.print_static_label();  
+        print_once_5 = true;
+    }
+
     
-    /*Notes:It is more efficient to use "if else" because if the condition is true, 
-    it won't check the other "if"s.
-    */
-    if (time_interval > 3000)
-    {
-
-        tft.setCursor(5,cord_y);
-        tft.println(screen_1.rows[0].static_label);
-        tft.setCursor(160, cord_y);
-        tft.println(screen_1.rows[1].static_label);
-        tft.setCursor(10,180);
-        tft.println(screen_1.rows[2].static_label);
-        tft.setCursor(165,180);
-        tft.println(screen_1.rows[3].static_label);
-
-    }
-
-    if (time_interval == 5000)
-    {
-        
-        
-    }
-
-    if (time_interval == 7000)
-    {
-        
-    }
-
-    if (time_interval == 9000)
-    {
-        
-    }
-
-    if (time_interval == 11000)
-    {
-        
-    }
-
     /*String data_1;
     for (int i=0; i<10; i++)
     {

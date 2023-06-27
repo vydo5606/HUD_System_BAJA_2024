@@ -1,11 +1,11 @@
+/*This file is for the different windows of the screen*/
+
 #include <Arduino.h> //to use for String
 #include <Adafruit_ST7789.h> 
 
 #include <displayUpTime.h>
 #include <SPI_transfer.h>
 #include <window.h>
-
-/*This file is for the different windows of the screen*/
 
 
 Window screen_1; //global variable: save time to process data
@@ -48,20 +48,7 @@ void setup_window_1()
     screen_1.rows[3].static_label = "Voltage";
     screen_1.rows[3].dynamic_label = "";
     screen_1.rows[3].id = 3;
-
-
-    //Print static label
-    /*tft.setCursor(5,cord_y);
-    tft.println(screen_1.rows[0].static_label);
-    tft.setCursor(160, cord_y);
-    tft.println(screen_1.rows[1].static_label);
-    tft.setCursor(10,180);
-    tft.println(screen_1.rows[2].static_label);
-    tft.setCursor(165,180);
-    tft.println(screen_1.rows[3].static_label);*/
     
-
-   
 };
 
 
@@ -69,7 +56,7 @@ void setup_window_2()
 {
     screen_2.window_id = 2;
     //1
-    //screen_2.rows[0].static_label = "";
+    screen_2.rows[0].static_label = "Message";
     screen_2.rows[0].dynamic_label = "";
     screen_2.rows[0].id = 0;
 
@@ -107,19 +94,6 @@ void setup_window_2()
     screen_2.rows[7].static_label = "Sleep Active";
     screen_2.rows[7].dynamic_label = "";
     screen_2.rows[7].id = 7;
-
-    //Print static label
-    /*tft.setCursor(0,cord_y);
-    tft.println(screen_2.rows[0].static_label);
-    
-
-    for (int i=1; i<8; i++)
-    {
-        cord_y=cord_y+25;
-        tft.setCursor(0,cord_y);
-        tft.println(screen_2.rows[i].static_label);
-        
-    }*/
    
 };
 
@@ -166,17 +140,6 @@ void setup_window_3()
     screen_3.rows[7].dynamic_label = "";
     screen_3.rows[7].id = 7;
     
-   //Print static label
-    /*tft.setCursor(0,cord_y);
-    tft.println(screen_3.rows[0].static_label);
-    
-    for (int i=1; i<8; i++)
-    {
-        cord_y=cord_y+25;
-        tft.setCursor(0,cord_y);
-        tft.println(screen_3.rows[i].static_label);
-        
-    }*/
 };
 
 void setup_window_4()
@@ -222,17 +185,6 @@ void setup_window_4()
     screen_4.rows[7].dynamic_label = "";
     screen_4.rows[7].id = 7;
 
-    //Print static label
-    /*tft.setCursor(0,cord_y);
-    tft.println(screen_4.rows[0].static_label);
-    
-    for (int i=1; i<8; i++)
-    {
-        cord_y=cord_y+25;
-        tft.setCursor(0,cord_y);
-        tft.println(screen_4.rows[i].static_label);
-        
-    }*/
    
 };
 
@@ -279,17 +231,37 @@ void setup_window_5()
     screen_5.rows[7].dynamic_label = "";
     screen_5.rows[7].id = 7;
 
-    //Print static label
-    /*tft.setCursor(0,cord_y);
-    tft.println(screen_5.rows[0].static_label);
-    
-    for (int i=1; i<8; i++)
-    {
-        cord_y=cord_y+25;
-        tft.setCursor(0,cord_y);
-        tft.println(screen_5.rows[i].static_label);
-        
-    }*/
 
-   
-};
+}
+
+void Window::print_static_label()
+    {
+        //TextBox lines[8];
+        //lines[8] = rows[8];
+        int cord_y = 0;
+        tft.setTextColor(COLOR_CYAN);
+        tft.setCursor(0,cord_y);
+        tft.println(rows[0].static_label);
+
+        for (int i=1; i<8; i++)
+            {
+                cord_y=cord_y+30;
+                tft.setCursor(0,cord_y);
+                tft.println(rows[i].static_label);
+                
+            }
+    }
+
+void Window::print_static_label_1()
+{
+    int cord_y = 0;
+        tft.setCursor(5,cord_y);
+        tft.println(rows[0].static_label);
+        tft.setCursor(160, cord_y);
+        tft.println(rows[1].static_label);
+        tft.setCursor(10,180);
+        tft.println(rows[2].static_label);
+        tft.setCursor(165,180);
+        tft.println(rows[3].static_label);
+}
+

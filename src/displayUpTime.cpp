@@ -69,7 +69,7 @@ void displayUpTime()
         tft.setCursor(0, 10);
         
         // change the text color to foreground color
-        tft.setTextColor(Display_Text_Color);
+        tft.setTextColor(COLOR_RED);
     
         // draw the new time value
         tft.print(newTimeString);

@@ -1,6 +1,8 @@
 #pragma once
 #include <Arduino.h>
+#include <Adafruit_GFX.h>    
 #include <Adafruit_ST7789.h> 
+#include "Adafruit_ST77xx.h"
 
 #include <displayUpTime.h>
 #include <SPI_transfer.h>
@@ -15,12 +17,14 @@ class TextBox
 };
 class Window 
 {
- 
     public:
     TextBox rows[8]; //number start with 1 but when declaring an array start with 0
     int window_id;   //each window has its ID
+    void print_static_label();
+    void print_static_label_1();
     
 };
+
 
 extern Window screen_1; //global variable: save time to process data
 extern Window screen_2;
