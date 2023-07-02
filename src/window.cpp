@@ -7,6 +7,11 @@
 #include <SPI_transfer.h>
 #include <window.h>
 
+boolean print_once_1, print_once_2, print_once_3, print_once_4, print_once_5;
+unsigned long previous_time = 0;
+int window_index = 1;
+
+
 
 Window screen_1; //global variable: save time to process data
 Window screen_2;
@@ -265,3 +270,85 @@ void Window::print_static_label_1()
         tft.println(rows[3].static_label);
 }
 
+void update_screen()
+{
+    unsigned long current_time= millis();
+
+    if(current_time - previous_time > 4000) 
+    {
+        window_index = window_index + 1;
+        previous_time = current_time;
+    }
+
+
+    
+    
+    switch(window_index)
+        {
+            case 1:
+            {
+                if(!print_once_1)
+                {
+                    screen_1.print_static_label_1();
+                    print_once_1 = true;
+                }
+                
+                break;
+            }
+                
+
+            case 2:
+            {
+                if(!print_once_2)
+                {
+                    tft.fillScreen(COLOR_BLACK);
+                    screen_2.print_static_label();
+                    print_once_2 = true;
+                }
+                
+                break;
+            }
+                
+
+            case 3:
+            {
+                if(!print_once_3)
+                {
+                    tft.fillScreen(COLOR_BLACK);
+                    screen_3.print_static_label();
+                    print_once_3 = true;
+                }
+                break;
+            }
+                
+
+            case 4:
+            {
+                if(!print_once_4)
+                {
+                    tft.fillScreen(COLOR_BLACK);
+                    screen_4.print_static_label();
+                    print_once_4 = true;
+                }
+                break;
+            }
+                
+
+            case 5:
+            {
+                if(!print_once_5)
+                {
+                    tft.fillScreen(COLOR_BLACK);
+                    screen_5.print_static_label();
+                    print_once_5 = true;
+                }
+                break;
+            }
+                    
+        }
+    
+       
+    
+    
+    
+}

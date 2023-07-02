@@ -37,6 +37,7 @@ void setup_window_2();
 void setup_window_3();
 void setup_window_4();
 void setup_window_5();
+void update_screen();
 
 
 

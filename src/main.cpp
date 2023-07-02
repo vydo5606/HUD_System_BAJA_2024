@@ -14,26 +14,8 @@
 #include "window.h"
 
 #define SerialDebugging true
-boolean print_once_1, print_once_2, print_once_3, print_once_4, print_once_5; //control the screens
-// connect a push button between ground and...
-//const uint8_t   Button_pin              = 2;
 
-// assume the display is off until configured in setup()
-//bool            isDisplayVisible        = false;
-
-// the interrupt service routine affects this
-//volatile bool   isButtonPressed         = false;
-
-
-//interrupt service routine
-/*void senseButtonPressed() {
-    if (!isButtonPressed) {
-        isButtonPressed = true;
-    }
-}*/
-
-
-
+//control the screens
 void setup() 
 {
 
@@ -87,49 +69,45 @@ void setup()
 }
 
 void loop() 
-
-{ 
-    //displayUpTime(); //tft.print("\n");
+{     
     
-    unsigned long time_interval= millis();
-    Serial.println(time_interval);
-    
-
-    if (time_interval > 3000 && time_interval<7000 && !print_once_1)
-    {
-        screen_1.print_static_label_1();
-        print_once_1 = true;
+    update_screen();
+    // if (time_interval > 3000 && time_interval<7000 && !print_once_1)
+    // {
+    //     screen_1.print_static_label_1();
+    //     print_once_1 = true;
         
-    }
+    // }
 
-    if (time_interval > 7000 && time_interval < 11000 && !print_once_2)
-    {
-        tft.fillScreen(COLOR_BLACK);
-        screen_2.print_static_label();  
-        print_once_2 = true; 
-    }
+    // if (time_interval > 7000 && time_interval < 11000 && !print_once_2)
+    // {
+    //     tft.fillScreen(COLOR_BLACK);
+    //     screen_2.print_static_label();  
+    //     print_once_2 = true; 
+    // }
 
-    if (time_interval > 11000 && time_interval < 15000 && !print_once_3)
-    {
-        tft.fillScreen(COLOR_BLACK);
-        screen_3.print_static_label();  
-        print_once_3 = true;
-    }
+    // if (time_interval > 11000 && time_interval < 15000 && !print_once_3)
+    // {
+    //     tft.fillScreen(COLOR_BLACK);
+    //     screen_3.print_static_label();  
+    //     print_once_3 = true;
+    // }
 
-    if (time_interval > 15000 && time_interval < 19000 && !print_once_4)
-    {
-        tft.fillScreen(COLOR_BLACK);
-        screen_4.print_static_label();  
-        print_once_4 = true;
-    }
+    // if (time_interval > 15000 && time_interval < 19000 && !print_once_4)
+    // {
+    //     tft.fillScreen(COLOR_BLACK);
+    //     screen_4.print_static_label();  
+    //     print_once_4 = true;
+    // }
 
-    if (time_interval > 19000 && time_interval < 23000 && !print_once_5)
-    {
-        tft.fillScreen(COLOR_BLACK);
-        screen_5.print_static_label();  
-        print_once_5 = true;
-    }
-
+    // if (time_interval > 19000 && time_interval < 23000 && !print_once_5)
+    // {
+    //     tft.fillScreen(COLOR_BLACK);
+    //     screen_5.print_static_label();  
+    //     print_once_5 = true;
+    // }
+    
+   
     
     /*String data_1;
     for (int i=0; i<10; i++)
@@ -143,6 +121,7 @@ void loop()
 }
 
 
+        
 
 
 
