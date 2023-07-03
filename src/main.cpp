@@ -71,7 +71,7 @@ void setup()
 void loop() 
 {     
     
-    update_screen();
+    // update_screen();
     // if (time_interval > 3000 && time_interval<7000 && !print_once_1)
     // {
     //     screen_1.print_static_label_1();

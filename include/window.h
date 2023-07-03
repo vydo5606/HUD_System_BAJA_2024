@@ -25,19 +25,21 @@ class Window
     
 };
 
+class WindowManager
+{
+    public:
+    Window display[5];
+    int window_index;
+    void update_screen(); 
+};
 
-extern Window screen_1; //global variable: save time to process data
-extern Window screen_2;
-extern Window screen_3;
-extern Window screen_4;
-extern Window screen_5;
 
+extern WindowManager screen[5];
 void setup_window_1();
 void setup_window_2();
 void setup_window_3();
 void setup_window_4();
 void setup_window_5();
-void update_screen();
 
 
 
