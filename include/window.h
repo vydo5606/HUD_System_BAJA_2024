@@ -28,13 +28,12 @@ class Window
 class WindowManager
 {
     public:
-    Window display[5];
+    Window windows[5];
     int window_index;
-    void update_screen(); 
+    void change_screen(int window_index); 
 };
 
 
-extern WindowManager screen[5];
 void setup_window_1();
 void setup_window_2();
 void setup_window_3();

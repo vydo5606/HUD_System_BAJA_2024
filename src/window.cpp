@@ -10,7 +10,7 @@
 boolean print_once_1, print_once_2, print_once_3, print_once_4, print_once_5;
 unsigned long previous_time = 0;
 int window_index = 1;
-
+int index_array[5] = {0,1,2,3,4};
 
 
 // Window screen_1; //global variable: save time to process data
@@ -19,7 +19,7 @@ int window_index = 1;
 // Window screen_4;
 // Window screen_5;
 
-WindowManager screen[5];
+WindowManager screen;
 
 /*String data_1;
 void input_data()
@@ -33,210 +33,210 @@ void input_data()
 
 void setup_window_1()
 {
-    screen[0].window_index=1;
+    screen.windows[0].window_id=1;
     tft.setTextSize(2);
     //Access from variable -> variable in the class
     //1
-    screen[0].display[0].rows[0].static_label = "Engine Speed";
-    screen[0].display[0].rows[0].dynamic_label = "";
-    screen[0].display[0].rows[0].id = 0;
+    screen.windows[0].rows[0].static_label = "Engine Speed";
+    screen.windows[0].rows[0].dynamic_label = "";
+    screen.windows[0].rows[0].id = 0;
 
     //2
-    screen[0].display[0].rows[1].static_label = "Vehicle Speed";
-    screen[0].display[0].rows[1].dynamic_label = "";
-    screen[0].display[0].rows[1].id = 1;
+    screen.windows[0].rows[1].static_label = "Vehicle Speed";
+    screen.windows[0].rows[1].dynamic_label = "";
+    screen.windows[0].rows[1].id = 1;
     
     //3
-    screen[0].display[0].rows[2].static_label = "Mode";
-    screen[0].display[0].rows[2].dynamic_label = "";
-    screen[0].display[0].rows[2].id = 2;
+    screen.windows[0].rows[2].static_label = "Mode";
+    screen.windows[0].rows[2].dynamic_label = "";
+    screen.windows[0].rows[2].id = 2;
 
     //4
-    screen[0].display[0].rows[3].static_label = "Voltage";
-    screen[0].display[0].rows[3].dynamic_label = "";
-    screen[0].display[0].rows[3].id = 3;
+    screen.windows[0].rows[3].static_label = "Voltage";
+    screen.windows[0].rows[3].dynamic_label = "";
+    screen.windows[0].rows[3].id = 3;
     
 };
 
 void setup_window_2()
 {
 
-    screen[1].window_index = 2;
+    screen.windows[1].window_id = 2;
     //1
-    screen[1].display[1].rows[0].static_label = "Message";
-    screen[1].display[1].rows[0].dynamic_label = "";
-    screen[1].display[1].rows[0].id = 0;
+    screen.windows[1].rows[0].static_label = "Message";
+    screen.windows[1].rows[0].dynamic_label = "";
+    screen.windows[1].rows[0].id = 0;
 
     //2
-    screen[1].display[1].rows[1].static_label = "Position";
-    screen[1].display[1].rows[1].dynamic_label = "";
-    screen[1].display[1].rows[1].id = 1;
+    screen.windows[1].rows[1].static_label = "Position";
+    screen.windows[1].rows[1].dynamic_label = "";
+    screen.windows[1].rows[1].id = 1;
     
     //3
-    screen[1].display[1].rows[2].static_label = "Fan Enable";
-    screen[1].display[1].rows[2].dynamic_label = "";
-    screen[1].display[1].rows[2].id = 2;
+    screen.windows[1].rows[2].static_label = "Fan Enable";
+    screen.windows[1].rows[2].dynamic_label = "";
+    screen.windows[1].rows[2].id = 2;
 
     //4
-    screen[1].display[1].rows[3].static_label = "Temperature A";
-    screen[1].display[1].rows[3].dynamic_label = "";
-    screen[1].display[1].rows[3].id = 3;
+    screen.windows[1].rows[3].static_label = "Temperature A";
+    screen.windows[1].rows[3].dynamic_label = "";
+    screen.windows[1].rows[3].id = 3;
 
     //5
-    screen[1].display[1].rows[4].static_label = "Temperature B";
-    screen[1].display[1].rows[4].dynamic_label = "";
-    screen[1].display[1].rows[4].id = 4;
+    screen.windows[1].rows[4].static_label = "Temperature B";
+    screen.windows[1].rows[4].dynamic_label = "";
+    screen.windows[1].rows[4].id = 4;
 
     //6
-    screen[1].display[1].rows[5].static_label = "Temperature C";
-    screen[1].display[1].rows[5].dynamic_label = "";
-    screen[1].display[1].rows[5].id = 5;
+    screen.windows[1].rows[5].static_label = "Temperature C";
+    screen.windows[1].rows[5].dynamic_label = "";
+    screen.windows[1].rows[5].id = 5;
 
     //7
-    screen[1].display[1].rows[6].static_label = "Error";
-    screen[1].display[1].rows[6].dynamic_label = "";
-    screen[1].display[1].rows[6].id = 6;
+    screen.windows[1].rows[6].static_label = "Error";
+    screen.windows[1].rows[6].dynamic_label = "";
+    screen.windows[1].rows[6].id = 6;
 
     //8
-    screen[1].display[1].rows[7].static_label = "Sleep Active";
-    screen[1].display[1].rows[7].dynamic_label = "";
-    screen[1].display[1].rows[7].id = 7;
+    screen.windows[1].rows[7].static_label = "Sleep Active";
+    screen.windows[1].rows[7].dynamic_label = "";
+    screen.windows[1].rows[7].id = 7;
    
 };
 
 void setup_window_3()
 {
 
-    screen[2].window_index = 3;
+    screen.windows[2].window_id = 3;
     //1
-    screen[2].display[2].rows[0].static_label = "Master ID";
-    screen[2].display[2].rows[0].dynamic_label = "";
-    screen[2].display[2].rows[0].id = 0;
+    screen.windows[2].rows[0].static_label = "Master ID";
+    screen.windows[2].rows[0].dynamic_label = "";
+    screen.windows[2].rows[0].id = 0;
 
     //2
-    screen[2].display[2].rows[1].static_label = "Belt Speed";
-    screen[2].display[2].rows[1].dynamic_label = "";
-    screen[2].display[2].rows[1].id = 1;
+    screen.windows[2].rows[1].static_label = "Belt Speed";
+    screen.windows[2].rows[1].dynamic_label = "";
+    screen.windows[2].rows[1].id = 1;
     
     //3
-    screen[2].display[2].rows[2].static_label = "Belt Slip";
-    screen[2].display[2].rows[2].dynamic_label = "";
-    screen[2].display[2].rows[2].id = 2;
+    screen.windows[2].rows[2].static_label = "Belt Slip";
+    screen.windows[2].rows[2].dynamic_label = "";
+    screen.windows[2].rows[2].id = 2;
 
     //4
-    screen[2].display[2].rows[3].static_label = "Fan Current";
-    screen[2].display[2].rows[3].dynamic_label = "";
-    screen[2].display[2].rows[3].id = 3;
+    screen.windows[2].rows[3].static_label = "Fan Current";
+    screen.windows[2].rows[3].dynamic_label = "";
+    screen.windows[2].rows[3].id = 3;
 
     //5
-    screen[2].display[2].rows[4].static_label = "TBD";
-    screen[2].display[2].rows[4].dynamic_label = "";
-    screen[2].display[2].rows[4].id = 4;
+    screen.windows[2].rows[4].static_label = "TBD";
+    screen.windows[2].rows[4].dynamic_label = "";
+    screen.windows[2].rows[4].id = 4;
 
     //6
-    screen[2].display[2].rows[5].static_label = "TBD";
-    screen[2].display[2].rows[5].dynamic_label = "";
-    screen[2].display[2].rows[5].id = 5;
+    screen.windows[2].rows[5].static_label = "TBD";
+    screen.windows[2].rows[5].dynamic_label = "";
+    screen.windows[2].rows[5].id = 5;
 
     //7
-    screen[2].display[2].rows[6].static_label = "TBD";
-    screen[2].display[2].rows[6].dynamic_label = "";
-    screen[2].display[2].rows[6].id = 6;
+    screen.windows[2].rows[6].static_label = "TBD";
+    screen.windows[2].rows[6].dynamic_label = "";
+    screen.windows[2].rows[6].id = 6;
 
     //8
-    screen[2].display[2].rows[7].static_label = "TBD";
-    screen[2].display[2].rows[7].dynamic_label = "";
-    screen[2].display[2].rows[7].id = 7;
+    screen.windows[2].rows[7].static_label = "TBD";
+    screen.windows[2].rows[7].dynamic_label = "";
+    screen.windows[2].rows[7].id = 7;
     
 };
 
 void setup_window_4()
 {
-    screen[3].window_index = 4;
+    screen.windows[3].window_id = 4;
     //1
-    screen[3].display[3].rows[0].static_label = "Run Time";
-    screen[3].display[3].rows[0].dynamic_label = "";
-    screen[3].display[3].rows[0].id = 0;
+    screen.windows[3].rows[0].static_label = "Run Time";
+    screen.windows[3].rows[0].dynamic_label = "";
+    screen.windows[3].rows[0].id = 0;
 
     //2
-    screen[3].display[3].rows[1].static_label = "LCD CU Error";
-    screen[3].display[3].rows[1].dynamic_label = "";
-    screen[3].display[3].rows[1].id = 1;
+    screen.windows[3].rows[1].static_label = "LCD CU Error";
+    screen.windows[3].rows[1].dynamic_label = "";
+    screen.windows[3].rows[1].id = 1;
     
     //3
-    screen[3].display[3].rows[2].static_label = "Input 0";
-    screen[3].display[3].rows[2].dynamic_label = "";
-    screen[3].display[3].rows[2].id = 2;
+    screen.windows[3].rows[2].static_label = "Input 0";
+    screen.windows[3].rows[2].dynamic_label = "";
+    screen.windows[3].rows[2].id = 2;
 
     //4
-    screen[3].display[3].rows[3].static_label = "Input 1";
-    screen[3].display[3].rows[3].dynamic_label = "";
-    screen[3].display[3].rows[3].id = 3;
+    screen.windows[3].rows[3].static_label = "Input 1";
+    screen.windows[3].rows[3].dynamic_label = "";
+    screen.windows[3].rows[3].id = 3;
 
     //5
-    screen[3].display[3].rows[4].static_label = "Input 2";
-    screen[3].display[3].rows[4].dynamic_label = "";
-    screen[3].display[3].rows[4].id = 4;
+    screen.windows[3].rows[4].static_label = "Input 2";
+    screen.windows[3].rows[4].dynamic_label = "";
+    screen.windows[3].rows[4].id = 4;
 
     //6
-    screen[3].display[3].rows[5].static_label = "Input 3";
-    screen[3].display[3].rows[5].dynamic_label = "";
-    screen[3].display[3].rows[5].id = 5;
+    screen.windows[3].rows[5].static_label = "Input 3";
+    screen.windows[3].rows[5].dynamic_label = "";
+    screen.windows[3].rows[5].id = 5;
 
     //7
-    screen[3].display[3].rows[6].static_label = "Input 4";
-    screen[3].display[3].rows[6].dynamic_label = "";
-    screen[3].display[3].rows[6].id = 6;
+    screen.windows[3].rows[6].static_label = "Input 4";
+    screen.windows[3].rows[6].dynamic_label = "";
+    screen.windows[3].rows[6].id = 6;
 
     //8
-    screen[3].display[3].rows[7].static_label = "Input 5";
-    screen[3].display[3].rows[7].dynamic_label = "";
-    screen[3].display[3].rows[7].id = 7;
+    screen.windows[3].rows[7].static_label = "Input 5";
+    screen.windows[3].rows[7].dynamic_label = "";
+    screen.windows[3].rows[7].id = 7;
 
 };
 
 void setup_window_5()
 {
-    screen[4].window_index = 5;
+    screen.windows[4].window_id = 5;
     //1
-    screen[4].display[4].rows[0].static_label = "TBD";
-    screen[4].display[4].rows[0].dynamic_label = "";
-    screen[4].display[4].rows[0].id = 0;
+    screen.windows[4].rows[0].static_label = "TBD";
+    screen.windows[4].rows[0].dynamic_label = "";
+    screen.windows[4].rows[0].id = 0;
 
     //2
-    screen[4].display[4].rows[1].static_label = "TBD";
-    screen[4].display[4].rows[1].dynamic_label = "";
-    screen[4].display[4].rows[1].id = 1;
+    screen.windows[4].rows[1].static_label = "TBD";
+    screen.windows[4].rows[1].dynamic_label = "";
+    screen.windows[4].rows[1].id = 1;
     
     //3
-    screen[4].display[4].rows[2].static_label = "TBD";
-    screen[4].display[4].rows[2].dynamic_label = "";
-    screen[4].display[4].rows[2].id = 2;
+    screen.windows[4].rows[2].static_label = "TBD";
+    screen.windows[4].rows[2].dynamic_label = "";
+    screen.windows[4].rows[2].id = 2;
 
     //4
-    screen[4].display[4].rows[3].static_label = "TBD";
-    screen[4].display[4].rows[3].dynamic_label = "";
-    screen[4].display[4].rows[3].id = 3;
+    screen.windows[4].rows[3].static_label = "TBD";
+    screen.windows[4].rows[3].dynamic_label = "";
+    screen.windows[4].rows[3].id = 3;
 
     //5
-    screen[4].display[4].rows[4].static_label = "TBD";
-    screen[4].display[4].rows[4].dynamic_label = "";
-    screen[4].display[4].rows[4].id = 4;
+    screen.windows[4].rows[4].static_label = "TBD";
+    screen.windows[4].rows[4].dynamic_label = "";
+    screen.windows[4].rows[4].id = 4;
 
     //6
-    screen[4].display[4].rows[5].static_label = "TBD";
-    screen[4].display[4].rows[5].dynamic_label = "";
-    screen[4].display[4].rows[5].id = 5;
+    screen.windows[4].rows[5].static_label = "TBD";
+    screen.windows[4].rows[5].dynamic_label = "";
+    screen.windows[4].rows[5].id = 5;
 
     //7
-    screen[4].display[4].rows[6].static_label = "TBD";
-    screen[4].display[4].rows[6].dynamic_label = "";
-    screen[4].display[4].rows[6].id = 6;
+    screen.windows[4].rows[6].static_label = "TBD";
+    screen.windows[4].rows[6].dynamic_label = "";
+    screen.windows[4].rows[6].id = 6;
 
     //8
-    screen[4].display[4].rows[7].static_label = "TBD";
-    screen[4].display[4].rows[7].dynamic_label = "";
-    screen[4].display[4].rows[7].id = 7;
+    screen.windows[4].rows[7].static_label = "TBD";
+    screen.windows[4].rows[7].dynamic_label = "";
+    screen.windows[4].rows[7].id = 7;
 
 }
 
@@ -271,49 +271,54 @@ void Window::print_static_label_1()
         tft.println(rows[3].static_label);
 }
 //define a void in a class need to include the class
-void WindowManager::update_screen()
+void WindowManager::change_screen(int window_index)
 {
-    unsigned long current_time= millis();
-
-    if(current_time - previous_time > 4000) 
+    
+    for (int i=0; i<5; i++)
     {
-        window_index = window_index + 1;
-        previous_time = current_time;
+        if(window_index == index_array[i])
+        {
+            if(window_index == index_array[1])
+            {
+                screen.windows[1].print_static_label_1();
+            }
+            else
+            {
+                screen.windows[i].print_static_label();
+            }
+        }
     }
-
-    switch(window_index)
+    /*switch(window_index)
         {
             case 1:
             {
                 if(!print_once_1)
                 {
-                    screen[0].display[0].print_static_label_1();
+                    screen.windows[0].print_static_label_1();
                     print_once_1 = true;
                 }
                 
                 break;
-            }
-                
+            }        
 
             case 2:
             {
                 if(!print_once_2)
                 {
                     tft.fillScreen(COLOR_BLACK);
-                    screen[1].display[1].print_static_label();
+                    screen.windows[1].print_static_label();
                     print_once_2 = true;
                 }
                 
                 break;
             }
                 
-
             case 3:
             {
                 if(!print_once_3)
                 {
                     tft.fillScreen(COLOR_BLACK);
-                    screen[2].display[2].print_static_label();
+                    screen.windows[2].print_static_label();
                     print_once_3 = true;
                 }
                 break;
@@ -325,7 +330,7 @@ void WindowManager::update_screen()
                 if(!print_once_4)
                 {
                     tft.fillScreen(COLOR_BLACK);
-                    screen[3].display[3].print_static_label();
+                    screen.windows[3].print_static_label();
                     print_once_4 = true;
                 }
                 break;
@@ -337,12 +342,12 @@ void WindowManager::update_screen()
                 if(!print_once_5)
                 {
                     tft.fillScreen(COLOR_BLACK);
-                    screen[4].display[4].print_static_label();
+                    screen.windows[4].print_static_label();
                     print_once_5 = true;
                 }
                 break;
             }
                     
-        }
+        }*/
        
 }
