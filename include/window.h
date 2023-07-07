@@ -4,8 +4,9 @@
 #include <Adafruit_ST7789.h> 
 #include "Adafruit_ST77xx.h"
 
-#include <displayUpTime.h>
-#include <SPI_transfer.h>
+#include "displayUpTime.h"
+#include "SPI_transfer.h"
+
 
 class TextBox
 {
@@ -15,6 +16,7 @@ class TextBox
     unsigned int id;
 
 };
+
 class Window 
 {
     public:
@@ -22,23 +24,12 @@ class Window
     int window_id;   //each window has its ID
     void print_static_label();
     void print_static_label_1();
+    void print_dynamic_label();
+    void print_dynamic_label_1();
     
 };
+void setup_windows();
 
-class WindowManager
-{
-    public:
-    Window windows[5];
-    int window_index;
-    void change_screen(int window_index); 
-};
-
-
-void setup_window_1();
-void setup_window_2();
-void setup_window_3();
-void setup_window_4();
-void setup_window_5();
 
 
 

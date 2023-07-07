@@ -11,31 +11,24 @@
 #include "SPI_transfer.h"
 #include "displayUpTime.h"
 #include "window.h"
+#include "WindowManager.h"
 
 #define SerialDebugging true
-
+unsigned long p_time = 0;
+int test_index = 0;
+int refresh = 0;
+WindowManager window_manager = WindowManager();
 //control the screens
 void setup() 
 {
-
-    // button press pulls pin LOW so configure HIGH
-   // pinMode(Button_pin,INPUT_PULLUP);
-
-    // use an interrupt to sense when the button is pressed
-    //attachInterrupt(digitalPinToInterrupt(Button_pin), senseButtonPressed, FALLING);
-
     #if (SerialDebugging)
         Serial.begin(115200); 
         while (!Serial); 
         Serial.println();
 
     #endif
-
-    // settling time
     delay(250);
     Serial.begin(9600);
-
-    //isButtonPressed = false;
     tft.init(240, 320);           // Init ST7789 320x240
     tft.setSPISpeed(20000000);
     tft.setRotation(3);
@@ -55,56 +48,45 @@ void setup()
 
     tft.fillScreen(COLOR_BLACK);
     tft.setTextSize(2);
-
-    //uint8_t buffer_read[100] = { 0 };
-    //read_lcd_register(RD_ID, &buffer_read[0]);
     tft.setTextColor(COLOR_CYAN);
-    setup_window_1();
-    setup_window_2();
-    setup_window_3();
-    setup_window_4();
-    setup_window_5();
+
+    setup_windows();
 
 }
 
+
 void loop() 
 {     
+    unsigned long c_time= millis();
+    while(c_time - p_time <1000)
+    {
+        p_time = c_time;
+        refresh +=1;
+        while(refresh < 5)
+        {
+            if(c_time - p_time >3000)
+            {
+                p_time = c_time;
+                //window_manager.change_screen(test_index);
+                window_manager.update_screen(test_index);
+                test_index += 1;
 
-    
-    // if (time_interval > 3000 && time_interval<7000 && !print_once_1)
-    // {
-    //     screen_1.print_static_label_1();
-    //     print_once_1 = true;
+                if(test_index>5)
+                {
+                    test_index = 0;
+                }
         
-    // }
+            }
+        }
 
-    // if (time_interval > 7000 && time_interval < 11000 && !print_once_2)
-    // {
-    //     tft.fillScreen(COLOR_BLACK);
-    //     screen_2.print_static_label();  
-    //     print_once_2 = true; 
-    // }
-
-    // if (time_interval > 11000 && time_interval < 15000 && !print_once_3)
-    // {
-    //     tft.fillScreen(COLOR_BLACK);
-    //     screen_3.print_static_label();  
-    //     print_once_3 = true;
-    // }
-
-    // if (time_interval > 15000 && time_interval < 19000 && !print_once_4)
-    // {
-    //     tft.fillScreen(COLOR_BLACK);
-    //     screen_4.print_static_label();  
-    //     print_once_4 = true;
-    // }
-
-    // if (time_interval > 19000 && time_interval < 23000 && !print_once_5)
-    // {
-    //     tft.fillScreen(COLOR_BLACK);
-    //     screen_5.print_static_label();  
-    //     print_once_5 = true;
-    // }
+        if(refresh > 5)
+        {
+            refresh = 0;
+        }
+        
+    
+    }
+    
     
    
     
