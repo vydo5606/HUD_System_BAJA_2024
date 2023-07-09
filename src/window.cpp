@@ -263,6 +263,7 @@ void Window::print_static_label()
 void Window::print_static_label_1()
 {
     int cord_y = 0;
+        tft.setTextColor(COLOR_CYAN);
         tft.setTextSize(2);
         tft.setCursor(5,cord_y);
         tft.println(rows[0].static_label);
@@ -279,7 +280,7 @@ void Window::print_dynamic_label()
         
         int cord_y = 0;
         int cord_x = 220;
-        tft.setTextColor(2);
+        tft.setTextSize(2);
         tft.setTextColor(COLOR_GREEN);
         tft.setCursor(cord_x,cord_y);
         tft.println(rows[0].dynamic_label);

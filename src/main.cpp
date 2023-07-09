@@ -16,7 +16,6 @@
 #define SerialDebugging true
 unsigned long p_time = 0;
 unsigned long p_time_index = 0;
-int test_index = 0;
 WindowManager window_manager = WindowManager();
 //control the screens
 void setup() 
@@ -58,26 +57,26 @@ void setup()
 
 void loop() 
 {     
-    unsigned long c_time= millis();
+    unsigned long c_time = millis();
 
     if (c_time - p_time_index >= 3000)
         {
-            window_manager.change_screen(test_index); 
+            window_manager.change_screen(screen.window_index);
+            window_manager.update_static_label();             
             p_time_index = c_time;
-            test_index += 1;
 
-            if (test_index >4)
+            screen.window_index += 1;
+
+            if (screen.window_index >4)
             {
-                test_index = 0;
+                screen.window_index = 0;
             }
         }
 
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
         {
             p_time = c_time;  
-
-            window_manager.update_screen();    
-            
+            window_manager.update_dynamic_label();               
         }
 
 
