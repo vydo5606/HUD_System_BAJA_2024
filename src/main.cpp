@@ -15,8 +15,8 @@
 
 #define SerialDebugging true
 unsigned long p_time = 0;
+unsigned long p_time_index = 0;
 int test_index = 0;
-int refresh = 0;
 WindowManager window_manager = WindowManager();
 //control the screens
 void setup() 
@@ -41,7 +41,7 @@ void setup()
 
     //Show the screen is in IDLE Mode
     tft.setTextSize(3);
-    tft.setCursor(125,110);
+    tft.setCursor(100,110);
     tft.setTextColor(COLOR_WHITE);
     tft.println("IDLE Mode");
     delay(1000);
@@ -51,6 +51,7 @@ void setup()
     tft.setTextColor(COLOR_CYAN);
 
     setup_windows();
+    screen.window_index = 0;
 
 }
 
@@ -58,38 +59,28 @@ void setup()
 void loop() 
 {     
     unsigned long c_time= millis();
-    while(c_time - p_time <1000)
-    {
-        p_time = c_time;
-        refresh +=1;
-        while(refresh < 5)
-        {
-            if(c_time - p_time >3000)
-            {
-                p_time = c_time;
-                //window_manager.change_screen(test_index);
-                window_manager.update_screen(test_index);
-                test_index += 1;
 
-                if(test_index>5)
-                {
-                    test_index = 0;
-                }
-        
+    if (c_time - p_time_index >= 3000)
+        {
+            window_manager.change_screen(test_index); 
+            p_time_index = c_time;
+            test_index += 1;
+
+            if (test_index >4)
+            {
+                test_index = 0;
             }
         }
 
-        if(refresh > 5)
+    while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
         {
-            refresh = 0;
+            p_time = c_time;  
+
+            window_manager.update_screen();    
+            
         }
-        
-    
-    }
-    
-    
-   
-    
+
+
     /*String data_1;
     for (int i=0; i<10; i++)
     {

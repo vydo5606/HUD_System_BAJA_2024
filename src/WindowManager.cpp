@@ -13,73 +13,63 @@ void WindowManager::change_screen(int new_window_index)
     }
 }  
 
-void WindowManager::update_screen(int window_index)
+
+
+void WindowManager::update_screen()
 {
+
+    if (!is_static_label_update)
+    {
 
     switch(window_index)
         {
-            case 1:
+            case 0:
             {
-                if(!print_once_1)
-                {
-                    screen.windows[0].print_static_label_1();
-                    print_once_1 = true;
-                }
-                screen.windows[0].print_dynamic_label();
+                screen.windows[0].print_static_label_1();    
+                screen.windows[0].print_dynamic_label_1();
                 break;
             }        
 
-            case 2:
+            case 1:
             {
-                if(!print_once_2)
-                {
-                    tft.fillScreen(COLOR_BLACK);
-                    screen.windows[1].print_static_label();
-                    print_once_2 = true;
-                }
+               
+                tft.fillScreen(COLOR_BLACK);
+                screen.windows[1].print_static_label();              
                 screen.windows[1].print_dynamic_label();
                 
                 break;
             }
                 
+            case 2:
+            {
+                tft.fillScreen(COLOR_BLACK);
+                screen.windows[2].print_static_label();
+                screen.windows[2].print_dynamic_label();
+                break;
+            }
+                
+
             case 3:
             {
-                if(!print_once_3)
-                {
-                    tft.fillScreen(COLOR_BLACK);
-                    screen.windows[2].print_static_label();
-                    print_once_3 = true;
-                }
-                screen.windows[2].print_dynamic_label();
+                tft.fillScreen(COLOR_BLACK);
+                screen.windows[3].print_static_label();
+                screen.windows[3].print_dynamic_label();
                 break;
             }
                 
 
             case 4:
             {
-                if(!print_once_4)
-                {
-                    tft.fillScreen(COLOR_BLACK);
-                    screen.windows[3].print_static_label();
-                    print_once_4 = true;
-                }
-                screen.windows[3].print_dynamic_label();
-                break;
-            }
-                
-
-            case 5:
-            {
-                if(!print_once_5)
-                {
-                    tft.fillScreen(COLOR_BLACK);
-                    screen.windows[4].print_static_label();
-                    print_once_5 = true;
-                }
+                tft.fillScreen(COLOR_BLACK);
+                screen.windows[4].print_static_label();    
                 screen.windows[4].print_dynamic_label();
                 break;
             }
                     
         }
+
+        is_static_label_update = true;
+    }
+
 }
        
