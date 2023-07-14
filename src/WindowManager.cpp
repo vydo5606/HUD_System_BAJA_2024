@@ -13,18 +13,16 @@ void WindowManager::change_screen(int new_window_index)
 }  
 
 
-
 void WindowManager::update_screen()
 {
-    update_static_label();
-    update_dynamic_label();
+    void update_static_label();
+    void update_dynamic_label();
 
 }
 
-void WindowManager::update_static_label()
+void WindowManager::update_static_label( )
 {
-    is_static_label_updated = false;
-    if (!is_static_label_updated)
+    if (is_static_label_updated)
     {
         switch(window_index)
             {
@@ -67,7 +65,7 @@ void WindowManager::update_static_label()
                         
             }
 
-            is_static_label_updated = true;
+        is_static_label_updated = false;
     }
 }
 

@@ -16,4 +16,4 @@ extern uint16_t        Display_Backround_Color;
 
 extern Adafruit_ST7789 tft; //define type: Adafruit...
 
-void displayUpTime();
+void displayUpTime();//display the time that the screen is on
