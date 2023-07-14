@@ -8,7 +8,7 @@ class WindowManager
     public:
     Window windows[5];
     void change_screen(int new_window_index);// change window_index
-    void update_screen();//contain both static label update and dynamic label update
+    void update_screens();//contain both static label update and dynamic label update
     
     private:
     int window_index;

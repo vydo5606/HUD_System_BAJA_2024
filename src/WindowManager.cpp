@@ -8,12 +8,16 @@ void WindowManager::change_screen(int new_window_index)
 {
     if(new_window_index >=0 && new_window_index<=4)
     {
-        window_index = new_window_index;
+        if (window_index != new_window_index)
+        {
+            window_index = new_window_index;
+        }
+        
     }
 }  
 
 
-void WindowManager::update_screen()
+void WindowManager::update_screens()
 {
     void update_static_label();
     void update_dynamic_label();

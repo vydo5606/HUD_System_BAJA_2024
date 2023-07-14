@@ -75,7 +75,7 @@ void loop()
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
         {
             p_time = c_time;  
-            window_manager.update_screen();               
+            window_manager.update_screens();               
         }
 
 
