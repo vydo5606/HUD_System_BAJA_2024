@@ -17,6 +17,7 @@
 unsigned long p_time = 0;
 unsigned long p_time_index = 0;
 int test_index = 0;
+
 WindowManager window_manager = WindowManager();
 //control the screens
 void setup() 
@@ -60,23 +61,23 @@ void loop()
     unsigned long c_time = millis();
 
     if (c_time - p_time_index >= 3000)
+    {
+        window_manager.change_screen(test_index);
+        p_time_index = c_time;
+
+        test_index += 1;
+
+        if (test_index >4)
         {
-            window_manager.change_screen(test_index);
-            p_time_index = c_time;
-
-            test_index += 1;
-
-            if (test_index >4)
-            {
-                test_index = 0;
-            }
+            test_index = 0;
         }
+    }
 
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
-        {
-            p_time = c_time;  
-            window_manager.update_screens();               
-        }
+    {
+        p_time = c_time;  
+        window_manager.update_screens();               
+    }
 
 
     /*String data_1;
