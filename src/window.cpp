@@ -21,219 +21,219 @@ void input_data()
 }*/
 
 
-void setup_window_1()
+void Window::setup_window_1()
 {
-    windows[0].window_id=1;
+    window_id = 1;
     tft.setTextSize(2);
     //Access from variable -> variable in the class
     //1
-    windows[0].rows[0].static_label = "Engine Speed";
-    windows[0].rows[0].dynamic_label = "A";
-    windows[0].rows[0].id = 0;
+    rows[0].static_label = "Engine Speed";
+    rows[0].dynamic_label = "A";
+    rows[0].id = 0;
 
     //2
-    windows[0].rows[1].static_label = "Vehicle Speed";
-    windows[0].rows[1].dynamic_label = "B";
-    windows[0].rows[1].id = 1;
+    rows[1].static_label = "Vehicle Speed";
+    rows[1].dynamic_label = "B";
+    rows[1].id = 1;
     
     //3
-    windows[0].rows[2].static_label = "Mode";
-    windows[0].rows[2].dynamic_label = "C";
-    windows[0].rows[2].id = 2;
+    rows[2].static_label = "Mode";
+    rows[2].dynamic_label = "C";
+    rows[2].id = 2;
 
     //4
-    windows[0].rows[3].static_label = "Voltage";
-    windows[0].rows[3].dynamic_label = "D";
-    windows[0].rows[3].id = 3;
+    rows[3].static_label = "Voltage";
+    rows[3].dynamic_label = "D";
+    rows[3].id = 3;
     
 }
 
-void setup_window_2()
+void Window::setup_window_2()
 {
 
-    windows[1].window_id = 2;
+    window_id = 2;
 
     //1
-    windows[1].rows[0].static_label = "Message";
-    windows[1].rows[0].dynamic_label = "1";
-    windows[1].rows[0].id = 0;
+    rows[0].static_label = "Message";
+    rows[0].dynamic_label = "1";
+    rows[0].id = 0;
 
     //2
-    windows[1].rows[1].static_label = "Position";
-    windows[1].rows[1].dynamic_label = "2";
-    windows[1].rows[1].id = 1;
+    rows[1].static_label = "Position";
+    rows[1].dynamic_label = "2";
+    rows[1].id = 1;
     
     //3
-    windows[1].rows[2].static_label = "Fan Enable";
-    windows[1].rows[2].dynamic_label = "3";
-    windows[1].rows[2].id = 2;
+    rows[2].static_label = "Fan Enable";
+    rows[2].dynamic_label = "3";
+    rows[2].id = 2;
 
     //4
-    windows[1].rows[3].static_label = "Temperature A";
-    windows[1].rows[3].dynamic_label = "4";
-    windows[1].rows[3].id = 3;
+    rows[3].static_label = "Temperature A";
+    rows[3].dynamic_label = "4";
+    rows[3].id = 3;
 
     //5
-    windows[1].rows[4].static_label = "Temperature B";
-    windows[1].rows[4].dynamic_label = "5";
-    windows[1].rows[4].id = 4;
+    rows[4].static_label = "Temperature B";
+    rows[4].dynamic_label = "5";
+    rows[4].id = 4;
 
     //6
-    windows[1].rows[5].static_label = "Temperature C";
-    windows[1].rows[5].dynamic_label = "6";
-    windows[1].rows[5].id = 5;
+    rows[5].static_label = "Temperature C";
+    rows[5].dynamic_label = "6";
+    rows[5].id = 5;
 
     //7
-    windows[1].rows[6].static_label = "Error";
-    windows[1].rows[6].dynamic_label = "7";
-    windows[1].rows[6].id = 6;
+    rows[6].static_label = "Error";
+    rows[6].dynamic_label = "7";
+    rows[6].id = 6;
 
     //8
-    windows[1].rows[7].static_label = "Sleep Active";
-    windows[1].rows[7].dynamic_label = "8";
-    windows[1].rows[7].id = 7;
+    rows[7].static_label = "Sleep Active";
+    rows[7].dynamic_label = "8";
+    rows[7].id = 7;
    
 }
 
-void setup_window_3()
+void Window::setup_window_3()
 {
 
-    windows[2].window_id = 3;
+    window_id = 3;
     //1
-    windows[2].rows[0].static_label = "Master ID";
-    windows[2].rows[0].dynamic_label = "";
-    windows[2].rows[0].id = 0;
+    rows[0].static_label = "Master ID";
+    rows[0].dynamic_label = "";
+    rows[0].id = 0;
 
     //2
-    windows[2].rows[1].static_label = "Belt Speed";
-    windows[2].rows[1].dynamic_label = "";
-    windows[2].rows[1].id = 1;
+    rows[1].static_label = "Belt Speed";
+    rows[1].dynamic_label = "";
+    rows[1].id = 1;
     
     //3
-    windows[2].rows[2].static_label = "Belt Slip";
-    windows[2].rows[2].dynamic_label = "";
-    windows[2].rows[2].id = 2;
+    rows[2].static_label = "Belt Slip";
+    rows[2].dynamic_label = "";
+    rows[2].id = 2;
 
     //4
-    windows[2].rows[3].static_label = "Fan Current";
-    windows[2].rows[3].dynamic_label = "";
-    windows[2].rows[3].id = 3;
+    rows[3].static_label = "Fan Current";
+    rows[3].dynamic_label = "";
+    rows[3].id = 3;
 
     //5
-    windows[2].rows[4].static_label = "TBD";
-    windows[2].rows[4].dynamic_label = "";
-    windows[2].rows[4].id = 4;
+    rows[4].static_label = "TBD";
+    rows[4].dynamic_label = "";
+    rows[4].id = 4;
 
     //6
-    windows[2].rows[5].static_label = "TBD";
-    windows[2].rows[5].dynamic_label = "";
-    windows[2].rows[5].id = 5;
+    rows[5].static_label = "TBD";
+    rows[5].dynamic_label = "";
+    rows[5].id = 5;
 
     //7
-    windows[2].rows[6].static_label = "TBD";
-    windows[2].rows[6].dynamic_label = "";
-    windows[2].rows[6].id = 6;
+    rows[6].static_label = "TBD";
+    rows[6].dynamic_label = "";
+    rows[6].id = 6;
 
     //8
-    windows[2].rows[7].static_label = "TBD";
-    windows[2].rows[7].dynamic_label = "";
-    windows[2].rows[7].id = 7;
+    rows[7].static_label = "TBD";
+    rows[7].dynamic_label = "";
+    rows[7].id = 7;
     
 }
 
-void setup_window_4()
+void Window::setup_window_4()
 {
-    windows[3].window_id = 4;
+    window_id = 4;
 
     //1
-    windows[3].rows[0].static_label = "Run Time";
-    windows[3].rows[0].dynamic_label = "";
-    windows[3].rows[0].id = 0;
+    rows[0].static_label = "Run Time";
+    rows[0].dynamic_label = "";
+    rows[0].id = 0;
 
     //2
-    windows[3].rows[1].static_label = "LCD CU Error";
-    windows[3].rows[1].dynamic_label = "";
-    windows[3].rows[1].id = 1;
+    rows[1].static_label = "LCD CU Error";
+    rows[1].dynamic_label = "";
+    rows[1].id = 1;
     
     //3
-    windows[3].rows[2].static_label = "Input 0";
-    windows[3].rows[2].dynamic_label = "";
-    windows[3].rows[2].id = 2;
+    rows[2].static_label = "Input 0";
+    rows[2].dynamic_label = "";
+    rows[2].id = 2;
 
     //4
-    windows[3].rows[3].static_label = "Input 1";
-    windows[3].rows[3].dynamic_label = "";
-    windows[3].rows[3].id = 3;
+    rows[3].static_label = "Input 1";
+    rows[3].dynamic_label = "";
+    rows[3].id = 3;
 
     //5
-    windows[3].rows[4].static_label = "Input 2";
-    windows[3].rows[4].dynamic_label = "";
-    windows[3].rows[4].id = 4;
+    rows[4].static_label = "Input 2";
+    rows[4].dynamic_label = "";
+    rows[4].id = 4;
 
     //6
-    windows[3].rows[5].static_label = "Input 3";
-    windows[3].rows[5].dynamic_label = "";
-    windows[3].rows[5].id = 5;
+    rows[5].static_label = "Input 3";
+    rows[5].dynamic_label = "";
+    rows[5].id = 5;
 
     //7
-    windows[3].rows[6].static_label = "Input 4";
-    windows[3].rows[6].dynamic_label = "";
-    windows[3].rows[6].id = 6;
+    rows[6].static_label = "Input 4";
+    rows[6].dynamic_label = "";
+    rows[6].id = 6;
 
     //8
-    windows[3].rows[7].static_label = "Input 5";
-    windows[3].rows[7].dynamic_label = "";
-    windows[3].rows[7].id = 7;
+    rows[7].static_label = "Input 5";
+    rows[7].dynamic_label = "";
+    rows[7].id = 7;
 
 }
 
-void setup_window_5()
+void Window::setup_window_5()
 {
-    windows[4].window_id = 5;
+    window_id = 5;
 
     //1
-    windows[4].rows[0].static_label = "TBD";
-    windows[4].rows[0].dynamic_label = "";
-    windows[4].rows[0].id = 0;
+    rows[0].static_label = "TBD";
+    rows[0].dynamic_label = "";
+    rows[0].id = 0;
 
     //2
-    windows[4].rows[1].static_label = "TBD";
-    windows[4].rows[1].dynamic_label = "";
-    windows[4].rows[1].id = 1;
+    rows[1].static_label = "TBD";
+    rows[1].dynamic_label = "";
+    rows[1].id = 1;
     
     //3
-    windows[4].rows[2].static_label = "TBD";
-    windows[4].rows[2].dynamic_label = "";
-    windows[4].rows[2].id = 2;
+    rows[2].static_label = "TBD";
+    rows[2].dynamic_label = "";
+    rows[2].id = 2;
 
     //4
-    windows[4].rows[3].static_label = "TBD";
-    windows[4].rows[3].dynamic_label = "";
-    windows[4].rows[3].id = 3;
+    rows[3].static_label = "TBD";
+    rows[3].dynamic_label = "";
+    rows[3].id = 3;
 
     //5
-    windows[4].rows[4].static_label = "TBD";
-    windows[4].rows[4].dynamic_label = "";
-    windows[4].rows[4].id = 4;
+    rows[4].static_label = "TBD";
+    rows[4].dynamic_label = "";
+    rows[4].id = 4;
 
     //6
-    windows[4].rows[5].static_label = "TBD";
-    windows[4].rows[5].dynamic_label = "";
-    windows[4].rows[5].id = 5;
+    rows[5].static_label = "TBD";
+    rows[5].dynamic_label = "";
+    rows[5].id = 5;
 
     //7
-    windows[4].rows[6].static_label = "TBD";
-    windows[4].rows[6].dynamic_label = "";
-    windows[4].rows[6].id = 6;
+    rows[6].static_label = "TBD";
+    rows[6].dynamic_label = "";
+    rows[6].id = 6;
 
     //8
-    windows[4].rows[7].static_label = "TBD";
-    windows[4].rows[7].dynamic_label = "";
-    windows[4].rows[7].id = 7;
+    rows[7].static_label = "TBD";
+    rows[7].dynamic_label = "";
+    rows[7].id = 7;
 
 }
 
-void setup_windows()
+void Window::setup_windows()
 {
     setup_window_1();
     setup_window_2();

@@ -19,7 +19,7 @@ unsigned long p_time_index = 0;
 int test_index = 0;
 
 WindowManager window_manager = WindowManager();
-//control the screens
+
 void setup() 
 {
     #if (SerialDebugging)
@@ -30,7 +30,7 @@ void setup()
     #endif
     delay(250);
     Serial.begin(9600);
-    tft.init(240, 320);           // Init ST7789 320x240
+    tft.init(240, 320);        
     tft.setSPISpeed(20000000);
     tft.setRotation(3);
 
@@ -46,12 +46,11 @@ void setup()
     tft.setTextColor(COLOR_WHITE);
     tft.println("IDLE Mode");
     delay(1000);
-
     tft.fillScreen(COLOR_BLACK);
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
 
-    setup_windows();
+    //setup_windows();
 
 }
 
@@ -79,15 +78,6 @@ void loop()
         window_manager.update_screens();               
     }
 
-
-    /*String data_1;
-    for (int i=0; i<10; i++)
-    {
-        String data_1=String(i);
-        tft.println(data_1);
-        
-        
-    }*/
     
 }
 
