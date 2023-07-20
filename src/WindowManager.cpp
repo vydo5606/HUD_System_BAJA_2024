@@ -6,7 +6,7 @@ bool is_static_label_updated = true;
 //defining a void in a class needs to include the class
 void WindowManager::change_screen(int new_window_index)
 {
-    if(new_window_index >=0 && new_window_index<=4)
+    if(new_window_index >= 0 && new_window_index <= 4)
     {
         if (window_index != new_window_index)
         {
@@ -22,94 +22,58 @@ void WindowManager::update_screens()
 {
     void update_static_label();
     void update_dynamic_label();
-
 }
 
 void WindowManager::update_static_label( )
 {
     if (is_static_label_updated)
     {
-        switch(window_index)
-            {
-                case 0:
-                {
-                    tft.fillScreen(COLOR_BLACK);
-                    windows[0].print_static_label_1();    
-                    break;
-                }        
-
-                case 1:
-                {   
-                    tft.fillScreen(COLOR_BLACK);
-                    windows[1].print_static_label();                  
-                    break;
-                }
-                    
-                case 2:
-                {
-                    tft.fillScreen(COLOR_BLACK);
-                    windows[2].print_static_label();
-                    break;
-                }
-                    
-
-                case 3:
-                {
-                    tft.fillScreen(COLOR_BLACK);
-                    windows[3].print_static_label();
-                    break;
-                }
-                    
-
-                case 4:
-                {
-                    tft.fillScreen(COLOR_BLACK);
-                    windows[4].print_static_label();    
-                    break;
-                }
-                        
-            }
-
+        tft.fillScreen(COLOR_BLACK);
+        if(window_index == 0)
+        {
+            windows[0].window_format = WindowFormat::BIG;
+        }
+        else
+        {
+            windows[window_index].window_format = WindowFormat::SMALL;
+        }
         is_static_label_updated = false;
     }
 }
 
 void WindowManager::update_dynamic_label()
 {
-    switch(window_index)
+    if(window_index == 0)
     {
-        case 0:
-        {
-            windows[0].print_dynamic_label_1();
-            break;
-        }        
+        windows[0].window_format = WindowFormat::BIG;
+    }
+    else
+    {
+        windows[window_index].window_format = WindowFormat::SMALL;
+    }
+}
 
-        case 1:
-        {   
-            windows[1].print_dynamic_label();    
-            break;
-        }
-            
-        case 2:
-        {
-            windows[2].print_dynamic_label();
-            break;
-        }
-            
-
-        case 3:
-        {
-            windows[3].print_dynamic_label();
-            break;
-        }
-            
-
-        case 4:
-        {
-            windows[4].print_dynamic_label();
-            break;
-        }
-                
+void WindowManager::call_setup_window_X()
+{
+    if (window_index == 0)
+    {
+        setup_window_1();
+    }
+    else if (window_index == 1)
+    {
+        setup_window_2();
+    }
+    else if (window_index == 2)
+    {
+        setup_window_3();
+    }
+    else if (window_index == 3)
+    {
+        setup_window_4();
+    }
+    else
+    {
+        setup_window_5();
     }
 }
        

@@ -16,6 +16,7 @@ class WindowManager
     void update_static_label(); // Render the static label when the window index changes.
                                 // If no index changes, keep the same window.
     void update_dynamic_label();// Render the dynamic label based on the window index 
+    void call_setup_window_X();
            
 };
 
