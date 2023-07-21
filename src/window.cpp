@@ -8,8 +8,6 @@
 #include "window.h"
 #include "WindowManager.h"
 
-unsigned long previous_time = 0;
-
 Window window;
 
 void setup_window_1()
@@ -302,5 +300,4 @@ void Window::print_dynamic_label_small()
         }
     }
 }
-
 
