@@ -8,10 +8,10 @@
 #include "window.h"
 #include "WindowManager.h"
 
-Window window;
 
-void setup_window_1()
+void setup_window_1(Window window)
 {
+    window.window_format = WindowFormat::BIG;
     //1
     window.rows[0].static_label = "Engine Speed";
     window.rows[0].dynamic_label = "A";
@@ -34,8 +34,9 @@ void setup_window_1()
     
 }
 
-void setup_window_2()
+void setup_window_2(Window window)
 {
+    window.window_format = WindowFormat::SMALL;
 
     //1
     window.rows[0].static_label = "Message";
@@ -79,8 +80,10 @@ void setup_window_2()
    
 }
 
-void setup_window_3()
+void setup_window_3(Window window)
 {
+    window.window_format = WindowFormat::SMALL;
+
     //1
     window.rows[0].static_label = "Master ID";
     window.rows[0].dynamic_label = "";
@@ -123,8 +126,10 @@ void setup_window_3()
     
 }
 
-void setup_window_4()
+void setup_window_4(Window window)
 {
+    window.window_format = WindowFormat::SMALL;
+
     //1
     window.rows[0].static_label = "Run Time";
     window.rows[0].dynamic_label = "";
@@ -167,8 +172,9 @@ void setup_window_4()
 
 }
 
-void setup_window_5()
+void setup_window_5(Window window)
 {
+    window.window_format = WindowFormat::SMALL;
 
     //1
     window.rows[0].static_label = "TBD";
@@ -212,13 +218,13 @@ void setup_window_5()
 
 }
 
-void setup_windows()
+void setup_windows(Window window)
 {
-    setup_window_1();
-    setup_window_2();
-    setup_window_3();
-    setup_window_4();
-    setup_window_5();
+    setup_window_1(window);
+    setup_window_2(window);
+    setup_window_3(window);
+    setup_window_4(window);
+    setup_window_5(window);
 }
 
 
@@ -279,7 +285,7 @@ void Window::print_dynamic_label_small()
     tft.setTextSize(2);
     tft.setTextColor(COLOR_GREEN);
     tft.setCursor(cord_x,cord_y);
-    tft.println(window.rows[0].dynamic_label);
+    tft.println(rows[0].dynamic_label);
 
     for (int i=0; i<8; i++)
     {

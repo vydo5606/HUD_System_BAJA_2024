@@ -37,13 +37,13 @@ class Window
 
 };
 
-void setup_windows();  /*Combine the set up of the 5 windows(window id, static labels,
+void setup_windows(Window window);  /*Combine the set up of the 5 windows(window id, static labels,
                             dynamic labels, rows' id info*/
-void setup_window_1();
-void setup_window_2();
-void setup_window_3();
-void setup_window_4();
-void setup_window_5();
+void setup_window_1(Window window);
+void setup_window_2(Window window);
+void setup_window_3(Window window);
+void setup_window_4(Window window);
+void setup_window_5(Window window);
 
 
 
