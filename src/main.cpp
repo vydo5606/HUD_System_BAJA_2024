@@ -50,7 +50,7 @@ void setup()
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
 
-    //setup_windows();
+    // setup_windows();
 
 }
 
@@ -66,7 +66,7 @@ void loop()
 
         test_index += 1;
 
-        if (test_index >4)
+        if (test_index > 4)
         {
             test_index = 0;
         }

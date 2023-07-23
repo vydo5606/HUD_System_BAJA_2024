@@ -76,5 +76,7 @@ void WindowManager::call_setup_window_X()
     {
         setup_window_5(windows[4]);
     }
+
+    Serial.println(window_index);
 }
        
