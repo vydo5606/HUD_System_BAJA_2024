@@ -8,10 +8,12 @@
 #include "window.h"
 #include "WindowManager.h"
 
-
+// Window window;
 void setup_window_1(Window window)
 {
     window.window_format = WindowFormat::BIG;
+    // Serial.printf("%d\n", window.window_format);
+
     //1
     window.rows[0].static_label = "Engine Speed";
     window.rows[0].dynamic_label = "A";
@@ -37,6 +39,8 @@ void setup_window_1(Window window)
 void setup_window_2(Window window)
 {
     window.window_format = WindowFormat::SMALL;
+    // Serial.printf("%d\n", window.window_format);
+
 
     //1
     window.rows[0].static_label = "Message";
@@ -83,6 +87,8 @@ void setup_window_2(Window window)
 void setup_window_3(Window window)
 {
     window.window_format = WindowFormat::SMALL;
+    // Serial.printf("%d\n", window.window_format);
+
 
     //1
     window.rows[0].static_label = "Master ID";
@@ -129,6 +135,7 @@ void setup_window_3(Window window)
 void setup_window_4(Window window)
 {
     window.window_format = WindowFormat::SMALL;
+    // Serial.printf("%d\n", window.window_format);
 
     //1
     window.rows[0].static_label = "Run Time";
@@ -175,6 +182,7 @@ void setup_window_4(Window window)
 void setup_window_5(Window window)
 {
     window.window_format = WindowFormat::SMALL;
+    // Serial.printf("%d\n", window.window_format);
 
     //1
     window.rows[0].static_label = "TBD";

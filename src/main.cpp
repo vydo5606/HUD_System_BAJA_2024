@@ -4,7 +4,7 @@
  */
 #include <Adafruit_GFX.h>    
 #include <Adafruit_ST7789.h> 
-#include "Adafruit_ST77xx.h"
+#include <Adafruit_ST77xx.h>
 #include <Arduino.h>
 #include <SPI.h>
 
@@ -50,10 +50,7 @@ void setup()
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
 
-    // setup_windows();
-
 }
-
 
 void loop() 
 {     
@@ -62,7 +59,10 @@ void loop()
     if (c_time - p_time_index >= 3000)
     {
         window_manager.change_screen(test_index);
+        window_manager.call_setup_window_X();
         p_time_index = c_time;
+        // Serial.println("if loop");
+
 
         test_index += 1;
 
@@ -75,10 +75,10 @@ void loop()
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
     {
         p_time = c_time;  
-        window_manager.update_screens();               
+        window_manager.update_screens();  
+        // Serial.println("End while loop");
+             
     }
-
-    
 }
 
    
