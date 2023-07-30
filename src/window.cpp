@@ -9,9 +9,11 @@
 #include "WindowManager.h"
 
 // Window window;
-void setup_window_1(Window window)
+void setup_window_1(Window& window)
 {
     window.window_format = WindowFormat::BIG;
+    // window.window_format = WindowFormat::SMALL;
+
     // Serial.printf("%d\n", window.window_format);
 
     //1
@@ -36,7 +38,7 @@ void setup_window_1(Window window)
     
 }
 
-void setup_window_2(Window window)
+void setup_window_2(Window& window)
 {
     window.window_format = WindowFormat::SMALL;
     // Serial.printf("%d\n", window.window_format);
@@ -84,7 +86,7 @@ void setup_window_2(Window window)
    
 }
 
-void setup_window_3(Window window)
+void setup_window_3(Window& window)
 {
     window.window_format = WindowFormat::SMALL;
     // Serial.printf("%d\n", window.window_format);
@@ -132,7 +134,7 @@ void setup_window_3(Window window)
     
 }
 
-void setup_window_4(Window window)
+void setup_window_4(Window& window)
 {
     window.window_format = WindowFormat::SMALL;
     // Serial.printf("%d\n", window.window_format);
@@ -179,7 +181,7 @@ void setup_window_4(Window window)
 
 }
 
-void setup_window_5(Window window)
+void setup_window_5(Window& window)
 {
     window.window_format = WindowFormat::SMALL;
     // Serial.printf("%d\n", window.window_format);
@@ -226,14 +228,14 @@ void setup_window_5(Window window)
 
 }
 
-void setup_windows(Window window)
-{
-    setup_window_1(window);
-    setup_window_2(window);
-    setup_window_3(window);
-    setup_window_4(window);
-    setup_window_5(window);
-}
+// void setup_windows(Window window)
+// {
+//     setup_window_1(window);
+//     setup_window_2(window);
+//     setup_window_3(window);
+//     setup_window_4(window);
+//     setup_window_5(window);
+// }
 
 
 void Window::print_static_label_big()

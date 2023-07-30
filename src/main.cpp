@@ -63,7 +63,6 @@ void loop()
         p_time_index = c_time;
         // Serial.println("if loop");
 
-
         test_index += 1;
 
         if (test_index > 4)

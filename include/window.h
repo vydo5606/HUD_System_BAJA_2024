@@ -27,7 +27,7 @@ class Window
     public:
     TextBox rows[8]; //number start with 1 but when declaring an array start with 0
     unsigned int window_id;   //each window has its ID
-    enum WindowFormat window_format;
+    WindowFormat window_format;
     
     void print_static_label_big();// Print out the static label for screen 1
     void print_static_label_small();  // Print out the static label from screen 2 to 5
@@ -36,13 +36,13 @@ class Window
     
 };
 
-void setup_windows(Window window);  /*Combine the set up of the 5 windows(window id, static labels,
+// void setup_windows(Window window);  /*Combine the set up of the 5 windows(window id, static labels,
                             // dynamic labels, rows' id info*/
-void setup_window_1(Window window);
-void setup_window_2(Window window);
-void setup_window_3(Window window);
-void setup_window_4(Window window);
-void setup_window_5(Window window);
+void setup_window_1(Window& window);
+void setup_window_2(Window& window);
+void setup_window_3(Window& window);
+void setup_window_4(Window& window);
+void setup_window_5(Window& window);
 
 
 
