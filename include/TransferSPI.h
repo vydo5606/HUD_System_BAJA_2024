@@ -1,4 +1,13 @@
+/*
+ * Purpose: This is the header file for the TransferSPI.cpp. It includes the
+ * definitions for the pin that needed for SPI communication and a table Index that 
+ * includes all the commands that can be sent to the display. There are two function 
+ * for reading and sending data to the screen.
+*/
 #pragma once 
+
+#include <SPI.h>
+
 #define TFT_CHIP_SELECT         8
 #define TFT_RESET               1 // Or set to -1 and connect to Arduino RESET pin
 #define TFT_DATA_COMMAND        9

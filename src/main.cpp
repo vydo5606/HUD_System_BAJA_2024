@@ -1,16 +1,16 @@
 /*
- * Originally written by Phill Kelley. BSD license.
- * Adapted for ST77xx by Melissa LeBlanc-Williams
- */
-#include <Adafruit_GFX.h>    
+ * Purpose: This is the software to control the HUD controller for the LCD display.
+ * The display will be used to show various metrics for the Baja car. The display has a 
+ * 4 Hz refresh rate and changes the window for every 3 seconds. 
+ * 
+ * Written in Summer 2023
+*/
 #include <Adafruit_ST7789.h> 
-#include <Adafruit_ST77xx.h>
 #include <Arduino.h>
-#include <SPI.h>
 
-#include "SPI_transfer.h"
-#include "displayUpTime.h"
-#include "window.h"
+#include "TransferSPI.h"
+#include "DisplayUpTime.h"
+#include "Window.h"
 #include "WindowManager.h"
 
 #define SerialDebugging true
@@ -23,10 +23,7 @@ WindowManager window_manager = WindowManager();
 void setup() 
 {
     #if (SerialDebugging)
-        Serial.begin(115200); 
-        while (!Serial); 
         Serial.println();
-
     #endif
     delay(250);
     Serial.begin(9600);
@@ -56,15 +53,12 @@ void loop()
 {     
     unsigned long c_time = millis();
 
-    if (c_time - p_time_index >= 3000)
+    if (c_time - p_time_index >= 3000) // Change window every 3 seconds
     {
         window_manager.change_screen(test_index);
         window_manager.call_setup_window_X();
         p_time_index = c_time;
-        // Serial.println("if loop");
-
         test_index += 1;
-
         if (test_index > 4)
         {
             test_index = 0;
@@ -74,10 +68,6 @@ void loop()
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
     {
         p_time = c_time;  
-        window_manager.update_screens();  
-        // Serial.println("End while loop");
-             
+        window_manager.update_screens();    
     }
-}
-
-   
+} 

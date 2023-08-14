@@ -1,9 +1,12 @@
+/*
+ * Purpose: This file includes setting for the SPI communication. The command_lookup
+ * has the hex address and the length (numbers of parameters) for each command. 
+*/
 #include <SPI.h>
 #include <Adafruit_ST7789.h> 
-#include "SPI_transfer.h"
+#include "TransferSPI.h"
 
 SPISettings settings = SPISettings(20000000, MSBFIRST, SPI_MODE0);
-
 
 #define ST7789V 240
 SAMPLE command_lookup[ST7789V] 
@@ -426,7 +429,6 @@ SAMPLE command_lookup[ST7789V]
     },
 };
 
-
 int send_lcd_register(Index idx, uint8_t* buffer_send)
 {
     const SAMPLE* sample =&command_lookup[idx];
@@ -457,7 +459,6 @@ int send_lcd_register(Index idx, uint8_t* buffer_send)
 
 }
 
-
 int read_lcd_register(Index idx, uint8_t* buffer_read)
 {
     const SAMPLE* sample =&command_lookup[idx];
@@ -484,5 +485,4 @@ int read_lcd_register(Index idx, uint8_t* buffer_read)
     digitalWrite(TFT_CHIP_SELECT,HIGH);
 
     return status;
-
 }

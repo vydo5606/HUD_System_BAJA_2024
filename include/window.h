@@ -1,11 +1,19 @@
+/*
+ * Purpose: This is the header file for Window.cpp
+ * The file defines the WindowFormat (BIG and SMALL) for window 1 (the format is different)
+ * and other windows. Each window has 8 lines of data, each row has two types of label
+ * (static and dynamic) and an ID for each line. The class Window is created for each
+ * window. Each window has 8 "rows" of data, a window_id, a window_format (to decide what
+ * format will be printed out) and 4 types of printing labels (2 for static, 2 for dynamics)
+*/
 #pragma once
-#include <Arduino.h>
-#include <Adafruit_GFX.h>    
-#include <Adafruit_ST7789.h> 
-#include "Adafruit_ST77xx.h"
 
-#include "displayUpTime.h"
-#include "SPI_transfer.h"
+#include <Adafruit_ST7789.h>
+
+#include "DisplayUpTime.h"
+#include "DisplayCustomization.h"
+
+extern Adafruit_ST7789 tft; //define type: Adafruit...
 
 enum class WindowFormat
 {
@@ -25,30 +33,11 @@ class TextBox
 class Window 
 {
     public:
-    TextBox rows[8]; //number start with 1 but when declaring an array start with 0
-    unsigned int window_id;   //each window has its ID
+    TextBox rows[8]; // Number start with 1 but when declaring an array start with 0
+    unsigned int window_id;   // Each window has its ID
     WindowFormat window_format;
-    
     void print_static_label_big();// Print out the static label for screen 1
     void print_static_label_small();  // Print out the static label from screen 2 to 5
     void print_dynamic_label_big();// Print out the dynamic label for screen 1
     void print_dynamic_label_small();// Print out the dynamic label from screen 2 to 5
-    
 };
-
-// void setup_windows(Window window);  /*Combine the set up of the 5 windows(window id, static labels,
-                            // dynamic labels, rows' id info*/
-void setup_window_1(Window& window);
-void setup_window_2(Window& window);
-void setup_window_3(Window& window);
-void setup_window_4(Window& window);
-void setup_window_5(Window& window);
-
-
-
-
-                        
-
-
-
-

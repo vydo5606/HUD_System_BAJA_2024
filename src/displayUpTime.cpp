@@ -1,14 +1,13 @@
-#include <Adafruit_GFX.h>    
-#include <Adafruit_ST7789.h> 
-#include <SPI.h>
-#include "displayUpTime.h"
-#include "SPI_transfer.h"
-
-/*This 
+/*
+ * Purpose: The program contains the function for counting time when the display 
+ * starts to work. The program is from an example in Arduino's library. It sets the
+ * cursor, text color, and prints the time out in the "days, hours, minutes, upSeconds" 
+ * format
 */
-Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CHIP_SELECT, TFT_DATA_COMMAND, TFT_RESET);
-uint16_t        Display_Text_Color         = COLOR_BLUE;
-uint16_t        Display_Backround_Color    = COLOR_BLACK;
+#include <Adafruit_ST7789.h> 
+
+#include "DisplayUpTime.h"
+#include "DisplayCustomization.h"
 
 // declare size of working string buffers. Basic strlen("d hh:mm:ss") = 10
 const size_t    MaxString               = 16;
@@ -19,31 +18,31 @@ char oldTimeString[MaxString]           = { 0 };
 void displayUpTime() 
 {
 
-    // calculate seconds, truncated to the nearest whole second
+    // Calculate seconds, truncated to the nearest whole second
     unsigned long upSeconds = millis() / 1000;
 
-    // calculate days, truncated to nearest whole day
+    // Calculate days, truncated to nearest whole day
     unsigned long days = upSeconds / 86400;
 
-    // the remaining hhmmss are
+    // The remaining hhmmss are
     upSeconds = upSeconds % 86400;
 
-    // calculate hours, truncated to the nearest whole hour
+    // Calculate hours, truncated to the nearest whole hour
     unsigned long hours = upSeconds / 3600;
 
-    // the remaining mmss are
+    // The remaining mmss are
     upSeconds = upSeconds % 3600;
 
-    // calculate minutes, truncated to the nearest whole minute
+    // Calculate minutes, truncated to the nearest whole minute
     unsigned long minutes = upSeconds / 60;
 
-    // the remaining ss are
+    // The remaining ss are
     upSeconds = upSeconds % 60;
 
-    // allocate a buffer
+    // Allocate a buffer
     char newTimeString[MaxString] = { 0 };
 
-    // construct the string representation
+    // Construct the string representation
     sprintf
     (
         newTimeString,
@@ -51,30 +50,29 @@ void displayUpTime()
         days, hours, minutes, upSeconds
     );
 
-    // has the time string changed since the last tft update?
-    //SEND TEXT TO THE SCREEN
+    // Has the time string changed since the last tft update?
     if (strcmp(newTimeString, oldTimeString) != 0) 
     {
 
-        // yes! home the cursor
+        // Home the cursor
         tft.setCursor(0, 10);
 
-        // change the text color to the background color
+        // Change the text color to the background color
         tft.setTextColor(Display_Backround_Color);
 
-        // redraw the old value to erase
+        // Redraw the old value to erase
         tft.print(oldTimeString);
 
-        // home the cursor
+        // Home the cursor
         tft.setCursor(0, 10);
         
-        // change the text color to foreground color
+        // Change the text color to foreground color
         tft.setTextColor(COLOR_RED);
     
-        // draw the new time value
+        // Draw the new time value
         tft.print(newTimeString);
     
-        // and remember the new value
+        // Remember the new value
         strcpy(oldTimeString, newTimeString);
     }
 }
