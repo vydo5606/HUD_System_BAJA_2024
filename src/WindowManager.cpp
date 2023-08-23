@@ -9,6 +9,10 @@
 #include "WindowManager.h"
 #include "SetUpWindowX.h"
 
+WindowManager::WindowManager()
+{
+    number_windows = 5;
+}
 //defining a function in class void class_name::function_name
 void WindowManager::change_screen(int new_window_index)
 {

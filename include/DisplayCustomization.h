@@ -18,5 +18,5 @@ const uint16_t  COLOR_MAGENTA      = 0xF81F;
 const uint16_t  COLOR_YELLOW       = 0xFFE0;
 const uint16_t  COLOR_WHITE        = 0xFFFF; //uint: unsigned integer 16 bit (no negative)
 
-extern uint16_t        Display_Text_Color;         
-extern uint16_t        Display_Backround_Color;
+const uint16_t        Display_Text_Color        = COLOR_BLUE;         
+const uint16_t        Display_Backround_Color   = COLOR_BLACK;
