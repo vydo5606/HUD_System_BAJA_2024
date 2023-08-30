@@ -14,6 +14,12 @@
 #include "WindowManager.h"
 
 #define SerialDebugging true
+const int button_one = 32;
+const int button_two = 33;
+
+int button_state_one;
+int button_state_two;
+
 unsigned long p_time = 0;
 unsigned long p_time_index = 0;
 int test_index = 0;
@@ -47,11 +53,29 @@ void setup()
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
 
+    pinMode(button_one, INPUT);
+    pinMode(button_two, INPUT);
 }
 
 void loop() 
-{     
-    unsigned long c_time = millis();
+{   
+    button_state_one = digitalRead(button_one);
+    button_state_two = digitalRead(button_two);
+    Serial.print("button 1:");
+    Serial.println(button_state_one);
+    Serial.print("button 2:");
+    Serial.println(button_state_two);
+    // if (button_state_one == HIGH || button_state_two == HIGH)
+    // if (button_state_one == HIGH || button_state_two == HIGH)
+    // {
+    //     Serial.println("pressed");
+    // }
+    // else
+    // {
+    //     Serial.println("unpressed");
+    // }
+
+    /*unsigned long c_time = millis();
 
     if (c_time - p_time_index >= 3000) // Change window every 3 seconds
     {
@@ -69,5 +93,6 @@ void loop()
     {
         p_time = c_time;  
         window_manager.update_screens();    
-    }
+    }*/
+    delay(500);
 } 
