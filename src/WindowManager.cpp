@@ -13,6 +13,11 @@ WindowManager::WindowManager()
 {
     number_windows = 5;
 }
+
+void button_status()
+{
+    
+}
 //defining a function in class void class_name::function_name
 void WindowManager::change_screen(int new_window_index)
 {

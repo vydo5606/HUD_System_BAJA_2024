@@ -11,13 +11,13 @@ class WindowManager
 {
     public:
     WindowManager();
+    Window windows[5];
     void change_screen(int new_window_index);// Change window_index
     void call_setup_window_X();// Set up the window to the correct format
     void update_screens();// Contain both static label update and dynamic label update
 
     private:
     int number_windows;
-    Window windows[5];
     int window_index;
     bool is_static_label_updated = true;
     void update_static_label(); // Render the static label when the window index changes.

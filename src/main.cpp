@@ -12,10 +12,12 @@
 #include "DisplayUpTime.h"
 #include "Window.h"
 #include "WindowManager.h"
+#include "SetUpWindowX.h"
 
 #define SerialDebugging true
-const int button_one = 32;
-const int button_two = 33;
+
+#define button_one 32
+#define button_two 33
 
 int button_state_one;
 int button_state_two;
@@ -59,23 +61,31 @@ void setup()
 
 void loop() 
 {   
+    String button_state_one_data;
+    String button_state_two_data;
     button_state_one = digitalRead(button_one);
     button_state_two = digitalRead(button_two);
-    Serial.print("button 1:");
-    Serial.println(button_state_one);
-    Serial.print("button 2:");
-    Serial.println(button_state_two);
-    // if (button_state_one == HIGH || button_state_two == HIGH)
-    // if (button_state_one == HIGH || button_state_two == HIGH)
-    // {
-    //     Serial.println("pressed");
-    // }
-    // else
-    // {
-    //     Serial.println("unpressed");
-    // }
 
-    /*unsigned long c_time = millis();
+    if (button_state_one == HIGH)
+    {
+        button_state_one_data = "Presses";
+    }
+    if (button_state_two == HIGH)
+    {
+        button_state_two_data = "Presses";
+    }
+
+    if (button_state_one == LOW)
+    {
+        button_state_one_data = "Unpressed";
+    }
+    
+    if(button_state_two == LOW)
+    {
+        button_state_two_data = "Unpressed";
+    }
+
+    unsigned long c_time = millis();
 
     if (c_time - p_time_index >= 3000) // Change window every 3 seconds
     {
@@ -91,8 +101,10 @@ void loop()
 
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
     {
-        p_time = c_time;  
-        window_manager.update_screens();    
-    }*/
+        p_time = c_time; 
+        window_manager.windows[3].rows[2].dynamic_label =  button_state_one_data;
+        window_manager.windows[3].rows[3].dynamic_label =  button_state_two_data;  
+        window_manager.update_screens();
+    }
     delay(500);
 } 

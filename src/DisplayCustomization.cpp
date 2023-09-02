@@ -8,3 +8,4 @@
 #include "DisplayCustomization.h"
 
 Adafruit_ST7789 tft = Adafruit_ST7789(TFT_CHIP_SELECT, TFT_DATA_COMMAND, TFT_RESET);
+
