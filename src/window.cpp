@@ -73,6 +73,5 @@ void Window::print_dynamic_label_small()
         cord_y=cord_y+30;
         tft.setCursor(cord_x,cord_y);
         tft.println(rows[i].dynamic_label);
-        
     }
 }

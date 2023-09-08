@@ -18,9 +18,17 @@
 
 #define button_one 32
 #define button_two 33
+#define led_one 31
+#define led_two 34
 
 int button_state_one;
 int button_state_two;
+
+int led_state_one = LOW;
+int led_state_two = LOW;
+
+unsigned int button_debounce_time = 0;
+unsigned int debounce_delay = 220;
 
 unsigned long p_time = 0;
 unsigned long p_time_index = 0;
@@ -57,6 +65,8 @@ void setup()
 
     pinMode(button_one, INPUT);
     pinMode(button_two, INPUT);
+    pinMode(led_one, OUTPUT);
+    pinMode(led_two, OUTPUT);
 }
 
 void loop() 
@@ -66,13 +76,44 @@ void loop()
     button_state_one = digitalRead(button_one);
     button_state_two = digitalRead(button_two);
 
+    // Start to get the signal after the debounce_delay time (160 ms)
+    if ( (millis() - button_debounce_time) > debounce_delay)
+    {
+        if (button_state_one == HIGH && led_state_one == LOW)
+        {
+            digitalWrite(led_one, HIGH);
+            led_state_one = HIGH;
+            button_debounce_time = millis();
+        }
+        else if (button_state_one == HIGH && led_state_one == HIGH)
+        {
+            digitalWrite(led_one, LOW);
+            led_state_one = LOW;
+            button_debounce_time = millis();
+        }
+
+        if (button_state_two == HIGH && led_state_two == LOW)
+        {
+            digitalWrite(led_two, HIGH);
+            led_state_two = HIGH;
+            button_debounce_time = millis();
+        }
+        else if (button_state_two == HIGH && led_state_two == HIGH)
+        {
+            digitalWrite(led_two, LOW);
+            led_state_two = LOW;
+            button_debounce_time = millis();
+        }
+
+    }// close if loop
+
     if (button_state_one == HIGH)
     {
-        button_state_one_data = "Presses";
+        button_state_one_data = "Pressed";
     }
     if (button_state_two == HIGH)
     {
-        button_state_two_data = "Presses";
+        button_state_two_data = "Pressed";
     }
 
     if (button_state_one == LOW)
@@ -101,10 +142,10 @@ void loop()
 
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
     {
-        p_time = c_time; 
+        p_time = c_time;
         window_manager.windows[3].rows[2].dynamic_label =  button_state_one_data;
         window_manager.windows[3].rows[3].dynamic_label =  button_state_two_data;  
-        window_manager.update_screens();
+        window_manager.update_screens();    
     }
-    delay(500);
+
 } 
