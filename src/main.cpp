@@ -21,14 +21,18 @@
 #define led_one 31
 #define led_two 34
 
-int button_state_one;
-int button_state_two;
+int current_button_state_one;
+int current_button_state_two;
 
-int led_state_one = LOW;
-int led_state_two = LOW;
+int last_button_state_one = LOW;
+int last_button_state_two = LOW;
 
-unsigned int button_debounce_time = 0;
-unsigned int debounce_delay = 220;
+bool led_one_state = true;
+
+unsigned long button_debounce_time_1 = 0;
+unsigned long button_debounce_time_2 = 0;
+
+unsigned int debounce_delay = 40;
 
 unsigned long p_time = 0;
 unsigned long p_time_index = 0;
@@ -73,55 +77,71 @@ void loop()
 {   
     String button_state_one_data;
     String button_state_two_data;
-    button_state_one = digitalRead(button_one);
-    button_state_two = digitalRead(button_two);
-
-    // Start to get the signal after the debounce_delay time (160 ms)
-    if ( (millis() - button_debounce_time) > debounce_delay)
+    current_button_state_one = digitalRead(button_one);
+    current_button_state_two = digitalRead(button_two);
+    
+    
+    // Start to get the signal after the debounce_delay time
+    unsigned long b1_time = millis();
+    if ( (b1_time - button_debounce_time_1) >= debounce_delay)
     {
-        if (button_state_one == HIGH && led_state_one == LOW)
+        // Serial.println("start");
+        if (current_button_state_one != last_button_state_one)
         {
-            digitalWrite(led_one, HIGH);
-            led_state_one = HIGH;
-            button_debounce_time = millis();
-        }
-        else if (button_state_one == HIGH && led_state_one == HIGH)
-        {
-            digitalWrite(led_one, LOW);
-            led_state_one = LOW;
-            button_debounce_time = millis();
-        }
-
-        if (button_state_two == HIGH && led_state_two == LOW)
-        {
-            digitalWrite(led_two, HIGH);
-            led_state_two = HIGH;
-            button_debounce_time = millis();
-        }
-        else if (button_state_two == HIGH && led_state_two == HIGH)
-        {
-            digitalWrite(led_two, LOW);
-            led_state_two = LOW;
-            button_debounce_time = millis();
+            if(led_one_state)
+            {
+                digitalWrite(led_one, HIGH);
+                led_one_state = false;
+                Serial.println("start 1");
+            }
+            else
+            {
+                digitalWrite(led_one, LOW);
+                led_one_state = true;
+                Serial.println("start 2");
+            }
+            last_button_state_one = current_button_state_one;
         }
 
-    }// close if loop
+    }
+    
+    
+    // if (button_state_two == HIGH)
+    // {
+    //     unsigned long b2_time = millis();
+    //     if ( (b2_time - button_debounce_time_2) >= debounce_delay)
+    //     {
+    //         if (led_state_two == LOW)
+    //             {
+    //                 digitalWrite(led_two, HIGH);
+    //                 led_state_two = HIGH;
 
-    if (button_state_one == HIGH)
+    //             }
+    //             else if (led_state_two == HIGH)
+    //             {
+    //                 digitalWrite(led_two, LOW);
+    //                 led_state_two = LOW;
+    //             }
+    //     button_debounce_time_2 = b2_time;
+
+    //     }
+    // }
+
+    if (current_button_state_one == HIGH)
     {
         button_state_one_data = "Pressed";
     }
-    if (button_state_two == HIGH)
+    if (current_button_state_two == HIGH)
     {
         button_state_two_data = "Pressed";
     }
 
-    if (button_state_one == LOW)
+    if (current_button_state_one == LOW)
     {
         button_state_one_data = "Unpressed";
     }
     
-    if(button_state_two == LOW)
+    if(current_button_state_two == LOW)
     {
         button_state_two_data = "Unpressed";
     }
@@ -138,6 +158,7 @@ void loop()
         {
             test_index = 0;
         }
+
     }
 
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
