@@ -21,6 +21,8 @@
 #define led_one 31
 #define led_two 34
 
+String button_state_one_data;
+String button_state_two_data;
 int current_button_state_one;
 int current_button_state_two;
 
@@ -66,7 +68,6 @@ void setup()
     tft.fillScreen(COLOR_BLACK);
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
-
     pinMode(button_one, INPUT);
     pinMode(button_two, INPUT);
     pinMode(led_one, OUTPUT);
@@ -75,17 +76,14 @@ void setup()
 
 void loop() 
 {   
-    String button_state_one_data;
-    String button_state_two_data;
     current_button_state_one = digitalRead(button_one);
     current_button_state_two = digitalRead(button_two);
-    
-    
-    // Start to get the signal after the debounce_delay time
+
     unsigned long b1_time = millis();
     if ( (b1_time - button_debounce_time_1) >= debounce_delay)
-    {
-        // Serial.println("start");
+    { 
+        button_debounce_time_1 = b1_time;
+
         if (current_button_state_one != last_button_state_one)
         {
             if(led_one_state)
@@ -102,30 +100,10 @@ void loop()
             }
             last_button_state_one = current_button_state_one;
         }
-
     }
-    
-    
-    // if (button_state_two == HIGH)
-    // {
-    //     unsigned long b2_time = millis();
-    //     if ( (b2_time - button_debounce_time_2) >= debounce_delay)
-    //     {
-    //         if (led_state_two == LOW)
-    //             {
-    //                 digitalWrite(led_two, HIGH);
-    //                 led_state_two = HIGH;
 
-    //             }
-    //             else if (led_state_two == HIGH)
-    //             {
-    //                 digitalWrite(led_two, LOW);
-    //                 led_state_two = LOW;
-    //             }
-    //     button_debounce_time_2 = b2_time;
 
-    //     }
-    // }
+
 
     if (current_button_state_one == HIGH)
     {
@@ -140,7 +118,7 @@ void loop()
     {
         button_state_one_data = "Unpressed";
     }
-    
+
     if(current_button_state_two == LOW)
     {
         button_state_two_data = "Unpressed";
@@ -158,6 +136,8 @@ void loop()
         {
             test_index = 0;
         }
+        Serial.print("p_time_index ");
+        Serial.println(p_time_index);
 
     }
 
