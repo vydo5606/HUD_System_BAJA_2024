@@ -13,31 +13,13 @@
 #include "Window.h"
 #include "WindowManager.h"
 #include "SetUpWindowX.h"
+#include "Buttons.h"
 
 #define SerialDebugging true
 
-#define button_one 32
-#define button_two 33
-#define led_one 31
-#define led_two 34
-
-String button_state_one_data;
-String button_state_two_data;
-int current_button_state_one;
-int current_button_state_two;
-
-int last_button_state_one = LOW;
-int last_button_state_two = LOW;
-
-bool led_one_state = true;
-
-unsigned long button_debounce_time_1 = 0;
-unsigned long button_debounce_time_2 = 0;
-
-unsigned int debounce_delay = 40;
-
 unsigned long p_time = 0;
 unsigned long p_time_index = 0;
+unsigned long l_buttons_time = 0;
 int test_index = 0;
 
 WindowManager window_manager = WindowManager();
@@ -68,62 +50,15 @@ void setup()
     tft.fillScreen(COLOR_BLACK);
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
-    pinMode(button_one, INPUT);
-    pinMode(button_two, INPUT);
-    pinMode(led_one, OUTPUT);
-    pinMode(led_two, OUTPUT);
 }
 
 void loop() 
 {   
-    current_button_state_one = digitalRead(button_one);
-    current_button_state_two = digitalRead(button_two);
-
-    unsigned long b1_time = millis();
-    if ( (b1_time - button_debounce_time_1) >= debounce_delay)
-    { 
-        button_debounce_time_1 = b1_time;
-
-        if (current_button_state_one != last_button_state_one)
-        {
-            if(led_one_state)
-            {
-                digitalWrite(led_one, HIGH);
-                led_one_state = false;
-                Serial.println("start 1");
-            }
-            else
-            {
-                digitalWrite(led_one, LOW);
-                led_one_state = true;
-                Serial.println("start 2");
-            }
-            last_button_state_one = current_button_state_one;
-        }
-    }
-
-
-
-
-    if (current_button_state_one == HIGH)
+    unsigned long c_buttons_time = millis();
+    if (c_buttons_time - l_buttons_time >= 10)
     {
-        button_state_one_data = "Pressed";
+        update_buttons();
     }
-    if (current_button_state_two == HIGH)
-    {
-        button_state_two_data = "Pressed";
-    }
-
-    if (current_button_state_one == LOW)
-    {
-        button_state_one_data = "Unpressed";
-    }
-
-    if(current_button_state_two == LOW)
-    {
-        button_state_two_data = "Unpressed";
-    }
-
     unsigned long c_time = millis();
 
     if (c_time - p_time_index >= 3000) // Change window every 3 seconds
@@ -144,8 +79,8 @@ void loop()
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
     {
         p_time = c_time;
-        window_manager.windows[3].rows[2].dynamic_label =  button_state_one_data;
-        window_manager.windows[3].rows[3].dynamic_label =  button_state_two_data;  
+        window_manager.windows[3].rows[2].dynamic_label =  button_state_1;
+        window_manager.windows[3].rows[3].dynamic_label =  button_state_2;  
         window_manager.update_screens();    
     }
 

@@ -2,9 +2,157 @@
 #include <Arduino.h>
 #include "Buttons.h"
 
+void setup_button_1()
+{
+    pinMode(button_1, INPUT);
+    pinMode(led_1, OUTPUT);
 
+    c_button_state_1 = digitalRead(button_1);
 
+    unsigned long b1_time = millis();
+    if ( (b1_time - button_d_time_1) >= debounce_default)
+    { 
+        button_d_time_1 = b1_time;
 
+        if (c_button_state_1 != l_button_state_1)
+        {
+            if(led_state_1)
+            {
+                digitalWrite(led_1, HIGH);
+                led_state_1 = false;
+                button_state_1 = "button_state_1";
+            }
+            else
+            {
+                digitalWrite(led_1, LOW);
+                led_state_1 = true;
+            }
+            l_button_state_1 = c_button_state_1;
+        }
+    }
+}
 
+/*void setup_button_2()
+{
+    pinMode(button_2, INPUT);
+    pinMode(led_2, OUTPUT);
 
-// Start to get the signal after the debounce_delay time
+    c_button_state_2 = digitalRead(button_2);
+
+    unsigned long b2_time = millis();
+    if ( (b2_time - button_d_time_1) >= debounce_default)
+    { 
+        button_d_time_2 = b2_time;
+
+        if (c_button_state_2 != l_button_state_2)
+        {
+            if(led_state_2)
+            {
+                digitalWrite(led_2, HIGH);
+                led_state_1 = false;
+            }
+            else
+            {
+                digitalWrite(led_2, LOW);
+                led_state_1 = true;
+            }
+            l_button_state_2 = c_button_state_2;
+        }
+    }
+}
+
+void setup_button_3()
+{
+    pinMode(button_3, INPUT);
+    pinMode(led_3, OUTPUT);
+
+    c_button_state_3 = digitalRead(button_3);
+
+    unsigned long b3_time = millis();
+    if ( (b3_time - button_d_time_3) >= debounce_default)
+    { 
+        button_d_time_3 = b3_time;
+
+        if (c_button_state_3 != l_button_state_3)
+        {
+            if(led_state_3)
+            {
+                digitalWrite(led_3, HIGH);
+                led_state_3 = false;
+            }
+            else
+            {
+                digitalWrite(led_3, LOW);
+                led_state_3 = true;
+            }
+            l_button_state_3 = c_button_state_3;
+        }
+    }
+}
+
+void setup_button_4()
+{
+    pinMode(button_4, INPUT);
+    pinMode(led_4, OUTPUT);
+
+    c_button_state_4 = digitalRead(button_4);
+
+    unsigned long b4_time = millis();
+    if ( (b4_time - button_d_time_4) >= debounce_default)
+    { 
+        button_d_time_4 = b4_time;
+
+        if (c_button_state_4 != l_button_state_4)
+        {
+            if(led_state_4)
+            {
+                digitalWrite(led_4, HIGH);
+                led_state_4 = false;
+            }
+            else
+            {
+                digitalWrite(led_4, LOW);
+                led_state_4 = true;
+            }
+            l_button_state_4 = c_button_state_4;
+        }
+    }
+}
+
+void setup_button_5()
+{
+    pinMode(button_5, INPUT);
+    pinMode(led_5, OUTPUT);
+
+    c_button_state_5 = digitalRead(button_5);
+
+    unsigned long b5_time = millis();
+    if ( (b5_time - button_d_time_5) >= debounce_default)
+    { 
+        button_d_time_5 = b5_time;
+
+        if (c_button_state_5 != l_button_state_5)
+        {
+            if(led_state_5)
+            {
+                digitalWrite(led_5, HIGH);
+                led_state_5 = false;
+            }
+            else
+            {
+                digitalWrite(led_5, LOW);
+                led_state_5 = true;
+            }
+            l_button_state_5 = c_button_state_5;
+        }
+    }
+}
+
+void update_buttons()
+{
+    setup_button_1();
+    setup_button_2();
+    setup_button_3();
+    setup_button_4();
+    setup_button_5();
+}*/
