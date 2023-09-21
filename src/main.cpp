@@ -79,8 +79,8 @@ void loop()
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
     {
         p_time = c_time;
-        window_manager.windows[3].rows[2].dynamic_label =  button_state_1;
-        window_manager.windows[3].rows[3].dynamic_label =  button_state_2;  
+        // window_manager.windows[3].rows[2].dynamic_label =  button_state_1;
+        // window_manager.windows[3].rows[3].dynamic_label =  button_state_2;  
         window_manager.update_screens();    
     }
 

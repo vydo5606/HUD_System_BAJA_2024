@@ -2,6 +2,50 @@
 #include <Arduino.h>
 #include "Buttons.h"
 
+#define button_1 32
+#define button_2 31
+#define button_3 30
+#define button_4 29
+#define button_5 28
+
+#define led_1 33
+#define led_2 34
+#define led_3 35
+#define led_4 36
+#define led_5 37
+
+String button_state_1;
+String button_state_2;
+String button_state_3;
+String button_state_4;
+String button_state_5;
+
+int c_button_state_1;
+int c_button_state_2;
+int c_button_state_3;
+int c_button_state_4;
+int c_button_state_5;
+
+int l_button_state_1 = LOW;
+int l_button_state_2 = LOW;
+int l_button_state_3 = LOW;
+int l_button_state_4 = LOW;
+int l_button_state_5 = LOW;
+
+bool led_state_1 = true;
+bool led_state_2 = true;
+bool led_state_3 = true;
+bool led_state_4 = true;
+bool led_state_5 = true;
+
+unsigned long button_d_time_1 = 0;
+unsigned long button_d_time_2 = 0;
+unsigned long button_d_time_3 = 0;
+unsigned long button_d_time_4 = 0;
+unsigned long button_d_time_5 = 0;
+
+unsigned int debounce_default = 40; // Read the signal after 40ms
+
 void setup_button_1()
 {
     pinMode(button_1, INPUT);
@@ -13,7 +57,6 @@ void setup_button_1()
     if ( (b1_time - button_d_time_1) >= debounce_default)
     { 
         button_d_time_1 = b1_time;
-
         if (c_button_state_1 != l_button_state_1)
         {
             if(led_state_1)
@@ -32,7 +75,7 @@ void setup_button_1()
     }
 }
 
-/*void setup_button_2()
+void setup_button_2()
 {
     pinMode(button_2, INPUT);
     pinMode(led_2, OUTPUT);
@@ -40,7 +83,7 @@ void setup_button_1()
     c_button_state_2 = digitalRead(button_2);
 
     unsigned long b2_time = millis();
-    if ( (b2_time - button_d_time_1) >= debounce_default)
+    if ( (b2_time - button_d_time_2) >= debounce_default)
     { 
         button_d_time_2 = b2_time;
 
@@ -49,12 +92,12 @@ void setup_button_1()
             if(led_state_2)
             {
                 digitalWrite(led_2, HIGH);
-                led_state_1 = false;
+                led_state_2 = false;
             }
             else
             {
                 digitalWrite(led_2, LOW);
-                led_state_1 = true;
+                led_state_2 = true;
             }
             l_button_state_2 = c_button_state_2;
         }
@@ -155,4 +198,4 @@ void update_buttons()
     setup_button_3();
     setup_button_4();
     setup_button_5();
-}*/
+}
