@@ -5,7 +5,6 @@
 */
 #include "Window.h"
 #include "SetUpWindowX.h"
-
 void setup_window_1(Window& window)
 {
     window.window_format = WindowFormat::BIG;

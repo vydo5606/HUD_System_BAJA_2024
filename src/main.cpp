@@ -54,11 +54,6 @@ void setup()
 
 void loop() 
 {   
-    unsigned long c_buttons_time = millis();
-    if (c_buttons_time - l_buttons_time >= 10)
-    {
-        update_buttons();
-    }
     unsigned long c_time = millis();
 
     if (c_time - p_time_index >= 3000) // Change window every 3 seconds
@@ -75,12 +70,15 @@ void loop()
         Serial.println(p_time_index);
 
     }
+    unsigned long c_buttons_time = millis();
+    if (c_buttons_time - l_buttons_time >= 10)
+    {
+        update_buttons(window_manager.windows[test_index]);
+    }
 
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
     {
-        p_time = c_time;
-        // window_manager.windows[3].rows[2].dynamic_label =  button_state_1;
-        // window_manager.windows[3].rows[3].dynamic_label =  button_state_2;  
+        p_time = c_time;  
         window_manager.update_screens();    
     }
 

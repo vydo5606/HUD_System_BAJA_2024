@@ -1,6 +1,9 @@
    
 #include <Arduino.h>
 #include "Buttons.h"
+#include "SetUpWindowX.h"
+#include "Window.h"
+#include "WindowManager.h"
 
 #define button_1 32
 #define button_2 31
@@ -46,13 +49,33 @@ unsigned long button_d_time_5 = 0;
 
 unsigned int debounce_default = 40; // Read the signal after 40ms
 
-void setup_button_1()
+bool flag_b1 = true;
+bool flag_b2 = true;
+bool flag_b3 = true;
+bool flag_b4 = true;
+bool flag_b5 = true;
+
+
+void setup_button_1(Window& button_display)
 {
-    pinMode(button_1, INPUT);
-    pinMode(led_1, OUTPUT);
-
+    if(flag_b1)
+    {
+        setup_window_4(button_display);
+        pinMode(button_1, INPUT);
+        pinMode(led_1, OUTPUT);
+        flag_b1 = false;
+    }
     c_button_state_1 = digitalRead(button_1);
-
+    if (c_button_state_1 == HIGH)
+    {
+        button_state_1 = "Pressed";
+        button_display.rows[2].dynamic_label = button_state_1;
+    }
+    else
+    {
+        button_state_1 = "Unpressed";
+        button_display.rows[2].dynamic_label = button_state_1;
+    }
     unsigned long b1_time = millis();
     if ( (b1_time - button_d_time_1) >= debounce_default)
     { 
@@ -63,7 +86,6 @@ void setup_button_1()
             {
                 digitalWrite(led_1, HIGH);
                 led_state_1 = false;
-                button_state_1 = "button_state_1";
             }
             else
             {
@@ -75,13 +97,27 @@ void setup_button_1()
     }
 }
 
-void setup_button_2()
+void setup_button_2(Window& button_display)
 {
-    pinMode(button_2, INPUT);
-    pinMode(led_2, OUTPUT);
+     if(flag_b2)
+    {
+        setup_window_4(button_display);
+        pinMode(button_2, INPUT);
+        pinMode(led_2, OUTPUT);
+        flag_b2 = false;
+    }
 
     c_button_state_2 = digitalRead(button_2);
-
+    if (c_button_state_2 == HIGH)
+    {
+        button_state_2 = "Pressed";
+        button_display.rows[3].dynamic_label = button_state_2;
+    }
+    else
+    {
+        button_state_2 = "Unpressed";
+        button_display.rows[3].dynamic_label = button_state_2;
+    }
     unsigned long b2_time = millis();
     if ( (b2_time - button_d_time_2) >= debounce_default)
     { 
@@ -191,10 +227,10 @@ void setup_button_5()
     }
 }
 
-void update_buttons()
+void update_buttons(Window& button_display)
 {
-    setup_button_1();
-    setup_button_2();
+    setup_button_1(button_display);
+    setup_button_2(button_display);
     setup_button_3();
     setup_button_4();
     setup_button_5();
