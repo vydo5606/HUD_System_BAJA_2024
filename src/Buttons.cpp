@@ -1,4 +1,6 @@
    
+/* The button's pressing time cannot be detected while being pressed.
+The method is measuring the duration = releasing time - pressing time. */
 #include <Arduino.h>
 #include "Buttons.h"
 #include "SetUpWindowX.h"
@@ -17,23 +19,49 @@
 #define led_4 36
 #define led_5 37
 
+unsigned int debounce_default = 40; // Read the signal after 40ms
+
+unsigned long press_time_short = 180;
+unsigned long press_time_long = 220;
+
+unsigned long press_time_1 = 0;
+unsigned long release_time_1 = 0;
+unsigned long duration_1 = 0;
+
+unsigned long press_time_2 = 0;
+unsigned long release_time_2 = 0;
+unsigned long duration_2 = 0;
+
+unsigned long press_time_3 = 0;
+unsigned long release_time_3 = 0;
+unsigned long duration_3 = 0;
+
+unsigned long press_time_4 = 0;
+unsigned long release_time_4 = 0;
+unsigned long duration_4 = 0;
+
+unsigned long press_time_5 = 0;
+unsigned long release_time_5 = 0;
+unsigned long duration_5 = 0;
+
+
 String button_state_1;
 String button_state_2;
 String button_state_3;
 String button_state_4;
 String button_state_5;
 
-int c_button_state_1;
-int c_button_state_2;
-int c_button_state_3;
-int c_button_state_4;
-int c_button_state_5;
+short int c_button_state_1;
+short int c_button_state_2;
+short int c_button_state_3;
+short int c_button_state_4;
+short int c_button_state_5;
 
-int l_button_state_1 = LOW;
-int l_button_state_2 = LOW;
-int l_button_state_3 = LOW;
-int l_button_state_4 = LOW;
-int l_button_state_5 = LOW;
+short int l_button_state_1 = LOW;
+short int l_button_state_2 = LOW;
+short int l_button_state_3 = LOW;
+short int l_button_state_4 = LOW;
+short int l_button_state_5 = LOW;
 
 bool led_state_1 = true;
 bool led_state_2 = true;
@@ -46,8 +74,6 @@ unsigned long button_d_time_2 = 0;
 unsigned long button_d_time_3 = 0;
 unsigned long button_d_time_4 = 0;
 unsigned long button_d_time_5 = 0;
-
-unsigned int debounce_default = 40; // Read the signal after 40ms
 
 bool flag_b1 = true;
 bool flag_b2 = true;
@@ -80,30 +106,52 @@ void setup_button_1(Window& button_display)
         setup_window_4(button_display);
         flag_b1 = false;
     }
-    c_button_state_1 = digitalRead(button_1);
+
+    c_button_state_1 = digitalRead(button_1);// Will be low first 
+
     unsigned long b1_time = millis();
     if ( (b1_time - button_d_time_1) >= debounce_default)
     { 
         button_d_time_1 = b1_time;
         if (c_button_state_1 != l_button_state_1)
         {
-            if(led_state_1)
+            if(led_state_1) // Current state = high, last state = low
             {
+                press_time_1 = millis();
+                Serial.print("press_time_1 ");
+                Serial.println(press_time_1);
+
                 digitalWrite(led_1, HIGH);
                 button_state_1 = "Pressed";
                 button_display.rows[2].dynamic_label = button_state_1;
                 led_state_1 = false;
             }
-            else
+            else // Current state = low, last state = high
             {
+                release_time_1 = millis();
+                Serial.print("release_time_1 ");
+                Serial.println(release_time_1);
                 digitalWrite(led_1, LOW);
                 button_state_1 = "Unpressed";
                 button_display.rows[2].dynamic_label = button_state_1;
                 led_state_1 = true;
+                duration_1 = release_time_1 - press_time_1;
+
+            }
+            Serial.print("duration_1 ");
+            Serial.println(duration_1);
+            if (duration_1 <= press_time_short)
+            {
+                Serial.println("press_time_short");
+            }
+            if (duration_1 >= press_time_long)
+            {
+                Serial.println("press_time_long");
             }
             l_button_state_1 = c_button_state_1;
         }
     }
+    
 }
 
 void setup_button_2(Window& button_display)
