@@ -145,17 +145,17 @@ void setup_window_4(Window& window)
     window.rows[3].id = 3;
 
     //5
-    window.rows[4].static_label = "Input 2";
+    window.rows[4].static_label = "Button 3";
     window.rows[4].dynamic_label = "";
     window.rows[4].id = 4;
 
     //6
-    window.rows[5].static_label = "Input 3";
+    window.rows[5].static_label = "Button 4";
     window.rows[5].dynamic_label = "";
     window.rows[5].id = 5;
 
     //7
-    window.rows[6].static_label = "Input 4";
+    window.rows[6].static_label = "Button 5";
     window.rows[6].dynamic_label = "";
     window.rows[6].id = 6;
 

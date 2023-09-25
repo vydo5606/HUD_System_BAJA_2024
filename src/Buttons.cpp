@@ -81,16 +81,6 @@ void setup_button_1(Window& button_display)
         flag_b1 = false;
     }
     c_button_state_1 = digitalRead(button_1);
-    if (c_button_state_1 == HIGH)
-    {
-        button_state_1 = "Pressed";
-        button_display.rows[2].dynamic_label = button_state_1;
-    }
-    else
-    {
-        button_state_1 = "Unpressed";
-        button_display.rows[2].dynamic_label = button_state_1;
-    }
     unsigned long b1_time = millis();
     if ( (b1_time - button_d_time_1) >= debounce_default)
     { 
@@ -100,11 +90,15 @@ void setup_button_1(Window& button_display)
             if(led_state_1)
             {
                 digitalWrite(led_1, HIGH);
+                button_state_1 = "Pressed";
+                button_display.rows[2].dynamic_label = button_state_1;
                 led_state_1 = false;
             }
             else
             {
                 digitalWrite(led_1, LOW);
+                button_state_1 = "Unpressed";
+                button_display.rows[2].dynamic_label = button_state_1;
                 led_state_1 = true;
             }
             l_button_state_1 = c_button_state_1;
@@ -114,23 +108,14 @@ void setup_button_1(Window& button_display)
 
 void setup_button_2(Window& button_display)
 {
-     if(flag_b2)
+    if(flag_b2)
     {
         setup_window_4(button_display);
         flag_b2 = false;
     }
 
     c_button_state_2 = digitalRead(button_2);
-    if (c_button_state_2 == HIGH)
-    {
-        button_state_2 = "Pressed";
-        button_display.rows[3].dynamic_label = button_state_2;
-    }
-    else
-    {
-        button_state_2 = "Unpressed";
-        button_display.rows[3].dynamic_label = button_state_2;
-    }
+
     unsigned long b2_time = millis();
     if ( (b2_time - button_d_time_2) >= debounce_default)
     { 
@@ -141,11 +126,15 @@ void setup_button_2(Window& button_display)
             if(led_state_2)
             {
                 digitalWrite(led_2, HIGH);
+                button_state_2 = "Pressed";
+                button_display.rows[3].dynamic_label = button_state_2;
                 led_state_2 = false;
             }
             else
             {
                 digitalWrite(led_2, LOW);
+                button_state_2 = "Unpressed";
+                button_display.rows[3].dynamic_label = button_state_2;
                 led_state_2 = true;
             }
             l_button_state_2 = c_button_state_2;
@@ -153,8 +142,13 @@ void setup_button_2(Window& button_display)
     }
 }
 
-void setup_button_3()
+void setup_button_3(Window& button_display)
 {
+    if(flag_b3)
+    {
+        setup_window_4(button_display);
+        flag_b3 = false;
+    }
     c_button_state_3 = digitalRead(button_3);
 
     unsigned long b3_time = millis();
@@ -167,11 +161,15 @@ void setup_button_3()
             if(led_state_3)
             {
                 digitalWrite(led_3, HIGH);
+                button_state_3 = "Pressed";
+                button_display.rows[4].dynamic_label = button_state_2;
                 led_state_3 = false;
             }
             else
             {
                 digitalWrite(led_3, LOW);
+                button_state_3 = "Unpressed";
+                button_display.rows[4].dynamic_label = button_state_2;
                 led_state_3 = true;
             }
             l_button_state_3 = c_button_state_3;
@@ -179,8 +177,13 @@ void setup_button_3()
     }
 }
 
-void setup_button_4()
+void setup_button_4(Window& button_display)
 {
+    if(flag_b4)
+    {
+        setup_window_4(button_display);
+        flag_b4 = false;
+    }
     c_button_state_4 = digitalRead(button_4);
 
     unsigned long b4_time = millis();
@@ -193,11 +196,15 @@ void setup_button_4()
             if(led_state_4)
             {
                 digitalWrite(led_4, HIGH);
+                button_state_4 = "Pressed";
+                button_display.rows[5].dynamic_label = button_state_2;
                 led_state_4 = false;
             }
             else
             {
                 digitalWrite(led_4, LOW);
+                button_state_4 = "Unpressed";
+                button_display.rows[5].dynamic_label = button_state_2;
                 led_state_4 = true;
             }
             l_button_state_4 = c_button_state_4;
@@ -205,8 +212,13 @@ void setup_button_4()
     }
 }
 
-void setup_button_5()
+void setup_button_5(Window& button_display)
 {
+    if(flag_b5)
+    {
+        setup_window_4(button_display);
+        flag_b5 = false;
+    }
     c_button_state_5 = digitalRead(button_5);
 
     unsigned long b5_time = millis();
@@ -219,11 +231,15 @@ void setup_button_5()
             if(led_state_5)
             {
                 digitalWrite(led_5, HIGH);
+                button_state_5 = "Pressed";
+                button_display.rows[6].dynamic_label = button_state_2;
                 led_state_5 = false;
             }
             else
             {
                 digitalWrite(led_5, LOW);
+                button_state_5 = "Unpressed";
+                button_display.rows[6].dynamic_label = button_state_2;
                 led_state_5 = true;
             }
             l_button_state_5 = c_button_state_5;
@@ -235,7 +251,7 @@ void update_buttons(Window& button_display)
 {
     setup_button_1(button_display);
     setup_button_2(button_display);
-    setup_button_3();
-    setup_button_4();
-    setup_button_5();
+    setup_button_3(button_display);
+    setup_button_4(button_display);
+    setup_button_5(button_display);
 }
