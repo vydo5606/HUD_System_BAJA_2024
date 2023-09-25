@@ -50,6 +50,7 @@ void setup()
     tft.fillScreen(COLOR_BLACK);
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
+    setup_buttons(); // Function to setup buttons
 }
 
 void loop() 
@@ -73,7 +74,7 @@ void loop()
     unsigned long c_buttons_time = millis();
     if (c_buttons_time - l_buttons_time >= 10)
     {
-        update_buttons(window_manager.windows[test_index]);
+        update_buttons(window_manager.windows[3]);
     }
 
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250

@@ -55,14 +55,29 @@ bool flag_b3 = true;
 bool flag_b4 = true;
 bool flag_b5 = true;
 
+void setup_buttons()
+{
+    pinMode(button_1, INPUT);
+    pinMode(led_1, OUTPUT);
+
+    pinMode(button_2, INPUT);
+    pinMode(led_2, OUTPUT);
+
+    pinMode(button_3, INPUT);
+    pinMode(led_3, OUTPUT);
+
+    pinMode(button_4, INPUT);
+    pinMode(led_4, OUTPUT);
+
+    pinMode(button_5, INPUT);
+    pinMode(led_5, OUTPUT);
+}
 
 void setup_button_1(Window& button_display)
 {
     if(flag_b1)
     {
         setup_window_4(button_display);
-        pinMode(button_1, INPUT);
-        pinMode(led_1, OUTPUT);
         flag_b1 = false;
     }
     c_button_state_1 = digitalRead(button_1);
@@ -102,8 +117,6 @@ void setup_button_2(Window& button_display)
      if(flag_b2)
     {
         setup_window_4(button_display);
-        pinMode(button_2, INPUT);
-        pinMode(led_2, OUTPUT);
         flag_b2 = false;
     }
 
@@ -142,9 +155,6 @@ void setup_button_2(Window& button_display)
 
 void setup_button_3()
 {
-    pinMode(button_3, INPUT);
-    pinMode(led_3, OUTPUT);
-
     c_button_state_3 = digitalRead(button_3);
 
     unsigned long b3_time = millis();
@@ -171,9 +181,6 @@ void setup_button_3()
 
 void setup_button_4()
 {
-    pinMode(button_4, INPUT);
-    pinMode(led_4, OUTPUT);
-
     c_button_state_4 = digitalRead(button_4);
 
     unsigned long b4_time = millis();
@@ -200,9 +207,6 @@ void setup_button_4()
 
 void setup_button_5()
 {
-    pinMode(button_5, INPUT);
-    pinMode(led_5, OUTPUT);
-
     c_button_state_5 = digitalRead(button_5);
 
     unsigned long b5_time = millis();
