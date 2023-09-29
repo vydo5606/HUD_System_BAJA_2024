@@ -67,9 +67,6 @@ void loop()
         {
             test_index = 0;
         }
-        Serial.print("p_time_index ");
-        Serial.println(p_time_index);
-
     }
     unsigned long c_buttons_time = millis();
     if (c_buttons_time - l_buttons_time >= 10)
