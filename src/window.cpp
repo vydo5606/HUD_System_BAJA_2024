@@ -70,7 +70,7 @@ void Window::print_dynamic_label_small()
 
     for (int i=0; i<8; i++)
     {
-        cord_y=cord_y+30;
+        cord_y = cord_y + 30;
         tft.setCursor(cord_x,cord_y);
         tft.println(rows[i].dynamic_label);
     }

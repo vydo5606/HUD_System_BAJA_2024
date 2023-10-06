@@ -3,7 +3,7 @@
  * The display will be used to show various metrics for the Baja car. The display has a 
  * 4 Hz refresh rate and changes the window for every 3 seconds. 
  * 
- * Written in Summer 2023
+ * Written from Summer 2023
 */
 #include <Adafruit_ST7789.h> 
 #include <Arduino.h>
@@ -72,12 +72,11 @@ void loop()
     if (c_buttons_time - l_buttons_time >= 10)
     {
         update_buttons(window_manager.windows[3]);
-    }
+    }   
 
     while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
     {
         p_time = c_time;  
-        window_manager.update_screens();    
+        window_manager.update_screens(); 
     }
-
 } 

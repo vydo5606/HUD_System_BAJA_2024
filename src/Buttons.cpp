@@ -1,11 +1,14 @@
    
-/* The button's pressing time cannot be detected while being pressed.
-The method is measuring the duration = releasing time - pressing time. */
+/* 
+The button's pressing time cannot be detected while being pressed.
+The method is measuring the duration = releasing time - pressing time. 
+*/
 #include <Arduino.h>
 #include "Buttons.h"
 #include "SetUpWindowX.h"
 #include "Window.h"
 #include "WindowManager.h"
+#include "DisplayCustomization.h"
 
 #define button_1 32
 #define button_2 31
@@ -22,7 +25,7 @@ The method is measuring the duration = releasing time - pressing time. */
 unsigned int debounce_default = 40; // Read the signal after 40ms
 
 unsigned long press_time_short = 180;
-unsigned long press_time_long = 220;
+unsigned long press_time_long = 500;
 
 unsigned long press_time_1 = 0;
 unsigned long release_time_1 = 0;
@@ -44,6 +47,11 @@ unsigned long press_time_5 = 0;
 unsigned long release_time_5 = 0;
 unsigned long duration_5 = 0;
 
+int flag_1_press;
+int flag_2_press;
+int flag_3_press;
+int flag_4_press;
+int flag_5_press;
 
 String button_state_1;
 String button_state_2;
@@ -80,7 +88,18 @@ bool flag_b2 = true;
 bool flag_b3 = true;
 bool flag_b4 = true;
 bool flag_b5 = true;
-unsigned long press_button_1 (unsigned long r_time, unsigned long p_time);
+
+unsigned long press_button_1 ();
+unsigned long press_button_2 ();
+unsigned long press_button_3 ();
+unsigned long press_button_4 ();
+unsigned long press_button_5 ();
+
+String command_button_1;
+String command_button_2;
+String command_button_3;
+String command_button_4;
+String command_button_5;
 
 void setup_buttons()
 {
@@ -121,7 +140,6 @@ void setup_button_1(Window& button_display)
                 press_time_1 = millis();
                 Serial.print("press_time_1 ");
                 Serial.println(press_time_1);
-
                 digitalWrite(led_1, HIGH);
                 button_state_1 = "Pressed";
                 button_display.rows[2].dynamic_label = button_state_1;
@@ -132,36 +150,34 @@ void setup_button_1(Window& button_display)
                 release_time_1 = millis();
                 Serial.print("release_time_1 ");
                 Serial.println(release_time_1);
-                digitalWrite(led_1, LOW);
+                digitalWrite(led_1, LOW);  
                 button_state_1 = "Unpressed";
                 button_display.rows[2].dynamic_label = button_state_1;
                 led_state_1 = true;
-                // duration_1 = release_time_1 - press_time_1;
-                duration_1 = press_button_1(release_time_1, press_time_1);
-                Serial.print("duration_1 ");
-                Serial.println(duration_1);
-
+                duration_1 = press_button_1();
             }
             l_button_state_1 = c_button_state_1;
         }
     }  
 }
 
-unsigned long press_button_1(unsigned long r_time, unsigned long p_time)
+unsigned long press_button_1()
 {
-    unsigned long duration = r_time - p_time;
+    duration_1 = release_time_1 - press_time_1;
 
-    if (duration <= press_time_short)
+    if (duration_1 <= press_time_short)
     {
         Serial.println("Short press");
+        flag_1_press = 0;
     }
     
-    else if (duration >= press_time_long)
+    if (duration_1 >= press_time_long)
     {
         Serial.println("Long press");
+        flag_1_press = 1;
     }
 
-    return duration;
+    return duration_1;
 }
 
 void setup_button_2(Window& button_display)
@@ -183,6 +199,7 @@ void setup_button_2(Window& button_display)
         {
             if(led_state_2)
             {
+                press_time_2 = millis();
                 digitalWrite(led_2, HIGH);
                 button_state_2 = "Pressed";
                 button_display.rows[3].dynamic_label = button_state_2;
@@ -190,14 +207,35 @@ void setup_button_2(Window& button_display)
             }
             else
             {
+                release_time_2 = millis();
                 digitalWrite(led_2, LOW);
                 button_state_2 = "Unpressed";
                 button_display.rows[3].dynamic_label = button_state_2;
                 led_state_2 = true;
+                duration_2 = press_button_2();
             }
             l_button_state_2 = c_button_state_2;
         }
     }
+}
+
+unsigned long press_button_2()
+{
+    duration_2 = release_time_2 - press_time_2;
+
+    if (duration_2 <= press_time_short)
+    {
+        Serial.println("Short press");
+        flag_2_press = 0;
+    }
+    
+    if (duration_2 >= press_time_long)
+    {
+        Serial.println("Long press");
+        flag_2_press = 1;
+    }
+
+    return duration_2;
 }
 
 void setup_button_3(Window& button_display)
@@ -218,6 +256,8 @@ void setup_button_3(Window& button_display)
         {
             if(led_state_3)
             {
+                press_time_3 = millis();
+
                 digitalWrite(led_3, HIGH);
                 button_state_3 = "Pressed";
                 button_display.rows[4].dynamic_label = button_state_2;
@@ -225,14 +265,36 @@ void setup_button_3(Window& button_display)
             }
             else
             {
+                release_time_3 = millis();
+
                 digitalWrite(led_3, LOW);
                 button_state_3 = "Unpressed";
                 button_display.rows[4].dynamic_label = button_state_2;
                 led_state_3 = true;
+                duration_3 = press_button_3();
             }
             l_button_state_3 = c_button_state_3;
         }
     }
+}
+
+unsigned long press_button_3()
+{
+    duration_3 = release_time_3 - press_time_3;
+
+    if (duration_3 <= press_time_short)
+    {
+        Serial.println("Short press");
+        flag_3_press = 0;
+    }
+    
+    if (duration_3 >= press_time_long)
+    {
+        Serial.println("Long press");
+        flag_3_press = 1;
+    }
+
+    return duration_3;
 }
 
 void setup_button_4(Window& button_display)
@@ -253,6 +315,8 @@ void setup_button_4(Window& button_display)
         {
             if(led_state_4)
             {
+                press_time_4 = millis();
+
                 digitalWrite(led_4, HIGH);
                 button_state_4 = "Pressed";
                 button_display.rows[5].dynamic_label = button_state_2;
@@ -260,14 +324,35 @@ void setup_button_4(Window& button_display)
             }
             else
             {
+                release_time_4 = millis();
                 digitalWrite(led_4, LOW);
                 button_state_4 = "Unpressed";
                 button_display.rows[5].dynamic_label = button_state_2;
                 led_state_4 = true;
+                duration_4 = press_button_4();
             }
             l_button_state_4 = c_button_state_4;
         }
     }
+}
+
+unsigned long press_button_4()
+{
+    duration_4 = release_time_4 - press_time_4;
+
+    if (duration_4 <= press_time_short)
+    {
+        Serial.println("Short press");
+        flag_4_press = 0;
+    }
+    
+    if (duration_4 >= press_time_long)
+    {
+        Serial.println("Long press");
+        flag_4_press = 1;
+    }
+
+    return duration_4;
 }
 
 void setup_button_5(Window& button_display)
@@ -288,6 +373,7 @@ void setup_button_5(Window& button_display)
         {
             if(led_state_5)
             {
+                press_time_5 = millis();
                 digitalWrite(led_5, HIGH);
                 button_state_5 = "Pressed";
                 button_display.rows[6].dynamic_label = button_state_2;
@@ -295,14 +381,35 @@ void setup_button_5(Window& button_display)
             }
             else
             {
+                release_time_5 = millis();
                 digitalWrite(led_5, LOW);
                 button_state_5 = "Unpressed";
                 button_display.rows[6].dynamic_label = button_state_2;
                 led_state_5 = true;
+                duration_5 = press_button_5();
             }
             l_button_state_5 = c_button_state_5;
         }
     }
+}
+
+unsigned long press_button_5()
+{
+    duration_5 = release_time_5 - press_time_5;
+
+    if (duration_5 <= press_time_short)
+    {
+        Serial.println("Short press");
+        flag_5_press = 0;
+    }
+    
+    if (duration_5 >= press_time_long)
+    {
+        Serial.println("Long press");
+        flag_5_press = 1;
+    }
+
+    return duration_5;
 }
 
 void update_buttons(Window& button_display)
