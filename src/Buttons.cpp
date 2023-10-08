@@ -135,6 +135,7 @@ void setup_button_1(Window& button_display)
         button_d_time_1 = b1_time;
         if (c_button_state_1 != l_button_state_1)
         {
+            tft.fillRect(200,90,210,90, COLOR_BLACK);
             if(led_state_1) // Current state = high, last state = low
             {
                 press_time_1 = millis();
@@ -197,6 +198,7 @@ void setup_button_2(Window& button_display)
 
         if (c_button_state_2 != l_button_state_2)
         {
+            tft.fillRect(200,120,210,120, COLOR_BLACK);
             if(led_state_2)
             {
                 press_time_2 = millis();
@@ -254,10 +256,10 @@ void setup_button_3(Window& button_display)
 
         if (c_button_state_3 != l_button_state_3)
         {
+            tft.fillRect(200,150,210,150, COLOR_BLACK);
             if(led_state_3)
             {
                 press_time_3 = millis();
-
                 digitalWrite(led_3, HIGH);
                 button_state_3 = "Pressed";
                 button_display.rows[4].dynamic_label = button_state_2;
@@ -313,6 +315,7 @@ void setup_button_4(Window& button_display)
 
         if (c_button_state_4 != l_button_state_4)
         {
+            tft.fillRect(200,180,210,180, COLOR_BLACK);
             if(led_state_4)
             {
                 press_time_4 = millis();
@@ -371,6 +374,7 @@ void setup_button_5(Window& button_display)
 
         if (c_button_state_5 != l_button_state_5)
         {
+            tft.fillRect(200,210,210,210, COLOR_BLACK);
             if(led_state_5)
             {
                 press_time_5 = millis();
