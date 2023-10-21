@@ -123,7 +123,6 @@ void setup_button_1(Window& button_display)
 {
     if(flag_b1)
     {
-        setup_window_4(button_display);
         flag_b1 = false;
     }
 
@@ -185,7 +184,6 @@ void setup_button_2(Window& button_display)
 {
     if(flag_b2)
     {
-        setup_window_4(button_display);
         flag_b2 = false;
     }
 
@@ -244,7 +242,6 @@ void setup_button_3(Window& button_display)
 {
     if(flag_b3)
     {
-        setup_window_4(button_display);
         flag_b3 = false;
     }
     c_button_state_3 = digitalRead(button_3);
@@ -303,7 +300,6 @@ void setup_button_4(Window& button_display)
 {
     if(flag_b4)
     {
-        setup_window_4(button_display);
         flag_b4 = false;
     }
     c_button_state_4 = digitalRead(button_4);
@@ -319,7 +315,6 @@ void setup_button_4(Window& button_display)
             if(led_state_4)
             {
                 press_time_4 = millis();
-
                 digitalWrite(led_4, HIGH);
                 button_state_4 = "Pressed";
                 button_display.rows[5].dynamic_label = button_state_2;
@@ -362,7 +357,6 @@ void setup_button_5(Window& button_display)
 {
     if(flag_b5)
     {
-        setup_window_4(button_display);
         flag_b5 = false;
     }
     c_button_state_5 = digitalRead(button_5);

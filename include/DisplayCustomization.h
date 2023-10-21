@@ -1,7 +1,8 @@
 /*
- * Purpose: This is the header file for the DisplayCustomization.cpp. It includes tft object
- *color definition (hex numbers), text and background color
+* Purpose: This is the header file for the DisplayCustomization.cpp. It includes tft object
+* color definition (hex numbers), text and background color
 */
+
 #pragma once
 
 #include <Adafruit_ST7789.h>

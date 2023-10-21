@@ -1,6 +1,5 @@
 #pragma once 
 
-#include <Arduino.h>
 #include "Window.h"
 
 void setup_buttons();
