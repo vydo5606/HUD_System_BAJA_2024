@@ -59,6 +59,7 @@ void loop()
 
     if (c_time - p_time_index >= 3000) // Change window every 3 seconds
     {
+        
         window_manager.change_screen(test_index);
         window_manager.call_setup_window_X();
         p_time_index = c_time;
