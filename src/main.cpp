@@ -17,12 +17,13 @@
 
 #define SerialDebugging true
 
+
 unsigned long p_time = 0;
 unsigned long p_time_index = 0;
 unsigned long l_buttons_time = 0;
 int test_index = 0;
 
-WindowManager window_manager = WindowManager();
+WindowManager window_manager = WindowManager(); 
 
 void setup() 
 {
@@ -75,7 +76,7 @@ void loop()
         update_buttons(window_manager.windows[3]);
     }   
 
-    while(c_time - p_time >= 250) //set up frequency at 4 Hz: 1000/4 =250
+    while(c_time - p_time >= 250) // Set up frequency at 4 Hz: 1000/4 = 250
     {
         p_time = c_time;  
         window_manager.update_screens(); 
