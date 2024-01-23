@@ -14,6 +14,7 @@
 #include "WindowManager.h"
 #include "SetUpWindowX.h"
 #include "Buttons.h"
+#include "CANUpdate.h"
 
 #define SerialDebugging true
 
@@ -21,9 +22,13 @@
 unsigned long p_time = 0;
 unsigned long p_time_index = 0;
 unsigned long l_buttons_time = 0;
+unsigned long l_time_CAN = 0;
 int test_index = 0;
 
 WindowManager window_manager = WindowManager(); 
+
+// Set up CANFD mode
+FlexCAN_T4FD<CAN1, RX_SIZE_256, TX_SIZE_16 > can_1;
 
 void setup() 
 {
@@ -52,6 +57,7 @@ void setup()
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
     setup_buttons(); // Function to setup buttons
+    can_1.begin();
 }
 
 void loop() 
@@ -79,5 +85,11 @@ void loop()
     {
         p_time = c_time;  
         window_manager.update_screens(); 
+    }
+
+    unsigned long c_time_CAN = millis();
+    while (c_time_CAN - l_time_CAN > 100) // Set frequency at 10 Hz: 1000/10 = 100
+    {
+        CAN_update();
     }
 } 
