@@ -29,6 +29,7 @@ WindowManager window_manager = WindowManager();
 
 // Set up CANFD mode
 FlexCAN_T4FD<CAN1, RX_SIZE_256, TX_SIZE_16 > can_1;
+CANFD_timings_t config;
 
 void setup() 
 {
@@ -58,6 +59,13 @@ void setup()
     tft.setTextColor(COLOR_CYAN);
     setup_buttons(); // Function to setup buttons
     can_1.begin();
+    config.clock = CLK_24MHz;
+    config.baudrate = 1000000;
+    config.baudrateFD = 2000000;
+    config.propdelay = 190;
+    config.bus_length = 1;
+    config.sample = 70;
+    can_1.setBaudRate(config);
 }
 
 void loop() 
