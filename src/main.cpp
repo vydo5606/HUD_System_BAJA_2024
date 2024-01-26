@@ -18,7 +18,6 @@
 
 #define SerialDebugging true
 
-
 unsigned long p_time = 0;
 unsigned long p_time_index = 0;
 unsigned long l_buttons_time = 0;
@@ -29,6 +28,7 @@ WindowManager window_manager = WindowManager();
 
 // Set up CANFD mode
 CANFD_timings_t config;
+FlexCAN_T4FD<CAN3, RX_SIZE_256, TX_SIZE_16>can_1; // Define the can_1 variable
 
 void setup() 
 {
@@ -57,9 +57,16 @@ void setup()
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
     setup_buttons(); // Function to setup buttons
-
-   
+    
     can_1.begin();
+    CANFD_timings_t config;
+    config.clock = CLK_24MHz;
+    config.baudrate = 1000000;
+    config.baudrateFD = 2000000;
+    config.propdelay = 190;
+    config.bus_length = 1; // Bit rate switch
+    config.sample = 70; // Sampling frequency
+    can_1.setBaudRate(config);
 }
 
 void loop() 

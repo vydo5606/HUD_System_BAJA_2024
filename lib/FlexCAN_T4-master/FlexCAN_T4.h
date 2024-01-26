@@ -194,8 +194,8 @@ typedef struct CANFD_timings_t {
   double baudrate = 1000000;
   double baudrateFD = 2000000;
   double propdelay = 190;
-  double bus_length = 1;
-  double sample = 75;
+  double bus_length = 1; 
+  double sample = 75; 
   FLEXCAN_CLOCK clock = CLK_24MHz; 
 } CANFD_timings_t;
 

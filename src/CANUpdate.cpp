@@ -9,10 +9,9 @@ CANFD_message_t t_msg; // Transmit message
 
 void CAN_update()
 {
-    while (can_1.read(r_msg) != 0) // Check to see if there is message in the r_msg
-    {
-        canSniff(r_msg);
-    }
+  while (can_1.read(r_msg) != 0) // Check to see if there is message in the r_msg
+  {
+  }
     
 }
 
