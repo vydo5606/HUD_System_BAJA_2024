@@ -11,13 +11,14 @@ void CAN_update()
 {
     while (can_1.read(r_msg) != 0) // Check to see if there is message in the r_msg
     {
-        
+        canSniff(r_msg);
     }
     
 }
 
-// General callback print out function
-void canSniff(const CANFD_message_t &msg) {
+// General callback print out function from the website
+void canSniff(const CANFD_message_t &msg) 
+{
   Serial.print("MB "); Serial.print(msg.mb);
   Serial.print("  OVERRUN: "); Serial.print(msg.flags.overrun);
   Serial.print("  LEN: "); Serial.print(msg.len);
@@ -25,9 +26,11 @@ void canSniff(const CANFD_message_t &msg) {
   Serial.print(" TS: "); Serial.print(msg.timestamp);
   Serial.print(" ID: "); Serial.print(msg.id, HEX);
   Serial.print(" Buffer: ");
-  for ( uint8_t i = 0; i < msg.len; i++ ) {
+  for ( uint8_t i = 0; i < msg.len; i++ ) 
+  {
     Serial.print(msg.buf[i], HEX); Serial.print(" ");
-  } Serial.println();
+  } 
+  Serial.println();
 }
 
 

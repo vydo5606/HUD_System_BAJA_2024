@@ -58,14 +58,8 @@ void setup()
     tft.setTextColor(COLOR_CYAN);
     setup_buttons(); // Function to setup buttons
 
-    config.clock = CLK_24MHz;
-    // config.baudrate = 1000000;
-    config.baudrateFD = 2000000;
-    config.propdelay = 190;
-    config.bus_length = 1;
-    config.sample = 70;
+   
     can_1.begin();
-    can_1.setBaudRate(config);
 }
 
 void loop() 
