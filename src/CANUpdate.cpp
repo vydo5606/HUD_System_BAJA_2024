@@ -4,19 +4,22 @@
 
 #include "CANUpdate.h"
 
-CANFD_message_t r_msg; // Receive message
-CANFD_message_t t_msg; // Transmit message
-
 void CAN_update()
 {
-  while (can_1.read(r_msg) != 0) // Check to see if there is message in the r_msg
+  if (can_1.read(r_msg) == 0) // Check to see if there is message in the r_msg
   {
+    Serial.println("Message from CAN bus not is not received");
+  }
+  else
+  {
+    Serial.print("Receiving message from CAN");
+    canSniff(r_msg);
   }
     
 }
 
 // General callback print out function from the website
-void canSniff(const CANFD_message_t &msg) 
+void canSniff(const CAN_message_t &msg) 
 {
   Serial.print("MB "); Serial.print(msg.mb);
   Serial.print("  OVERRUN: "); Serial.print(msg.flags.overrun);

@@ -27,8 +27,11 @@ int test_index = 0;
 WindowManager window_manager = WindowManager(); 
 
 // Set up CANFD mode
-CANFD_timings_t config;
-FlexCAN_T4FD<CAN3, RX_SIZE_256, TX_SIZE_16>can_1; // Define the can_1 variable
+FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16>can_1; // Define the can_1 variable
+FlexCAN_T4<CAN2, RX_SIZE_256, TX_SIZE_16>can_2; // Define the can_2 variable
+
+CAN_message_t r_msg; // Receive message
+CAN_message_t t_msg; // Transmit message
 
 void setup() 
 {
@@ -56,17 +59,21 @@ void setup()
     tft.fillScreen(COLOR_BLACK);
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
+    pinMode(PIND3, OUTPUT);
+    digitalWrite(PIND3, LOW);
     setup_buttons(); // Function to setup buttons
     
     can_1.begin();
-    CANFD_timings_t config;
-    config.clock = CLK_24MHz;
-    config.baudrate = 1000000;
-    config.baudrateFD = 2000000;
-    config.propdelay = 190;
-    config.bus_length = 1; // Bit rate switch
-    config.sample = 70; // Sampling frequency
-    can_1.setBaudRate(config);
+    can_1.setBaudRate(1000000);
+    // can_1.mailboxStatus(); // Check Mailbox status
+
+    r_msg.mb = 0;
+    r_msg.flags.overrun = 0;
+    r_msg.len = 8;
+    r_msg.flags.extended = 0;
+    r_msg.timestamp = 0;
+    r_msg.id = 0x100; // Hex 
+
 }
 
 void loop() 
@@ -82,6 +89,7 @@ void loop()
         if (test_index > 4)
         {
             test_index = 0;
+            Serial.println(test_index);
         }
     }
     unsigned long c_buttons_time = millis();

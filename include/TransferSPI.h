@@ -8,8 +8,8 @@
 
 #include <SPI.h>
 
-#define TFT_CHIP_SELECT         8
-#define TFT_RESET               1 // Or set to -1 and connect to Arduino RESET pin
+#define TFT_CHIP_SELECT         10
+#define TFT_RESET               2 // Or set to -1 and connect to Arduino RESET pin
 #define TFT_DATA_COMMAND        9
 #define TFT_MOSI                11
 #define TFT_MISO                12
