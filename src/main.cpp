@@ -107,6 +107,6 @@ void loop()
     unsigned long c_time_CAN = millis();
     while (c_time_CAN - l_time_CAN > 100) // Set frequency at 10 Hz: 1000/10 = 100
     {
-        CAN_update();
+        CAN_read();
     }
 } 

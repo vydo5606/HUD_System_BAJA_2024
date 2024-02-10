@@ -6,8 +6,7 @@
 extern FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16>can_1; // Declare the can_1 variable
 extern FlexCAN_T4<CAN2, RX_SIZE_256, TX_SIZE_16>can_2; // Declare the can_2 variable
 
-extern CAN_message_t r_msg; // Receive message
-extern CAN_message_t t_msg; // Transmit message
+extern CAN_message_t can_msg; // message
 
-void CAN_update();
+void CAN_read();
 void canSniff(const CAN_message_t &msg);

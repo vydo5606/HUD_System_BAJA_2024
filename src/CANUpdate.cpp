@@ -4,16 +4,17 @@
 
 #include "CANUpdate.h"
 
-void CAN_update()
+void CAN_read()
 {
-  if (can_1.read(r_msg) == 0) // Check to see if there is message in the r_msg
+  if (can_1.read(can_msg) == 0) // Check to see if there is message in the r_msg
   {
     Serial.println("Message from CAN bus not is not received");
   }
   else
   {
     Serial.print("Receiving message from CAN");
-    canSniff(r_msg);
+    can_2.write(can_msg); // Write the message on can 2
+    canSniff(can_msg); // Print out the message
   }
     
 }
