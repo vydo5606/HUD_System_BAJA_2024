@@ -27,8 +27,7 @@ int test_index = 0;
 WindowManager window_manager = WindowManager(); 
 
 // Set up CANFD mode
-FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16>can_r; // Reading CAN
-FlexCAN_T4<CAN2, RX_SIZE_256, TX_SIZE_16>can_t; // Transmitting CAN
+FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16>can_bus; 
 
 CAN_message_t in_msg; // Message to read
 CAN_message_t out_msg; // Message to write
@@ -63,8 +62,8 @@ void setup()
     digitalWrite(PIND3, LOW);
     setup_buttons(); // Function to setup buttons
     
-    can_r.begin();
-    can_r.setBaudRate(1000000);
+    can_bus.begin();
+    can_bus.setBaudRate(1000000);
     // can_1.mailboxStatus(); // Check Mailbox status
 
     // Message for testing

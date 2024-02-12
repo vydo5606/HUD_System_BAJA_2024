@@ -6,14 +6,14 @@
 
 void CAN_read()
 {
-  if (can_r.read(in_msg) == 0) // Check to see if there is message in the r_msg
+  if (can_bus.read(in_msg) == 0) // Check to see if there is message in the r_msg
   {
     Serial.println("Message from CAN bus not is not received");
   }
   else
   {
     Serial.print("Receiving message from CAN");
-    can_r.write(out_msg); // Testing: write the in_msg in the out_msg
+    can_bus.write(out_msg); // Testing: write the in_msg in the out_msg
     canSniff(in_msg); // Print out the message
   }
     
@@ -21,7 +21,7 @@ void CAN_read()
 
 void CAN_transmit()
 {
-  can_t.write(out_msg); // Transmit (write) message
+  can_bus.write(out_msg); // Transmit (write) message
   canSniff(out_msg);
 }
 

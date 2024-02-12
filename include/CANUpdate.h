@@ -3,8 +3,7 @@
 #include "FlexCAN_T4.h"
 
 // Teensy 4.0, only CAN3 supports FD
-extern FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16>can_r; // Declare the can_r 
-extern FlexCAN_T4<CAN2, RX_SIZE_256, TX_SIZE_16>can_t; // Declare the can_t
+extern FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16>can_bus; // Declare the can_bus
 
 extern CAN_message_t in_msg; // Message to read
 extern CAN_message_t out_msg; // Message to write
