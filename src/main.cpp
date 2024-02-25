@@ -74,10 +74,18 @@ void setup()
     in_msg.timestamp = 0;
     in_msg.id = 0x100; // Hex 
 
+    pinMode(39, OUTPUT);
+
 }
 
 void loop() 
 {   
+    digitalWrite(39, HIGH);
+    // delay(1000);
+    // digitalWrite(39, LOW);
+    // delay(1000);
+
+
     unsigned long c_time = millis();
 
     if (c_time - p_time_index >= 3000) // Change window every 3 seconds
