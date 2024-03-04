@@ -22,6 +22,7 @@ unsigned long p_time = 0;
 unsigned long p_time_index = 0;
 unsigned long l_buttons_time = 0;
 unsigned long l_time_CAN = 0;
+unsigned long b1_time;
 int test_index = 0;
 
 WindowManager window_manager = WindowManager(); 
@@ -80,31 +81,24 @@ void setup()
 
 void loop() 
 {   
-    digitalWrite(39, HIGH);
-    // delay(1000);
-    // digitalWrite(39, LOW);
-    // delay(1000);
-
-
     unsigned long c_time = millis();
 
-    if (c_time - p_time_index >= 3000) // Change window every 3 seconds
-    {   
-        window_manager.change_screen(test_index);
+    // If the user presses the button, window will be set up
+    if (button_1 == LOW || button_2 == LOW || button_3 == LOW || button_4 == LOW || button_5 == LOW)
+    {
         window_manager.call_setup_window_X();
-        p_time_index = c_time;
-        test_index += 1;
-        if (test_index > 4)
+
+        if (button_1 == LOW)
         {
-            test_index = 0;
-            Serial.println(test_index);
+            window_manager.change_screen(1); // Change screen
+            setup_button_1(window_manager.windows[1]);// Debouncing button
+            b1_time = press_button_1();
+            // if (b1_time >2000) // This is for using short or long press
+            // {
+            //     Serial.println("Test button 1");
+            // }
         }
     }
-    unsigned long c_buttons_time = millis();
-    if (c_buttons_time - l_buttons_time >= 10)
-    {
-        update_buttons(window_manager.windows[3]);
-    }   
 
     while(c_time - p_time >= 250) // Set up frequency at 4 Hz: 1000/4 = 250
     {

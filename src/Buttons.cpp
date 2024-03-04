@@ -10,12 +10,8 @@ The method is measuring the duration = releasing time - pressing time.
 #include "WindowManager.h"
 #include "DisplayCustomization.h"
 
-#define button_1 32
-#define button_2 31
-#define button_3 30
-#define button_4 29
-#define button_5 28
 
+// LED for testing
 #define led_1 33
 #define led_2 34
 #define led_3 35
@@ -141,7 +137,7 @@ void setup_button_1(Window& button_display)
                 // Serial.print("press_time_1 ");
                 // Serial.println(press_time_1);
                 digitalWrite(led_1, HIGH);
-                button_state_1 = "Pressed";
+                button_state_1 = "Pressed 1";
                 button_display.rows[2].dynamic_label = button_state_1;
                 led_state_1 = false;
             }
@@ -151,7 +147,7 @@ void setup_button_1(Window& button_display)
                 // Serial.print("release_time_1 ");
                 // Serial.println(release_time_1);
                 digitalWrite(led_1, LOW);  
-                button_state_1 = "Unpressed";
+                button_state_1 = "Unpressed 1";
                 button_display.rows[2].dynamic_label = button_state_1;
                 led_state_1 = true;
                 duration_1 = press_button_1();
@@ -201,7 +197,7 @@ void setup_button_2(Window& button_display)
             {
                 press_time_2 = millis();
                 digitalWrite(led_2, HIGH);
-                button_state_2 = "Pressed";
+                button_state_2 = "Pressed 2";
                 button_display.rows[3].dynamic_label = button_state_2;
                 led_state_2 = false;
             }
@@ -209,7 +205,7 @@ void setup_button_2(Window& button_display)
             {
                 release_time_2 = millis();
                 digitalWrite(led_2, LOW);
-                button_state_2 = "Unpressed";
+                button_state_2 = "Unpressed 2";
                 button_display.rows[3].dynamic_label = button_state_2;
                 led_state_2 = true;
                 duration_2 = press_button_2();
@@ -258,7 +254,7 @@ void setup_button_3(Window& button_display)
             {
                 press_time_3 = millis();
                 digitalWrite(led_3, HIGH);
-                button_state_3 = "Pressed";
+                button_state_3 = "Pressed 2";
                 button_display.rows[4].dynamic_label = button_state_2;
                 led_state_3 = false;
             }
@@ -267,7 +263,7 @@ void setup_button_3(Window& button_display)
                 release_time_3 = millis();
 
                 digitalWrite(led_3, LOW);
-                button_state_3 = "Unpressed";
+                button_state_3 = "Unpressed 2";
                 button_display.rows[4].dynamic_label = button_state_2;
                 led_state_3 = true;
                 duration_3 = press_button_3();
@@ -283,13 +279,13 @@ unsigned long press_button_3()
 
     if (duration_3 <= press_time_short)
     {
-        Serial.println("Short press");
+        Serial.println("Short press 3");
         flag_3_press = 0;
     }
     
     if (duration_3 >= press_time_long)
     {
-        Serial.println("Long press");
+        Serial.println("Long press 3");
         flag_3_press = 1;
     }
 
@@ -316,7 +312,7 @@ void setup_button_4(Window& button_display)
             {
                 press_time_4 = millis();
                 digitalWrite(led_4, HIGH);
-                button_state_4 = "Pressed";
+                button_state_4 = "Pressed 4";
                 button_display.rows[5].dynamic_label = button_state_2;
                 led_state_4 = false;
             }
@@ -324,7 +320,7 @@ void setup_button_4(Window& button_display)
             {
                 release_time_4 = millis();
                 digitalWrite(led_4, LOW);
-                button_state_4 = "Unpressed";
+                button_state_4 = "Unpressed 4";
                 button_display.rows[5].dynamic_label = button_state_2;
                 led_state_4 = true;
                 duration_4 = press_button_4();
@@ -340,13 +336,13 @@ unsigned long press_button_4()
 
     if (duration_4 <= press_time_short)
     {
-        Serial.println("Short press");
+        Serial.println("Short press 4");
         flag_4_press = 0;
     }
     
     if (duration_4 >= press_time_long)
     {
-        Serial.println("Long press");
+        Serial.println("Long press 4");
         flag_4_press = 1;
     }
 
@@ -373,7 +369,7 @@ void setup_button_5(Window& button_display)
             {
                 press_time_5 = millis();
                 digitalWrite(led_5, HIGH);
-                button_state_5 = "Pressed";
+                button_state_5 = "Pressed 5";
                 button_display.rows[6].dynamic_label = button_state_2;
                 led_state_5 = false;
             }
@@ -381,7 +377,7 @@ void setup_button_5(Window& button_display)
             {
                 release_time_5 = millis();
                 digitalWrite(led_5, LOW);
-                button_state_5 = "Unpressed";
+                button_state_5 = "Unpressed 5";
                 button_display.rows[6].dynamic_label = button_state_2;
                 led_state_5 = true;
                 duration_5 = press_button_5();
@@ -397,13 +393,13 @@ unsigned long press_button_5()
 
     if (duration_5 <= press_time_short)
     {
-        Serial.println("Short press");
+        Serial.println("Short press 5");
         flag_5_press = 0;
     }
     
     if (duration_5 >= press_time_long)
     {
-        Serial.println("Long press");
+        Serial.println("Long press 5");
         flag_5_press = 1;
     }
 
