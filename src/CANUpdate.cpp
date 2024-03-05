@@ -1,8 +1,21 @@
-// Just for the CAN logic
 
-// A function that updates CAN logic at 10 Hz (to read and transmit)
+/*
+ *The file contains 3 functions for the CAN bus
+ * void CAN_msg_setup(): Setting up the necessary mailboxes to receive 15 msg
+ * void CAN_read(): Reading CAN msg from the ECU
+ * void CAN_transmit(): Transmitting msg from the screen to the ECU
+ * void canSniff(const CAN_message_t &msg): print out the information of the msg
+*/ 
 
 #include "CANUpdate.h"
+
+void CAN_msg_setup() 
+{
+  can_bus.setMBFilter(REJECT_ALL); // Block all the data before setting the filter
+  can_bus.setMBFilterRange(MB0, 0x1, 0x5);
+  can_bus.setMBFilterRange(MB1, 0x6, 0x10);
+  can_bus.setMBFilterRange(MB2, 0x11, 0x15);
+}
 
 void CAN_read()
 {

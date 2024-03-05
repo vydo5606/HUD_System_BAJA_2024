@@ -43,12 +43,6 @@ unsigned long press_time_5 = 0;
 unsigned long release_time_5 = 0;
 unsigned long duration_5 = 0;
 
-int flag_1_press;
-int flag_2_press;
-int flag_3_press;
-int flag_4_press;
-int flag_5_press;
-
 String button_state_1;
 String button_state_2;
 String button_state_3;
@@ -85,8 +79,8 @@ bool flag_b3 = true;
 bool flag_b4 = true;
 bool flag_b5 = true;
 
-unsigned long press_button_1 ();
-unsigned long press_button_2 ();
+int press_button_1 ();
+int press_button_2 ();
 unsigned long press_button_3 ();
 unsigned long press_button_4 ();
 unsigned long press_button_5 ();
@@ -157,7 +151,7 @@ void setup_button_1(Window& button_display)
     }  
 }
 
-unsigned long press_button_1()
+int press_button_1()
 {
     duration_1 = release_time_1 - press_time_1;
 
@@ -173,7 +167,7 @@ unsigned long press_button_1()
         flag_1_press = 1;
     }
 
-    return duration_1;
+    return flag_1_press;
 }
 
 void setup_button_2(Window& button_display)
@@ -215,7 +209,7 @@ void setup_button_2(Window& button_display)
     }
 }
 
-unsigned long press_button_2()
+int press_button_2()
 {
     duration_2 = release_time_2 - press_time_2;
 
