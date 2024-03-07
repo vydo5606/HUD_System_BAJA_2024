@@ -17,25 +17,16 @@ void CAN_msg_setup()
   can_bus.setMBFilterRange(MB2, 0x11, 0x15);
 }
 
-void CAN_read()
+void CAN_read() //Read and print out message on specific mailboxes
 {
-  if (can_bus.read(in_msg) == 0) // Check to see if there is message in the r_msg
-  {
-    Serial.println("Message from CAN bus not is not received");
-  }
-  else
-  {
-    Serial.print("Receiving message from CAN");
-    can_bus.write(out_msg); // Testing: write the in_msg in the out_msg
-    canSniff(in_msg); // Print out the message
-  }
-    
+  can_bus.onReceive(MB0, canSniff); 
+  can_bus.onReceive(MB1, canSniff);
+  can_bus.onReceive(MB2, canSniff);
 }
 
 void CAN_transmit()
 {
-  can_bus.write(out_msg); // Transmit (write) message
-  canSniff(out_msg);
+
 }
 
 // General callback print out function from the website

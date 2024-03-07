@@ -87,7 +87,7 @@ void loop()
     if (button_1 == LOW || button_2 == LOW)
     {
         window_manager.call_setup_window_X();
-
+        
         if (button_1 == LOW)
         {
             b1_press = press_button_1();
@@ -95,10 +95,6 @@ void loop()
             {
                 window_manager.change_screen(test_index); // Change screen
                 setup_button_1(window_manager.windows[test_index]);// Debouncing button
-                // if (b1_time >2000) // This is for using short or long press
-                // {
-                //     Serial.println("Test button 1");
-                // }
                 test_index += 1;
                 if (test_index > 4)
                 {
@@ -107,7 +103,7 @@ void loop()
             }
         }
 
-        // Decrease implement of the window
+        // Decrease increment of the window
         if (button_2 == LOW)
         {
             b2_press = press_button_2();
@@ -115,10 +111,6 @@ void loop()
             {
                 window_manager.change_screen(test_index); // Change screen
                 setup_button_2(window_manager.windows[test_index]);// Debouncing button
-                // if (b1_time >2000) // This is for using short or long press
-                // {
-                //     Serial.println("Test button 1");
-                // }
                 test_index--;
                 if (test_index < 0)
                 {
