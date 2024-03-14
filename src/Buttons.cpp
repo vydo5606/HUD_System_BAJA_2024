@@ -278,17 +278,18 @@ void debounce_button_3(Window& button_display)
                 button_state_3 = "Unpressed 2";
                 button_display.rows[4].dynamic_label = button_state_2;
                 led_state_3 = true;
-                duration_3 = press_button_3();
+                duration_3 = type_press_button_3();
+
             }
             l_button_state_3 = c_button_state_3;
         }
     }
 }
 
-unsigned long press_button_3()
+unsigned long type_press_button_3()
 {
     duration_3 = release_time_3 - press_time_3;
-
+    
     if (duration_3 <= press_time_short)
     {
         Serial.println("Short press 3");
@@ -335,14 +336,14 @@ void debounce_button_4(Window& button_display)
                 button_state_4 = "Unpressed 4";
                 button_display.rows[5].dynamic_label = button_state_2;
                 led_state_4 = true;
-                duration_4 = press_button_4();
+                duration_4 = type_press_button_4();
             }
             l_button_state_4 = c_button_state_4;
         }
     }
 }
 
-unsigned long press_button_4()
+unsigned long type_press_button_4()
 {
     duration_4 = release_time_4 - press_time_4;
 
@@ -392,14 +393,14 @@ void debounce_button_5(Window& button_display)
                 button_state_5 = "Unpressed 5";
                 button_display.rows[6].dynamic_label = button_state_2;
                 led_state_5 = true;
-                duration_5 = press_button_5();
+                duration_5 = type_press_button_5();
             }
             l_button_state_5 = c_button_state_5;
         }
     }
 }
 
-unsigned long press_button_5()
+unsigned long type_press_button_5()
 {
     duration_5 = release_time_5 - press_time_5;
 

@@ -19,6 +19,6 @@ void update_buttons(Window& button_display);
 int type_press_button_1();
 int type_press_button_2();
 
-unsigned long press_button_3();
-unsigned long press_button_4();
-unsigned long press_button_5();
+unsigned long type_press_button_3();
+unsigned long type_press_button_4();
+unsigned long type_press_button_5();
