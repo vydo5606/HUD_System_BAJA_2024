@@ -16,7 +16,7 @@ WindowManager::WindowManager()
 
 
 //defining a function in class void class_name::function_name
-void WindowManager::change_screen(int new_window_index)
+void WindowManager::update_window_index(int new_window_index)
 {
     // Verify the new_window_index is from 0 to 4
     if(new_window_index >= 0 && new_window_index <= number_windows - 1) 
@@ -53,7 +53,7 @@ void WindowManager::setup_windows_format()
     }
     Serial.println(window_index);
 
-    // Serial.printf("call set up window format%d\n",windows[window_index].window_format);
+    // Serial.printf("setup_windows_format%d\n",windows[window_index].window_format);
 }
 
 void WindowManager::update_screens()

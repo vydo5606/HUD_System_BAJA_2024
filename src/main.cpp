@@ -102,8 +102,8 @@ void loop()
             {
                 test_index =0;
             }
+            window_manager.update_window_index(test_index); // Update the current window_index
             window_manager.setup_windows_format();
-            window_manager.change_screen(test_index); // Change screen
         }
     }
 
@@ -120,8 +120,8 @@ void loop()
             {
                 test_index = 4;
             }
+            window_manager.update_window_index(test_index); // Update_window_index
             window_manager.setup_windows_format();
-            window_manager.change_screen(test_index); // Change screen
         }
     }
 
