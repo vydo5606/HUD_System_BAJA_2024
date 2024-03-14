@@ -24,6 +24,7 @@ unsigned long l_buttons_time = 0;
 unsigned long l_time_CAN = 0;
 int b1_press;
 int b2_press;
+
 int test_index = 0;
 
 WindowManager window_manager = WindowManager(); 
@@ -62,7 +63,8 @@ void setup()
     tft.setTextColor(COLOR_CYAN);
     pinMode(PIND3, OUTPUT);
     digitalWrite(PIND3, LOW);
-    setup_buttons(); // Function to setup buttons
+
+    io_state_buttons(); // Function to setup buttons
     
     can_bus.begin();
     can_bus.setBaudRate(1000000);
@@ -84,38 +86,38 @@ void loop()
     unsigned long c_time = millis();
 
     // Increase increment of the window
-    if (button_1 == LOW || button_2 == LOW)
+    if (button_1_state == LOW || button_2_state == LOW)
     {
         window_manager.call_setup_window_X();
         
-        if (button_1 == LOW)
+        if (button_1_state == LOW)
         {
-            b1_press = press_button_1();
+            b1_press = type_press_button_1();
             if (b1_press == 1) // Long press
             {
-                window_manager.change_screen(test_index); // Change screen
-                setup_button_1(window_manager.windows[test_index]);// Debouncing button
                 test_index += 1;
                 if (test_index > 4)
                 {
                     test_index =0;
                 }
+                window_manager.change_screen(test_index); // Change screen
+                debounce_button_1(window_manager.windows[test_index]);// Debouncing button
             }
         }
 
         // Decrease increment of the window
-        if (button_2 == LOW)
+        if (button_2_state == LOW)
         {
-            b2_press = press_button_2();
+            b2_press = type_press_button_2();
             if (b2_press == 1) // Long press
             {
-                window_manager.change_screen(test_index); // Change screen
-                setup_button_2(window_manager.windows[test_index]);// Debouncing button
                 test_index--;
                 if (test_index < 0)
                 {
                     test_index = 4;
                 }
+                window_manager.change_screen(test_index); // Change screen
+                debounce_button_2(window_manager.windows[test_index]);// Debouncing button
             }
         }
     }

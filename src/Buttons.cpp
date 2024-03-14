@@ -18,6 +18,27 @@ The method is measuring the duration = releasing time - pressing time.
 #define led_4 36
 #define led_5 37
 
+
+int flag_1_press;
+int flag_2_press;
+int flag_3_press;
+int flag_4_press;
+int flag_5_press;
+
+// Buttons pins
+const unsigned int button_1 = 32;
+const unsigned int button_2 = 31;
+const unsigned int button_3 = 30;
+const unsigned int button_4 = 29;
+const unsigned int button_5 = 28;
+
+unsigned int button_1_state = digitalRead(button_1);
+unsigned int button_2_state = digitalRead(button_2);
+unsigned int button_3_state = digitalRead(button_3);
+unsigned int button_4_state = digitalRead(button_4);
+unsigned int button_5_state = digitalRead(button_5);
+
+
 unsigned int debounce_default = 40; // Read the signal after 40ms
 
 unsigned long press_time_short = 180;
@@ -79,8 +100,9 @@ bool flag_b3 = true;
 bool flag_b4 = true;
 bool flag_b5 = true;
 
-int press_button_1 ();
-int press_button_2 ();
+int type_press_button_1 ();
+int type_press_button_2 ();
+
 unsigned long press_button_3 ();
 unsigned long press_button_4 ();
 unsigned long press_button_5 ();
@@ -91,7 +113,7 @@ String command_button_3;
 String command_button_4;
 String command_button_5;
 
-void setup_buttons()
+void io_state_buttons()
 {
     pinMode(button_1, INPUT);
     pinMode(led_1, OUTPUT);
@@ -109,7 +131,7 @@ void setup_buttons()
     pinMode(led_5, OUTPUT);
 }
 
-void setup_button_1(Window& button_display)
+void debounce_button_1(Window& button_display)
 {
     if(flag_b1)
     {
@@ -125,33 +147,29 @@ void setup_button_1(Window& button_display)
         if (c_button_state_1 != l_button_state_1)
         {
             tft.fillRect(200,90,210,90, COLOR_BLACK);
-            if(led_state_1) // Current state = high, last state = low
+            if(led_state_1) // Current state = pressed, last state = unpressed
             {
                 press_time_1 = millis();
-                // Serial.print("press_time_1 ");
-                // Serial.println(press_time_1);
                 digitalWrite(led_1, HIGH);
                 button_state_1 = "Pressed 1";
                 button_display.rows[2].dynamic_label = button_state_1;
                 led_state_1 = false;
             }
-            else // Current state = low, last state = high
+            else // Current state = pressed, last state = unpressed
             {
                 release_time_1 = millis();
-                // Serial.print("release_time_1 ");
-                // Serial.println(release_time_1);
                 digitalWrite(led_1, LOW);  
                 button_state_1 = "Unpressed 1";
                 button_display.rows[2].dynamic_label = button_state_1;
                 led_state_1 = true;
-                duration_1 = press_button_1();
+                duration_1 = type_press_button_1();
             }
             l_button_state_1 = c_button_state_1;
         }
     }  
 }
 
-int press_button_1()
+int type_press_button_1()
 {
     duration_1 = release_time_1 - press_time_1;
 
@@ -170,7 +188,7 @@ int press_button_1()
     return flag_1_press;
 }
 
-void setup_button_2(Window& button_display)
+void debounce_button_2(Window& button_display)
 {
     if(flag_b2)
     {
@@ -202,14 +220,14 @@ void setup_button_2(Window& button_display)
                 button_state_2 = "Unpressed 2";
                 button_display.rows[3].dynamic_label = button_state_2;
                 led_state_2 = true;
-                duration_2 = press_button_2();
+                duration_2 = type_press_button_2();
             }
             l_button_state_2 = c_button_state_2;
         }
     }
 }
 
-int press_button_2()
+int type_press_button_2()
 {
     duration_2 = release_time_2 - press_time_2;
 
@@ -228,7 +246,7 @@ int press_button_2()
     return duration_2;
 }
 
-void setup_button_3(Window& button_display)
+void debounce_button_3(Window& button_display)
 {
     if(flag_b3)
     {
@@ -286,7 +304,7 @@ unsigned long press_button_3()
     return duration_3;
 }
 
-void setup_button_4(Window& button_display)
+void debounce_button_4(Window& button_display)
 {
     if(flag_b4)
     {
@@ -343,7 +361,7 @@ unsigned long press_button_4()
     return duration_4;
 }
 
-void setup_button_5(Window& button_display)
+void debounce_button_5(Window& button_display)
 {
     if(flag_b5)
     {
@@ -402,10 +420,10 @@ unsigned long press_button_5()
 
 void update_buttons(Window& button_display)
 {
-    setup_button_1(button_display);
-    setup_button_2(button_display);
-    setup_button_3(button_display);
-    setup_button_4(button_display);
-    setup_button_5(button_display);
+    debounce_button_1(button_display);
+    debounce_button_2(button_display);
+    debounce_button_3(button_display);
+    debounce_button_4(button_display);
+    debounce_button_5(button_display);
 }
 
