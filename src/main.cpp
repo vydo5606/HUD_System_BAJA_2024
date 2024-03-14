@@ -84,41 +84,44 @@ void setup()
 void loop() 
 {   
     unsigned long c_time = millis();
-
+    unsigned int button_1_state = digitalRead(button_1);
+    unsigned int button_2_state = digitalRead(button_2);
+    // unsigned int button_3_state = digitalRead(button_3);
+    // unsigned int button_4_state = digitalRead(button_4);
+    // unsigned int button_5_state = digitalRead(button_5);
     // Increase increment of the window
-    if (button_1_state == LOW || button_2_state == LOW)
+    if (button_1_state == LOW)
     {
-        window_manager.call_setup_window_X();
-        
-        if (button_1_state == LOW)
-        {
-            b1_press = type_press_button_1();
-            if (b1_press == 1) // Long press
-            {
-                test_index += 1;
-                if (test_index > 4)
-                {
-                    test_index =0;
-                }
-                window_manager.change_screen(test_index); // Change screen
-                debounce_button_1(window_manager.windows[test_index]);// Debouncing button
-            }
-        }
+        debounce_button_1(window_manager.windows[test_index]);// Debouncing button
+        b1_press = type_press_button_1();
 
-        // Decrease increment of the window
-        if (button_2_state == LOW)
+        if (b1_press == 1) // Long press
         {
-            b2_press = type_press_button_2();
-            if (b2_press == 1) // Long press
+            test_index += 1;
+            if (test_index > 4)
             {
-                test_index--;
-                if (test_index < 0)
-                {
-                    test_index = 4;
-                }
-                window_manager.change_screen(test_index); // Change screen
-                debounce_button_2(window_manager.windows[test_index]);// Debouncing button
+                test_index =0;
             }
+            window_manager.setup_windows_format();
+            window_manager.change_screen(test_index); // Change screen
+        }
+    }
+
+    // Decrease increment of the window
+    if (button_2_state == LOW)
+    {
+        debounce_button_2(window_manager.windows[test_index]);// Debouncing button
+        b2_press = type_press_button_2();
+
+        if (b2_press == 1) // Long press
+        {
+            test_index--;
+            if (test_index < 0)
+            {
+                test_index = 4;
+            }
+            window_manager.setup_windows_format();
+            window_manager.change_screen(test_index); // Change screen
         }
     }
 

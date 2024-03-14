@@ -32,13 +32,6 @@ const unsigned int button_3 = 30;
 const unsigned int button_4 = 29;
 const unsigned int button_5 = 28;
 
-unsigned int button_1_state = digitalRead(button_1);
-unsigned int button_2_state = digitalRead(button_2);
-unsigned int button_3_state = digitalRead(button_3);
-unsigned int button_4_state = digitalRead(button_4);
-unsigned int button_5_state = digitalRead(button_5);
-
-
 unsigned int debounce_default = 40; // Read the signal after 40ms
 
 unsigned long press_time_short = 180;
@@ -103,9 +96,9 @@ bool flag_b5 = true;
 int type_press_button_1 ();
 int type_press_button_2 ();
 
-unsigned long press_button_3 ();
-unsigned long press_button_4 ();
-unsigned long press_button_5 ();
+unsigned long type_press_button_3 ();
+unsigned long type_press_button_4 ();
+unsigned long type_press_button_5 ();
 
 String command_button_1;
 String command_button_2;

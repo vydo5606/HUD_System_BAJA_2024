@@ -29,7 +29,7 @@ void WindowManager::change_screen(int new_window_index)
     }
 }  
 
-void WindowManager::call_setup_window_X()
+void WindowManager::setup_windows_format()
 {
     if (window_index == 0)
     {

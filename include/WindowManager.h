@@ -13,7 +13,7 @@ class WindowManager
     WindowManager();
     Window windows[5];
     void change_screen(int new_window_index);// Change window_index
-    void call_setup_window_X();// Set up the window to the correct format
+    void setup_windows_format();// Set up the window to the correct format
     void update_screens();// Contain both static label update and dynamic label update
 
     private:

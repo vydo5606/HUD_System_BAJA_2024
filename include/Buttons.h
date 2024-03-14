@@ -2,11 +2,11 @@
 
 #include "Window.h"
 
-extern unsigned int button_1_state;
-extern unsigned int button_2_state;
-extern unsigned int button_3_state;
-extern unsigned int button_4_state;
-extern unsigned int button_5_state;
+extern const unsigned int button_1;
+extern const unsigned int button_2;
+extern const unsigned int button_3;
+extern const unsigned int button_4;
+extern const unsigned int button_5;
 
 void io_state_buttons();
 void debounce_button_1(Window& button_display);
