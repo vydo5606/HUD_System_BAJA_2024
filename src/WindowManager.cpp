@@ -29,7 +29,7 @@ void WindowManager::update_window_index(int new_window_index)
     }
 }  
 
-void WindowManager::setup_windows_format()
+void WindowManager::update_windows_format()
 {
     if (window_index == 0)
     {
@@ -53,7 +53,7 @@ void WindowManager::setup_windows_format()
     }
     Serial.println(window_index);
 
-    // Serial.printf("setup_windows_format%d\n",windows[window_index].window_format);
+    // Serial.printf("update_windows_format%d\n",windows[window_index].window_format);
 }
 
 void WindowManager::update_screens()

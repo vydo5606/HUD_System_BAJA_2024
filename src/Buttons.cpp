@@ -93,8 +93,8 @@ bool flag_b3 = true;
 bool flag_b4 = true;
 bool flag_b5 = true;
 
-int type_press_button_1 ();
-int type_press_button_2 ();
+int get_button_state_1 ();
+int get_button_state_2 ();
 
 unsigned long type_press_button_3 ();
 unsigned long type_press_button_4 ();
@@ -155,14 +155,14 @@ void debounce_button_1(Window& button_display)
                 button_state_1 = "Unpressed 1";
                 button_display.rows[2].dynamic_label = button_state_1;
                 led_state_1 = true;
-                duration_1 = type_press_button_1();
+                duration_1 = get_button_state_1();
             }
             l_button_state_1 = c_button_state_1;
         }
     }  
 }
 
-int type_press_button_1()
+int get_button_state_1()
 {
     duration_1 = release_time_1 - press_time_1;
 
@@ -213,14 +213,14 @@ void debounce_button_2(Window& button_display)
                 button_state_2 = "Unpressed 2";
                 button_display.rows[3].dynamic_label = button_state_2;
                 led_state_2 = true;
-                duration_2 = type_press_button_2();
+                duration_2 = get_button_state_2();
             }
             l_button_state_2 = c_button_state_2;
         }
     }
 }
 
-int type_press_button_2()
+int get_button_state_2()
 {
     duration_2 = release_time_2 - press_time_2;
 

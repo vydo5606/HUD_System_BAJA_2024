@@ -93,7 +93,7 @@ void loop()
     if (button_1_state == LOW)
     {
         debounce_button_1(window_manager.windows[test_index]);// Debouncing button
-        b1_press = type_press_button_1();
+        b1_press = get_button_state_1();
 
         if (b1_press == 1) // Long press
         {
@@ -103,7 +103,7 @@ void loop()
                 test_index =0;
             }
             window_manager.update_window_index(test_index); // Update the current window_index
-            window_manager.setup_windows_format();
+            window_manager.update_windows_format();
         }
     }
 
@@ -111,7 +111,7 @@ void loop()
     if (button_2_state == LOW)
     {
         debounce_button_2(window_manager.windows[test_index]);// Debouncing button
-        b2_press = type_press_button_2();
+        b2_press = get_button_state_2();
 
         if (b2_press == 1) // Long press
         {
@@ -121,7 +121,7 @@ void loop()
                 test_index = 4;
             }
             window_manager.update_window_index(test_index); // Update_window_index
-            window_manager.setup_windows_format();
+            window_manager.update_windows_format();
         }
     }
 

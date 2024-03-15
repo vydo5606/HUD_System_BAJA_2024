@@ -16,8 +16,8 @@ void debounce_button_4(Window& button_display);
 void debounce_button_5(Window& button_display);
 void update_buttons(Window& button_display);
 
-int type_press_button_1();
-int type_press_button_2();
+int get_button_state_1();
+int get_button_state_2();
 
 unsigned long type_press_button_3();
 unsigned long type_press_button_4();
