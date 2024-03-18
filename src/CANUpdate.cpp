@@ -8,17 +8,44 @@
 */ 
 
 #include "CANUpdate.h"
+#include "Arduino.h"
 
 void CAN_msg_setup() 
 {
-  can_bus.setMBFilter(REJECT_ALL); // Block all the data before setting the filter
-  can_bus.setMBFilterRange(MB0, 0x1, 0x5);
-  can_bus.setMBFilterRange(MB1, 0x6, 0x10);
-  can_bus.setMBFilterRange(MB2, 0x11, 0x15);
+  bool can_setup_status = false;
+  // can_bus.setMBFilter(REJECT_ALL); // Block all the data before setting the filter
+  can_setup_status = can_bus.setMBFilterRange(MB0, 0x1, 0x5);// Can't use msg 0
+  if (can_setup_status != 1)
+  {
+    Serial.println("MB0 Setup Failed");
+  }
+  else {
+    Serial.println("MB0 Passed\n");
+  }
+
+  can_setup_status = can_bus.setMBFilterRange(MB1, 0x6, 0x10);
+  if (can_setup_status != 1)
+  {
+    Serial.println("MB1 Setup Failed");
+  }
+  else {
+    Serial.println("MB1 Passed\n");
+  }
+  can_setup_status = can_bus.setMBFilterRange(MB2, 0x11, 0x15);
+  if (can_setup_status != 1)
+  {
+    Serial.println("MB2 Setup Failed");
+  }
+  else {
+        Serial.println("MB2 Passed\n");
+
+  }
+  CAN_read();
 }
 
 void CAN_read() //Read and print out message on specific mailboxes
 {
+  // can_bus.read(in_msg);
   can_bus.onReceive(MB0, canSniff); 
   can_bus.onReceive(MB1, canSniff);
   can_bus.onReceive(MB2, canSniff);

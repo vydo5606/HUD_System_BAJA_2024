@@ -34,6 +34,7 @@ FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16>can_bus;
 
 CAN_message_t in_msg; // Message to read
 CAN_message_t out_msg; // Message to write
+CAN_message_t msg;
 
 void setup() 
 {
@@ -42,6 +43,7 @@ void setup()
     #endif
     delay(250);
     Serial.begin(9600);
+    Serial.println("BEEP!");
     tft.init(240, 320);        
     tft.setSPISpeed(20000000);
     tft.setRotation(3);
@@ -61,22 +63,11 @@ void setup()
     tft.fillScreen(COLOR_BLACK);
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
-    pinMode(PIND3, OUTPUT);
-    digitalWrite(PIND3, LOW);
 
     io_state_buttons(); // Function to setup buttons
     
     can_bus.begin();
-    can_bus.setBaudRate(1000000);
-    // can_1.mailboxStatus(); // Check Mailbox status
-
-    // Message for testing
-    in_msg.mb = 0;
-    in_msg.flags.overrun = 0;
-    in_msg.len = 8;
-    in_msg.flags.extended = 0;
-    in_msg.timestamp = 0;
-    in_msg.id = 0x100; // Hex 
+    can_bus.setBaudRate(100000); // 
 
     CAN_msg_setup();
 }
@@ -86,9 +77,22 @@ void loop()
     unsigned long c_time = millis();
     unsigned int button_1_state = digitalRead(button_1);
     unsigned int button_2_state = digitalRead(button_2);
-    // unsigned int button_3_state = digitalRead(button_3);
-    // unsigned int button_4_state = digitalRead(button_4);
-    // unsigned int button_5_state = digitalRead(button_5);
+
+    if (c_time - p_time_index >= 3000) // Change window every 3 seconds
+    {   
+        window_manager.update_window_index(test_index);
+        window_manager.update_windows_format();
+        p_time_index = c_time;
+        test_index += 1;
+        if (test_index > 4)
+        {
+            test_index = 0;
+            Serial.println(test_index);
+        }
+    }
+    unsigned int button_3_state = digitalRead(button_3);
+    unsigned int button_4_state = digitalRead(button_4);
+    unsigned int button_5_state = digitalRead(button_5);
     // Increase increment of the window
     if (button_1_state == LOW)
     {
@@ -107,7 +111,7 @@ void loop()
         }
     }
 
-    // Decrease increment of the window
+    // Decrease increment of the window 
     if (button_2_state == LOW)
     {
         debounce_button_2(window_manager.windows[test_index]);// Debouncing button
@@ -128,12 +132,16 @@ void loop()
     while(c_time - p_time >= 250) // Set up frequency at 4 Hz: 1000/4 = 250
     {
         p_time = c_time;  
-        window_manager.update_screens(); 
+        window_manager.update_labels(); 
     }
 
     unsigned long c_time_CAN = millis();
     while (c_time_CAN - l_time_CAN > 100) // Set frequency at 10 Hz: 1000/10 = 100
     {
-        CAN_read();
+        if(can_bus.read(msg) !=0)
+        {
+         canSniff(msg);
+        }
+
     }
 } 

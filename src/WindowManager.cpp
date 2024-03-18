@@ -56,7 +56,7 @@ void WindowManager::update_windows_format()
     // Serial.printf("update_windows_format%d\n",windows[window_index].window_format);
 }
 
-void WindowManager::update_screens()
+void WindowManager::update_labels()
 {
     update_static_label();
     update_dynamic_label();

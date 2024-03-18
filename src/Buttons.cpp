@@ -10,15 +10,6 @@ The method is measuring the duration = releasing time - pressing time.
 #include "WindowManager.h"
 #include "DisplayCustomization.h"
 
-
-// LED for testing
-#define led_1 33
-#define led_2 34
-#define led_3 35
-#define led_4 36
-#define led_5 37
-
-
 int flag_1_press;
 int flag_2_press;
 int flag_3_press;
@@ -75,11 +66,11 @@ short int l_button_state_3 = LOW;
 short int l_button_state_4 = LOW;
 short int l_button_state_5 = LOW;
 
-bool led_state_1 = true;
-bool led_state_2 = true;
-bool led_state_3 = true;
-bool led_state_4 = true;
-bool led_state_5 = true;
+bool is_button_pressed_1 = true;
+bool is_button_pressed_2 = true;
+bool is_button_pressed_3 = true;
+bool is_button_pressed_4 = true;
+bool is_button_pressed_5 = true;
 
 unsigned long button_d_time_1 = 0;
 unsigned long button_d_time_2 = 0;
@@ -109,28 +100,14 @@ String command_button_5;
 void io_state_buttons()
 {
     pinMode(button_1, INPUT);
-    pinMode(led_1, OUTPUT);
-
     pinMode(button_2, INPUT);
-    pinMode(led_2, OUTPUT);
-
     pinMode(button_3, INPUT);
-    pinMode(led_3, OUTPUT);
-
     pinMode(button_4, INPUT);
-    pinMode(led_4, OUTPUT);
-
     pinMode(button_5, INPUT);
-    pinMode(led_5, OUTPUT);
 }
 
 void debounce_button_1(Window& button_display)
 {
-    if(flag_b1)
-    {
-        flag_b1 = false;
-    }
-
     c_button_state_1 = digitalRead(button_1);// Will be low first 
 
     unsigned long b1_time = millis();
@@ -140,22 +117,17 @@ void debounce_button_1(Window& button_display)
         if (c_button_state_1 != l_button_state_1)
         {
             tft.fillRect(200,90,210,90, COLOR_BLACK);
-            if(led_state_1) // Current state = pressed, last state = unpressed
+            if(is_button_pressed_1) // Current state = pressed, last state = unpressed
             {
                 press_time_1 = millis();
-                digitalWrite(led_1, HIGH);
-                button_state_1 = "Pressed 1";
                 button_display.rows[2].dynamic_label = button_state_1;
-                led_state_1 = false;
+                is_button_pressed_1 = false;
             }
             else // Current state = pressed, last state = unpressed
             {
                 release_time_1 = millis();
-                digitalWrite(led_1, LOW);  
-                button_state_1 = "Unpressed 1";
                 button_display.rows[2].dynamic_label = button_state_1;
-                led_state_1 = true;
-                duration_1 = get_button_state_1();
+                is_button_pressed_1 = true;
             }
             l_button_state_1 = c_button_state_1;
         }
@@ -183,11 +155,6 @@ int get_button_state_1()
 
 void debounce_button_2(Window& button_display)
 {
-    if(flag_b2)
-    {
-        flag_b2 = false;
-    }
-
     c_button_state_2 = digitalRead(button_2);
 
     unsigned long b2_time = millis();
@@ -198,22 +165,19 @@ void debounce_button_2(Window& button_display)
         if (c_button_state_2 != l_button_state_2)
         {
             tft.fillRect(200,120,210,120, COLOR_BLACK);
-            if(led_state_2)
+            if(is_button_pressed_2)
             {
                 press_time_2 = millis();
-                digitalWrite(led_2, HIGH);
                 button_state_2 = "Pressed 2";
                 button_display.rows[3].dynamic_label = button_state_2;
-                led_state_2 = false;
+                is_button_pressed_2 = false;
             }
             else
             {
                 release_time_2 = millis();
-                digitalWrite(led_2, LOW);
                 button_state_2 = "Unpressed 2";
                 button_display.rows[3].dynamic_label = button_state_2;
-                led_state_2 = true;
-                duration_2 = get_button_state_2();
+                is_button_pressed_2 = true;
             }
             l_button_state_2 = c_button_state_2;
         }
@@ -241,10 +205,6 @@ int get_button_state_2()
 
 void debounce_button_3(Window& button_display)
 {
-    if(flag_b3)
-    {
-        flag_b3 = false;
-    }
     c_button_state_3 = digitalRead(button_3);
 
     unsigned long b3_time = millis();
@@ -255,24 +215,19 @@ void debounce_button_3(Window& button_display)
         if (c_button_state_3 != l_button_state_3)
         {
             tft.fillRect(200,150,210,150, COLOR_BLACK);
-            if(led_state_3)
+            if(is_button_pressed_3)
             {
                 press_time_3 = millis();
-                digitalWrite(led_3, HIGH);
                 button_state_3 = "Pressed 2";
                 button_display.rows[4].dynamic_label = button_state_2;
-                led_state_3 = false;
+                is_button_pressed_3 = false;
             }
             else
             {
                 release_time_3 = millis();
-
-                digitalWrite(led_3, LOW);
                 button_state_3 = "Unpressed 2";
                 button_display.rows[4].dynamic_label = button_state_2;
-                led_state_3 = true;
-                duration_3 = type_press_button_3();
-
+                is_button_pressed_3 = true;
             }
             l_button_state_3 = c_button_state_3;
         }
@@ -300,10 +255,6 @@ unsigned long type_press_button_3()
 
 void debounce_button_4(Window& button_display)
 {
-    if(flag_b4)
-    {
-        flag_b4 = false;
-    }
     c_button_state_4 = digitalRead(button_4);
 
     unsigned long b4_time = millis();
@@ -314,22 +265,19 @@ void debounce_button_4(Window& button_display)
         if (c_button_state_4 != l_button_state_4)
         {
             tft.fillRect(200,180,210,180, COLOR_BLACK);
-            if(led_state_4)
+            if(is_button_pressed_4)
             {
                 press_time_4 = millis();
-                digitalWrite(led_4, HIGH);
                 button_state_4 = "Pressed 4";
                 button_display.rows[5].dynamic_label = button_state_2;
-                led_state_4 = false;
+                is_button_pressed_4 = false;
             }
             else
             {
                 release_time_4 = millis();
-                digitalWrite(led_4, LOW);
                 button_state_4 = "Unpressed 4";
                 button_display.rows[5].dynamic_label = button_state_2;
-                led_state_4 = true;
-                duration_4 = type_press_button_4();
+                is_button_pressed_4 = true;
             }
             l_button_state_4 = c_button_state_4;
         }
@@ -357,10 +305,6 @@ unsigned long type_press_button_4()
 
 void debounce_button_5(Window& button_display)
 {
-    if(flag_b5)
-    {
-        flag_b5 = false;
-    }
     c_button_state_5 = digitalRead(button_5);
 
     unsigned long b5_time = millis();
@@ -371,22 +315,19 @@ void debounce_button_5(Window& button_display)
         if (c_button_state_5 != l_button_state_5)
         {
             tft.fillRect(200,210,210,210, COLOR_BLACK);
-            if(led_state_5)
+            if(is_button_pressed_5)
             {
                 press_time_5 = millis();
-                digitalWrite(led_5, HIGH);
                 button_state_5 = "Pressed 5";
                 button_display.rows[6].dynamic_label = button_state_2;
-                led_state_5 = false;
+                is_button_pressed_5 = false;
             }
             else
             {
                 release_time_5 = millis();
-                digitalWrite(led_5, LOW);
                 button_state_5 = "Unpressed 5";
                 button_display.rows[6].dynamic_label = button_state_2;
-                led_state_5 = true;
-                duration_5 = type_press_button_5();
+                is_button_pressed_5 = true;
             }
             l_button_state_5 = c_button_state_5;
         }

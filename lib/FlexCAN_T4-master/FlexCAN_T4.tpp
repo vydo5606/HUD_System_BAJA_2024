@@ -644,6 +644,7 @@ FCTP_FUNC void FCTP_OPT::setRX(FLEXCAN_PINS pin) {
   }
   if ( _bus == CAN1 ) {
     if ( pin == DEF ) {
+      Serial.println("CAN bus testing");
       IOMUXC_FLEXCAN1_RX_SELECT_INPUT = 0x02;
       IOMUXC_SW_MUX_CTL_PAD_GPIO_AD_B1_09 = 0x12; // pin 23 T4B1+B2
       IOMUXC_SW_PAD_CTL_PAD_GPIO_AD_B1_09 = 0x10B0; // pin 23 T4B1+B2

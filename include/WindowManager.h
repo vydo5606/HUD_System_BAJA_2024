@@ -14,7 +14,7 @@ class WindowManager
     Window windows[5];
     void update_window_index(int new_window_index);// Change window_index
     void update_windows_format();// Set up the window to the correct format
-    void update_screens();// Contain both static label update and dynamic label update
+    void update_labels();// Contain both static label update and dynamic label update
 
     private:
     int number_windows;

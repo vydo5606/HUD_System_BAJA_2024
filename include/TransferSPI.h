@@ -9,18 +9,20 @@
 #include <SPI.h>
 
 #define TFT_CHIP_SELECT         10
-#define TFT_RESET               2 // Or set to -1 and connect to Arduino RESET pin
+#define TFT_RESET               8 // Or set to -1 and connect to Arduino RESET pin
 #define TFT_DATA_COMMAND        9
 #define TFT_MOSI                11
 #define TFT_MISO                12
 #define TFT_SERIAL_CLOCK        13
 
 
-struct SAMPLE {
+struct SAMPLE 
+{
     uint8_t address;
     int length;
 };
-enum Index  {
+enum Index  
+{
     NOP=0,
     SWRESET,
     RD_ID,
