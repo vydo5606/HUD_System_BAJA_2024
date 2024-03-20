@@ -141,10 +141,10 @@ void loop()
         window_manager.update_labels(); 
     }
 
-    unsigned long c_time_CAN = millis();
-    while (c_time_CAN - l_time_CAN > 100) // Set frequency at 10 Hz: 1000/10 = 100
-    {
-        CAN_read();
+    // unsigned long c_time_CAN = millis();
+    // while (c_time_CAN - l_time_CAN > 100) // Set frequency at 10 Hz: 1000/10 = 100
+    // {
+    //     CAN_read();
 
-    }
+    // }
 } 

@@ -97,11 +97,11 @@ String command_button_5;
 
 void io_state_buttons()
 {
-    pinMode(button_1, INPUT_PULLDOWN);
-    pinMode(button_2, INPUT_PULLDOWN);
-    pinMode(button_3, INPUT_PULLDOWN);
-    pinMode(button_4, INPUT_PULLDOWN);
-    pinMode(button_5, INPUT_PULLDOWN);
+    pinMode(button_1, INPUT_PULLUP);
+    pinMode(button_2, INPUT_PULLUP);
+    pinMode(button_3, INPUT_PULLUP);
+    pinMode(button_4, INPUT_PULLUP);
+    pinMode(button_5, INPUT_PULLUP);
 }
 
 void debounce_button_1(Window& button_display)
@@ -145,9 +145,6 @@ int get_button_state_1()
     {
         flag_1_press = 1;
     }
-
-    Serial.print("Button 1 ");
-    Serial.println(flag_1_press);
 
     return flag_1_press;
 }
@@ -195,8 +192,6 @@ int get_button_state_2()
         flag_2_press = 1;
     }
 
-    Serial.print("Button 2 ");
-    Serial.println(flag_2_press);
     return duration_2;
 }
 
@@ -242,9 +237,6 @@ unsigned long type_press_button_3()
     {
         flag_3_press = 1;
     }
-
-    Serial.print("Button 3 ");
-    Serial.println(flag_3_press);
 
     return duration_3;
 }
@@ -292,9 +284,6 @@ unsigned long type_press_button_4()
         flag_4_press = 1;
     }
 
-    Serial.print("Button 4 ");
-    Serial.println(flag_4_press);
-
     return duration_4;
 }
 
@@ -340,9 +329,6 @@ unsigned long type_press_button_5()
     {
         flag_5_press = 1;
     }
-
-    Serial.print("Button 5 ");
-    Serial.println(flag_5_press);
 
     return duration_5;
 }
