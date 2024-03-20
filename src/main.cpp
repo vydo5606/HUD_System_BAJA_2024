@@ -27,6 +27,12 @@ int b2_press;
 
 int test_index = 0;
 
+unsigned int button_1_state; 
+unsigned int button_2_state; 
+unsigned int button_3_state; 
+unsigned int button_4_state;
+unsigned int button_5_state;
+
 WindowManager window_manager = WindowManager(); 
 
 // Set up CANFD mode
@@ -34,7 +40,6 @@ FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16>can_bus;
 
 CAN_message_t in_msg; // Message to read
 CAN_message_t out_msg; // Message to write
-CAN_message_t msg;
 
 void setup() 
 {
@@ -75,8 +80,11 @@ void setup()
 void loop() 
 {   
     unsigned long c_time = millis();
-    unsigned int button_1_state = digitalRead(button_1);
-    unsigned int button_2_state = digitalRead(button_2);
+    button_1_state = digitalRead(button_1);
+    button_2_state = digitalRead(button_2);
+    button_3_state = digitalRead(button_3);
+    button_4_state = digitalRead(button_4);
+    button_5_state = digitalRead(button_5);
 
     if (c_time - p_time_index >= 3000) // Change window every 3 seconds
     {   
@@ -90,9 +98,7 @@ void loop()
             Serial.println(test_index);
         }
     }
-    unsigned int button_3_state = digitalRead(button_3);
-    unsigned int button_4_state = digitalRead(button_4);
-    unsigned int button_5_state = digitalRead(button_5);
+
     // Increase increment of the window
     if (button_1_state == LOW)
     {
@@ -138,10 +144,7 @@ void loop()
     unsigned long c_time_CAN = millis();
     while (c_time_CAN - l_time_CAN > 100) // Set frequency at 10 Hz: 1000/10 = 100
     {
-        if(can_bus.read(msg) !=0)
-        {
-         canSniff(msg);
-        }
+        CAN_read();
 
     }
 } 

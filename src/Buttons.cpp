@@ -5,9 +5,7 @@ The method is measuring the duration = releasing time - pressing time.
 */
 #include <Arduino.h>
 #include "Buttons.h"
-#include "SetUpWindowX.h"
 #include "Window.h"
-#include "WindowManager.h"
 #include "DisplayCustomization.h"
 
 int flag_1_press;
@@ -99,11 +97,11 @@ String command_button_5;
 
 void io_state_buttons()
 {
-    pinMode(button_1, INPUT);
-    pinMode(button_2, INPUT);
-    pinMode(button_3, INPUT);
-    pinMode(button_4, INPUT);
-    pinMode(button_5, INPUT);
+    pinMode(button_1, INPUT_PULLDOWN);
+    pinMode(button_2, INPUT_PULLDOWN);
+    pinMode(button_3, INPUT_PULLDOWN);
+    pinMode(button_4, INPUT_PULLDOWN);
+    pinMode(button_5, INPUT_PULLDOWN);
 }
 
 void debounce_button_1(Window& button_display)
@@ -140,15 +138,16 @@ int get_button_state_1()
 
     if (duration_1 <= press_time_short)
     {
-        Serial.println("Short press 1");
         flag_1_press = 0;
     }
     
     if (duration_1 >= press_time_long)
     {
-        Serial.println("Long press 1");
         flag_1_press = 1;
     }
+
+    Serial.print("Button 1 ");
+    Serial.println(flag_1_press);
 
     return flag_1_press;
 }
@@ -168,14 +167,12 @@ void debounce_button_2(Window& button_display)
             if(is_button_pressed_2)
             {
                 press_time_2 = millis();
-                button_state_2 = "Pressed 2";
                 button_display.rows[3].dynamic_label = button_state_2;
                 is_button_pressed_2 = false;
             }
             else
             {
                 release_time_2 = millis();
-                button_state_2 = "Unpressed 2";
                 button_display.rows[3].dynamic_label = button_state_2;
                 is_button_pressed_2 = true;
             }
@@ -190,16 +187,16 @@ int get_button_state_2()
 
     if (duration_2 <= press_time_short)
     {
-        Serial.println("Short press 2");
         flag_2_press = 0;
     }
     
     if (duration_2 >= press_time_long)
     {
-        Serial.println("Long press 2");
         flag_2_press = 1;
     }
 
+    Serial.print("Button 2 ");
+    Serial.println(flag_2_press);
     return duration_2;
 }
 
@@ -218,14 +215,12 @@ void debounce_button_3(Window& button_display)
             if(is_button_pressed_3)
             {
                 press_time_3 = millis();
-                button_state_3 = "Pressed 2";
                 button_display.rows[4].dynamic_label = button_state_2;
                 is_button_pressed_3 = false;
             }
             else
             {
                 release_time_3 = millis();
-                button_state_3 = "Unpressed 2";
                 button_display.rows[4].dynamic_label = button_state_2;
                 is_button_pressed_3 = true;
             }
@@ -240,15 +235,16 @@ unsigned long type_press_button_3()
     
     if (duration_3 <= press_time_short)
     {
-        Serial.println("Short press 3");
         flag_3_press = 0;
     }
     
     if (duration_3 >= press_time_long)
     {
-        Serial.println("Long press 3");
         flag_3_press = 1;
     }
+
+    Serial.print("Button 3 ");
+    Serial.println(flag_3_press);
 
     return duration_3;
 }
@@ -268,14 +264,12 @@ void debounce_button_4(Window& button_display)
             if(is_button_pressed_4)
             {
                 press_time_4 = millis();
-                button_state_4 = "Pressed 4";
                 button_display.rows[5].dynamic_label = button_state_2;
                 is_button_pressed_4 = false;
             }
             else
             {
                 release_time_4 = millis();
-                button_state_4 = "Unpressed 4";
                 button_display.rows[5].dynamic_label = button_state_2;
                 is_button_pressed_4 = true;
             }
@@ -290,15 +284,16 @@ unsigned long type_press_button_4()
 
     if (duration_4 <= press_time_short)
     {
-        Serial.println("Short press 4");
         flag_4_press = 0;
     }
     
     if (duration_4 >= press_time_long)
     {
-        Serial.println("Long press 4");
         flag_4_press = 1;
     }
+
+    Serial.print("Button 4 ");
+    Serial.println(flag_4_press);
 
     return duration_4;
 }
@@ -318,14 +313,12 @@ void debounce_button_5(Window& button_display)
             if(is_button_pressed_5)
             {
                 press_time_5 = millis();
-                button_state_5 = "Pressed 5";
                 button_display.rows[6].dynamic_label = button_state_2;
                 is_button_pressed_5 = false;
             }
             else
             {
                 release_time_5 = millis();
-                button_state_5 = "Unpressed 5";
                 button_display.rows[6].dynamic_label = button_state_2;
                 is_button_pressed_5 = true;
             }
@@ -340,15 +333,16 @@ unsigned long type_press_button_5()
 
     if (duration_5 <= press_time_short)
     {
-        Serial.println("Short press 5");
         flag_5_press = 0;
     }
     
     if (duration_5 >= press_time_long)
     {
-        Serial.println("Long press 5");
         flag_5_press = 1;
     }
+
+    Serial.print("Button 5 ");
+    Serial.println(flag_5_press);
 
     return duration_5;
 }

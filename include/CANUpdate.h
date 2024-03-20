@@ -7,7 +7,6 @@ extern FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16>can_bus; // Declare the can_bus
 
 extern CAN_message_t in_msg; // Message to read
 extern CAN_message_t out_msg; // Message to write
-extern CAN_message_t msg;
 
 void CAN_msg_setup();
 void CAN_read();
