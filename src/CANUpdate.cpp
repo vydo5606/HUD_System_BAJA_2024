@@ -9,7 +9,6 @@
 
 #include "CANUpdate.h"
 #include "Arduino.h"
-#include "WindowManager.h"
 
 unsigned long l_CAN_timer = 0;
 
@@ -57,6 +56,8 @@ void CAN_read(WindowManager& CAN_window_manager)
     unsigned long c_CAN_timer = millis();
     if (can_bus.read(in_msg) == 0)// No CAN msg
     {
+        unsigned long CAN_timer = c_CAN_timer - l_CAN_timer;
+        l_CAN_timer = c_CAN_timer;
         Serial.println("No CAN message received");
     }
     else if(can_bus.read(in_msg) != 0)
