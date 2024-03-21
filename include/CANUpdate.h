@@ -10,5 +10,5 @@ extern CAN_message_t out_msg; // Message to write
 
 void CAN_msg_setup();
 void CAN_read();
-void CAN_transmit();
+void CAN_read_engine_speed(Window& CAN_msg_display);
 void canSniff(const CAN_message_t &msg);

@@ -11,22 +11,22 @@ void setup_window_1(Window& window)
 
     //1
     window.rows[0].static_label = "Engine Speed";
-    window.rows[0].dynamic_label = "A";
+    window.rows[0].dynamic_label = "";
     window.rows[0].id = 0;
 
     //2
     window.rows[1].static_label = "Vehicle Speed";
-    window.rows[1].dynamic_label = "B";
+    window.rows[1].dynamic_label = "";
     window.rows[1].id = 1;
     
     //3
-    window.rows[2].static_label = "Mode";
-    window.rows[2].dynamic_label = "C";
+    window.rows[2].static_label = "Throttle Engine Speed";
+    window.rows[2].dynamic_label = "";
     window.rows[2].id = 2;
 
     //4
-    window.rows[3].static_label = "Voltage";
-    window.rows[3].dynamic_label = "D";
+    window.rows[3].static_label = "Throttle Vehicle Speed";
+    window.rows[3].dynamic_label = "";
     window.rows[3].id = 3;   
 }
 
@@ -35,43 +35,43 @@ void setup_window_2(Window& window)
     window.window_format = WindowFormat::SMALL;
  
     //1
-    window.rows[0].static_label = "Message";
-    window.rows[0].dynamic_label = "1";
+    window.rows[0].static_label = "System Voltage";
+    window.rows[0].dynamic_label = "";
     window.rows[0].id = 0;
 
     //2
-    window.rows[1].static_label = "Position";
-    window.rows[1].dynamic_label = "2";
+    window.rows[1].static_label = "System Error";
+    window.rows[1].dynamic_label = "";
     window.rows[1].id = 1;
     
     //3
-    window.rows[2].static_label = "Fan Enable";
-    window.rows[2].dynamic_label = "3";
+    window.rows[2].static_label = "ECVT Error";
+    window.rows[2].dynamic_label = "";
     window.rows[2].id = 2;
 
     //4
-    window.rows[3].static_label = "Temperature A";
-    window.rows[3].dynamic_label = "4";
+    window.rows[3].static_label = "Shift Position";
+    window.rows[3].dynamic_label = "";
     window.rows[3].id = 3;
 
     //5
-    window.rows[4].static_label = "Temperature B";
-    window.rows[4].dynamic_label = "5";
+    window.rows[4].static_label = "Encoder Position";
+    window.rows[4].dynamic_label = "";
     window.rows[4].id = 4;
 
     //6
-    window.rows[5].static_label = "Temperature C";
-    window.rows[5].dynamic_label = "6";
+    window.rows[5].static_label = "Shift Mode";
+    window.rows[5].dynamic_label = "";
     window.rows[5].id = 5;
 
     //7
-    window.rows[6].static_label = "Error";
-    window.rows[6].dynamic_label = "7";
+    window.rows[6].static_label = "ECU Temperature";
+    window.rows[6].dynamic_label = "";
     window.rows[6].id = 6;
 
     //8
-    window.rows[7].static_label = "Sleep Active";
-    window.rows[7].dynamic_label = "8";
+    window.rows[7].static_label = "Free Fall";
+    window.rows[7].dynamic_label = "";
     window.rows[7].id = 7;
 }
 
