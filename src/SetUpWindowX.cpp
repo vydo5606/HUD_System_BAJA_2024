@@ -20,12 +20,12 @@ void setup_window_1(Window& window)
     window.rows[1].id = 1;
     
     //3
-    window.rows[2].static_label = "Throttle Engine Speed";
+    window.rows[2].static_label = "Throttle ES";
     window.rows[2].dynamic_label = "";
     window.rows[2].id = 2;
 
     //4
-    window.rows[3].static_label = "Throttle Vehicle Speed";
+    window.rows[3].static_label = "Throttle VS";
     window.rows[3].dynamic_label = "";
     window.rows[3].id = 3;   
 }
@@ -80,7 +80,7 @@ void setup_window_3(Window& window)
     window.window_format = WindowFormat::SMALL;
 
     //1
-    window.rows[0].static_label = "Master ID";
+    window.rows[0].static_label = "CAN Bus Status";
     window.rows[0].dynamic_label = "";
     window.rows[0].id = 0;
 

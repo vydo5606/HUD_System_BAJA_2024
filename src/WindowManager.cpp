@@ -79,7 +79,6 @@ void WindowManager::update_static_label( )
 
         is_static_label_updated = false;
     }
-    // Serial.printf("update_static_label window_format %d\n",windows[window_index].window_format);
 }
 
 void WindowManager::update_dynamic_label()

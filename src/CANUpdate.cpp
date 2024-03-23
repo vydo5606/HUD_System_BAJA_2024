@@ -10,7 +10,8 @@
 #include "CANUpdate.h"
 #include "Arduino.h"
 
-unsigned long l_CAN_timer = 0;
+unsigned long last_time = 0;
+bool is_CAN_active = true;
 
 void CAN_msg_setup() 
 {
@@ -53,20 +54,30 @@ void CAN_msg_setup()
 //Read and print out message 
 void CAN_read(WindowManager& CAN_window_manager) 
 {
-    unsigned long c_CAN_timer = millis();
-    if (can_bus.read(in_msg) == 0)// No CAN msg
+    unsigned long current_time = millis();
+    if (can_bus.read(in_msg) != 0)
     {
-        unsigned long CAN_timer = c_CAN_timer - l_CAN_timer;
-        l_CAN_timer = c_CAN_timer;
-        Serial.println("No CAN message received");
-    }
-    else if(can_bus.read(in_msg) != 0)
-    {
+
+        if (is_CAN_active)
+        {
+            CAN_window_manager.windows[2].rows[0].dynamic_label = "CAN Bus processing";
+            is_CAN_active = false;
+        }
         switch(in_msg.id)
         {
             case 0x1:
             {
-                float eng_speed = in_msg.buf[0] | in_msg.buf[1] << 8 | in_msg.buf[2] << 16| in_msg.buf[3] << 24;
+                // float eng_speed = (uint32_t)in_msg.buf[0] | (uint32_t)in_msg.buf[1] << 8 | (uint32_t)in_msg.buf[2] << 16 | (uint32_t)in_msg.buf[3] << 24;
+                float eng_speed = *(float*)(&in_msg.buf[0]);
+                Serial.println(in_msg.buf[0], HEX);
+                Serial.println(in_msg.buf[1], HEX);
+                Serial.println(in_msg.buf[2], HEX);
+                Serial.println(in_msg.buf[3], HEX);
+                Serial.println(in_msg.len);
+
+                Serial.print("msg length \n");
+                                Serial.println(eng_speed);
+
                 CAN_window_manager.windows[0].rows[0].dynamic_label = String(eng_speed);
                 break;
             }
@@ -147,6 +158,16 @@ void CAN_read(WindowManager& CAN_window_manager)
                 CAN_window_manager.windows[1].rows[7].dynamic_label = String(free_fall);
                 break;
             }
+        }
+        last_time = current_time;
+    }
+    else
+    {
+        unsigned long CAN_no_act_time = current_time - last_time;
+        if (CAN_no_act_time > 20000 && is_CAN_active == false) // No CAN message received in 20 s
+        {
+            CAN_window_manager.windows[2].rows[0].dynamic_label = "CAN Bus fail";
+            is_CAN_active = true;
         }
     }
 }

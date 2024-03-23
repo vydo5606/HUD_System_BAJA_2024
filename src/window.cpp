@@ -36,7 +36,7 @@ void Window::print_static_label_small()
 
     for (int i=0; i<8; i++)
     {
-        cord_y=cord_y+30;
+        cord_y= cord_y + 30;
         tft.setCursor(0,cord_y);
         tft.println(rows[i].static_label);    
     }
@@ -46,8 +46,8 @@ void Window::print_dynamic_label_big()
 {
     int cord_y = 30;
     tft.setTextColor(COLOR_GREEN);
-    tft.setTextSize(15);
-    tft.setCursor(35, cord_y);
+    tft.setTextSize(2);
+    tft.setCursor(5, cord_y);
     tft.println(rows[0].dynamic_label);
     tft.setCursor(200, cord_y);
     tft.println(rows[1].dynamic_label);
