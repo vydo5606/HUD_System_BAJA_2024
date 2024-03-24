@@ -46,7 +46,7 @@ void Window::print_dynamic_label_big()
 {
     int cord_y = 30;
     tft.setTextColor(COLOR_GREEN);
-    tft.setTextSize(2);
+    tft.setTextSize(5);
     tft.setCursor(5, cord_y);
     tft.println(rows[0].dynamic_label);
     tft.setCursor(200, cord_y);

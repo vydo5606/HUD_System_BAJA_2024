@@ -35,8 +35,8 @@ unsigned int button_5_state;
 
 WindowManager window_manager = WindowManager(); 
 
-// Set up CANFD mode
-FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16>can_bus; 
+FlexCAN_T4<CAN1, RX_SIZE_256, TX_SIZE_16>can_bus; // Set up CANFD mode
+
 
 CAN_message_t in_msg; // Message to read
 CAN_message_t out_msg; // Message to write
@@ -70,10 +70,8 @@ void setup()
     tft.setTextColor(COLOR_CYAN);
 
     io_state_buttons(); // Function to setup buttons
-    
     can_bus.begin();
     can_bus.setBaudRate(100000); // 
-
     CAN_msg_setup();
 }
 
@@ -147,5 +145,4 @@ void loop()
         l_time_CAN = c_time_CAN;
         CAN_read(window_manager);
     }
-    // canSniff(in_msg);
 } 
