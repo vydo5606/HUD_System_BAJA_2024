@@ -53,15 +53,11 @@ void CAN_msg_setup()
 //Read and print out message 
 void CAN_read(WindowManager& CAN_window_manager) 
 {
+
     unsigned long current_time = millis();
     if (can_bus.read(in_msg) != 0)
     {
-
-        if (is_CAN_active)
-        {
-            CAN_window_manager.windows[2].rows[0].dynamic_label = "CAN Bus processing";
-            is_CAN_active = false;
-        }
+        CAN_window_manager.windows[2].rows[0].dynamic_label = "CAN processes";
         switch(in_msg.id)
         {
             case 0x1:
@@ -101,35 +97,35 @@ void CAN_read(WindowManager& CAN_window_manager)
 
             case 0x6:
             {
-                float sys_err = *(float*)(&in_msg.buf[0]);                
+                uint32_t sys_err = *(uint32_t*)(&in_msg.buf[0]);                
                 CAN_window_manager.windows[1].rows[1].dynamic_label = String(sys_err);
                 break;
             }
 
             case 0x7:
             {
-                float ECVT_err = *(float*)(&in_msg.buf[0]);                
+                uint32_t ECVT_err = *(uint32_t*)(&in_msg.buf[0]);                
                 CAN_window_manager.windows[1].rows[2].dynamic_label = String(ECVT_err);               
                 break;
             }
 
             case 0x8:
             {
-                float shift_pos = *(float*)(&in_msg.buf[0]);                
+                int32_t shift_pos = *(int32_t*)(&in_msg.buf[0]);                
                 CAN_window_manager.windows[1].rows[3].dynamic_label = String(shift_pos);
                 break;
             }
 
             case 0x9:
             {
-                float encoder_pos = *(float*)(&in_msg.buf[0]);                
+                int32_t encoder_pos = *(int32_t*)(&in_msg.buf[0]);                
                 CAN_window_manager.windows[1].rows[4].dynamic_label = String(encoder_pos);
                 break;
             }
 
             case 0x10:
             {
-                float shift_mod = *(float*)(&in_msg.buf[0]);                
+                uint32_t shift_mod = *(uint32_t*)(&in_msg.buf[0]);                
                 CAN_window_manager.windows[1].rows[5].dynamic_label = String(shift_mod);
                 break;
             }
@@ -143,7 +139,7 @@ void CAN_read(WindowManager& CAN_window_manager)
 
             case 0x12:
             {
-                float free_fall = *(float*)(&in_msg.buf[0]);                
+                uint32_t free_fall = *(uint32_t*)(&in_msg.buf[0]);                
                 CAN_window_manager.windows[1].rows[7].dynamic_label = String(free_fall);
                 break;
             }
@@ -151,12 +147,11 @@ void CAN_read(WindowManager& CAN_window_manager)
         last_time = current_time;
     }
     else
-    {
+    {           
         unsigned long CAN_no_act_time = current_time - last_time;
-        if (CAN_no_act_time > 20000 && is_CAN_active == false) // No CAN message received in 20 s
+        if (CAN_no_act_time > 2000) // No CAN message received in 20 s
         {
-            CAN_window_manager.windows[2].rows[0].dynamic_label = "CAN Bus fail";
-            is_CAN_active = true;
+            CAN_window_manager.windows[2].rows[0].dynamic_label = "CAN fails";
         }
     }
 }
@@ -178,6 +173,3 @@ void canSniff(const CAN_message_t &msg)
     
     Serial.println();
 }
-
-
-

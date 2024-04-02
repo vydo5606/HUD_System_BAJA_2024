@@ -51,9 +51,7 @@ void WindowManager::update_windows_format()
     {
         setup_window_5(windows[4]);
     }
-    Serial.println(window_index);
-
-    // Serial.printf("update_windows_format%d\n",windows[window_index].window_format);
+    // Serial.println(window_index);
 }
 
 void WindowManager::update_labels()

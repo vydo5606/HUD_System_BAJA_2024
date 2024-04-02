@@ -18,7 +18,6 @@ void setup_window_1(Window& window)
     window.rows[1].static_label = "Vehicle Speed";
     window.rows[1].dynamic_label = "";
     window.rows[1].id = 1;
-    
     //3
     window.rows[2].static_label = "Throttle ES";
     window.rows[2].dynamic_label = "";

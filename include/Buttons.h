@@ -8,15 +8,18 @@ extern const unsigned int button_3;
 extern const unsigned int button_4;
 extern const unsigned int button_5;
 
-void io_state_buttons();
-void debounce_button_1(Window& button_display);
-void debounce_button_2(Window& button_display);
-void debounce_button_3(Window& button_display);
-void debounce_button_4(Window& button_display);
-void debounce_button_5(Window& button_display);
-void update_buttons(Window& button_display);
+extern int flag_1_press;
+extern int flag_2_press;
 
-int get_button_state_1();
+void io_state_buttons();
+void debounce_button_1();
+void debounce_button_2();
+void debounce_button_3();
+void debounce_button_4();
+void debounce_button_5();
+void update_buttons();
+
+unsigned long get_button_state_1();
 int get_button_state_2();
 
 unsigned long type_press_button_3();

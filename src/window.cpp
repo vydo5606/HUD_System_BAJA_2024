@@ -20,7 +20,7 @@ void Window::print_static_label_big()
     tft.println(rows[0].static_label);
     tft.setCursor(160, cord_y);
     tft.println(rows[1].static_label);
-    tft.setCursor(35,155);
+    tft.setCursor(5,155);
     tft.println(rows[2].static_label);
     tft.setCursor(165,155);
     tft.println(rows[3].static_label);
@@ -31,14 +31,12 @@ void Window::print_static_label_small()
     int cord_y = 0;
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
-    tft.setCursor(0,cord_y);
-    tft.println(rows[0].static_label);
 
-    for (int i=0; i<8; i++)
+    for (int i = 0; i < 8; i++)
     {
-        cord_y= cord_y + 30;
         tft.setCursor(0,cord_y);
-        tft.println(rows[i].static_label);    
+        tft.println(rows[i].static_label);   
+        cord_y= cord_y + 30;
     }
 }
 
@@ -65,13 +63,11 @@ void Window::print_dynamic_label_small()
     int cord_x = 200;
     tft.setTextSize(2);
     tft.setTextColor(COLOR_GREEN);
-    tft.setCursor(cord_x,cord_y);
-    tft.println(rows[0].dynamic_label);
 
-    for (int i=0; i<8; i++)
+    for (int i = 0; i<8; i++)
     {
-        cord_y = cord_y + 30;
         tft.setCursor(cord_x,cord_y);
         tft.println(rows[i].dynamic_label);
+        cord_y = cord_y + 30;
     }
 }
