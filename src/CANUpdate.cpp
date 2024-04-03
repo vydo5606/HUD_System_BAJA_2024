@@ -69,23 +69,23 @@ void CAN_read(WindowManager& CAN_window_manager)
 
             case 0x2:
             {
-                float veh_speed = in_msg.buf[0] | in_msg.buf[1] << 8 | in_msg.buf[2] << 16| in_msg.buf[3] << 24;
+                float veh_speed = *(float*)(&in_msg.buf[0]);
                 CAN_window_manager.windows[0].rows[1].dynamic_label = String(veh_speed);
                 break;
             }
 
             case 0x3:
             {
-                float thr_eng_speed = in_msg.buf[0] | in_msg.buf[1] << 8 | in_msg.buf[2] << 16| in_msg.buf[3] << 24;
+                float thr_eng_speed = *(float*)(&in_msg.buf[0]);
                 CAN_window_manager.windows[0].rows[2].dynamic_label = String(thr_eng_speed);
                 break;
             }
 
             case 0x4:
             {
-            float thr_veh_speed = *(float*)(&in_msg.buf[0]);                
-            CAN_window_manager.windows[0].rows[3].dynamic_label = String(thr_veh_speed);
-            break;
+                float thr_veh_speed = *(float*)(&in_msg.buf[0]);                
+                CAN_window_manager.windows[0].rows[3].dynamic_label = String(thr_veh_speed);
+                break;
             }
 
             case 0x5:
@@ -149,7 +149,7 @@ void CAN_read(WindowManager& CAN_window_manager)
     else
     {           
         unsigned long CAN_no_act_time = current_time - last_time;
-        if (CAN_no_act_time > 2000) // No CAN message received in 20 s
+        if (CAN_no_act_time > 20000) // No CAN message received in 20 s
         {
             CAN_window_manager.windows[2].rows[0].dynamic_label = "CAN fails";
         }

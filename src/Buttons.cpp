@@ -327,4 +327,3 @@ void update_buttons()
     debounce_button_4();
     debounce_button_5();
 }
-
