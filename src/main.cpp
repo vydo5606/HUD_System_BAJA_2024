@@ -25,11 +25,7 @@ unsigned long l_time_CAN = 0;
 int b1_press, b2_press;
 int test_index = 0;
 
-unsigned int button_1_state; 
-unsigned int button_2_state; 
-unsigned int button_3_state; 
-unsigned int button_4_state;
-unsigned int button_5_state;
+unsigned int button_state[5]; 
 
 WindowManager window_manager = WindowManager(); 
 
@@ -41,10 +37,6 @@ CAN_message_t out_msg; // Message to write
 
 void setup() 
 {
-    #if (SerialDebugging)
-        Serial.println();
-    #endif
-    delay(250);
     Serial.begin(9600);
     Serial.println("BEEP!");
     tft.init(240, 320);        
@@ -76,23 +68,8 @@ void setup()
 void loop() 
 {   
     unsigned long c_time = millis();
-    button_1_state = digitalRead(button_1);
-    // button_2_state = digitalRead(button_2);
-    // button_3_state = digitalRead(button_3);
-    // button_4_state = digitalRead(button_4);
-    // button_5_state = digitalRead(button_5);
-    
-    // if (c_time - p_time_index >= 3000) // Change window every 3 seconds
-    // {   
-    //     window_manager.update_window_index(test_index);
-    //     window_manager.update_windows_format();
-    //     p_time_index = c_time;
-    //     test_index += 1;
-    //     if (test_index > 4)
-    //     {
-    //         test_index = 0;
-    //     }
-    // }
+    button_state[0] = digitalRead(button_1);
+    button_state[1] = digitalRead(button_2);
 
     while(c_time - p_time >= 250) // Set up frequency at 4 Hz: 1000/4 = 250
     {
@@ -100,10 +77,9 @@ void loop()
         window_manager.update_labels(); 
     }
 
-    // Increase increment of the window
+    // Increase the increment of the window
     debounce_button_1();
-    Serial.println(flag_1_press);
-    if (flag_1_press == 1) // Long press
+    if (flag_press[0] == 1) // Long press
     {
         test_index += 1;
         if (test_index > 4)
@@ -112,13 +88,13 @@ void loop()
         }
         window_manager.update_window_index(test_index); // Update the current window_index
         window_manager.update_windows_format();
-        Serial.println("long 1");
-        flag_1_press = 0; // So that the screen doesn't switch window continuosly
+        Serial.println("index increase");
+        flag_press[0] = 0; // So that the screen doesn't switch window continuosly
     }
     
-    // Decrease increment of the window 
+    // Decrease the increment of the window 
     debounce_button_2();// Debouncing button
-    if (flag_2_press == 1) // Long press
+    if (flag_press[1] == 1) // Long press
     {
         test_index--;
         if (test_index < 0)
@@ -127,8 +103,8 @@ void loop()
         }
         window_manager.update_window_index(test_index); // Update_window_index
         window_manager.update_windows_format();
-                        Serial.println(" long 2");
-        flag_2_press = 0;
+        Serial.println("index decreases");
+        flag_press[1] = 0;
     }
 
 
