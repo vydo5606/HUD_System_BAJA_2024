@@ -62,21 +62,22 @@ void CAN_read(WindowManager& CAN_window_manager)
         {
             case 0x1:
             {
-                float eng_speed = *(float*)(&in_msg.buf[0]);
+                int eng_speed = (int)(*(float*)(&in_msg.buf[0]));
                 CAN_window_manager.windows[0].rows[0].dynamic_label = String(eng_speed);
+                Serial.println(eng_speed);
                 break;
             }
 
             case 0x2:
             {
                 float veh_speed = *(float*)(&in_msg.buf[0]);
-                CAN_window_manager.windows[0].rows[1].dynamic_label = String(veh_speed);
+                CAN_window_manager.windows[0].rows[1].dynamic_label = String(veh_speed,1);
                 break;
             }
 
             case 0x3:
             {
-                float thr_eng_speed = *(float*)(&in_msg.buf[0]);
+                int thr_eng_speed = (int)(*(float*)(&in_msg.buf[0]));
                 CAN_window_manager.windows[0].rows[2].dynamic_label = String(thr_eng_speed);
                 break;
             }
@@ -84,7 +85,7 @@ void CAN_read(WindowManager& CAN_window_manager)
             case 0x4:
             {
                 float thr_veh_speed = *(float*)(&in_msg.buf[0]);                
-                CAN_window_manager.windows[0].rows[3].dynamic_label = String(thr_veh_speed);
+                CAN_window_manager.windows[0].rows[3].dynamic_label = String(thr_veh_speed, 1);
                 break;
             }
 
@@ -145,6 +146,8 @@ void CAN_read(WindowManager& CAN_window_manager)
             }
         }
         last_time = current_time;
+        Serial.print("msg "); 
+        Serial.println(in_msg.id);
     }
     else
     {           

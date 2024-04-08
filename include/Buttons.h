@@ -2,13 +2,13 @@
 
 #include "Window.h"
 
-extern const unsigned int button_1;
-extern const unsigned int button_2;
-extern const unsigned int button_3;
-extern const unsigned int button_4;
-extern const unsigned int button_5;
+extern const unsigned int BUTTON_1_PIN;
+extern const unsigned int BUTTON_2_PIN;
+extern const unsigned int BUTTON_3_PIN;
+extern const unsigned int BUTTON_4_PIN;
+extern const unsigned int BUTTON_5_PIN;
 
-extern unsigned int flag_press[5] = {0};
+extern unsigned int flag_press[5];
 
 void io_state_buttons();
 void debounce_button_1();
@@ -17,7 +17,7 @@ void debounce_button_3();
 void debounce_button_4();
 void debounce_button_5();
 void update_buttons();
-void get_button_state_1();
+unsigned int get_button_state_1();
 void get_button_state_2();
 void get_button_state_3();
 void get_button_state_4();

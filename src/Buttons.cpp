@@ -9,13 +9,13 @@ The method is measuring the duration = releasing time - pressing time.
 #include "DisplayCustomization.h"
 
 // Buttons pins
-const unsigned int button_1 = 2;
-const unsigned int button_2 = 3;
-const unsigned int button_3 = 30;
-const unsigned int button_4 = 29;
-const unsigned int button_5 = 28;
+const unsigned int BUTTON_1_PIN = 2;
+const unsigned int BUTTON_2_PIN = 3;
+const unsigned int BUTTON_3_PIN = 30;
+const unsigned int BUTTON_4_PIN = 29;
+const unsigned int BUTTON_5_PIN = 28;
 
-unsigned int flag_press[5] = {0};
+unsigned int flag_press[5];
 unsigned int debounce_default = 40; // Read the signal after 40ms
 unsigned int c_button_state[5];
 unsigned int l_button_state[5] = {HIGH}; // INPUT_PULLUP so primary state is HIGH
@@ -29,19 +29,38 @@ unsigned long button_d_time[5] = {0};
 
 bool is_button_pressed[5] = {true};
 
+unsigned int get_button_state(unsigned long pre_time, unsigned long rel_time, unsigned int flag);
 
 void io_state_buttons()
 {
-    pinMode(button_1, INPUT_PULLUP);
-    pinMode(button_2, INPUT_PULLUP);
-    pinMode(button_3, INPUT_PULLUP);
-    pinMode(button_4, INPUT_PULLUP);
-    pinMode(button_5, INPUT_PULLUP);
+    pinMode(BUTTON_1_PIN, INPUT_PULLUP);
+    pinMode(BUTTON_2_PIN, INPUT_PULLUP);
+    pinMode(BUTTON_3_PIN, INPUT_PULLUP);
+    pinMode(BUTTON_4_PIN, INPUT_PULLUP);
+    pinMode(BUTTON_5_PIN, INPUT_PULLUP);
 }
 
-void debounce_button_1()
+unsigned int get_button_state(unsigned long pre_time, unsigned long rel_time, unsigned int flag)
 {
-   c_button_state[0] = digitalRead(button_1);
+    unsigned long time;
+    time = rel_time - pre_time;
+
+    if (time <= press_time_short)
+    {
+        flag = 0;
+    }
+
+    if (time >= press_time_long)
+    {
+        flag = 1;
+    }
+            Serial.println(flag);
+    return flag;
+}
+
+void debounce_BUTTON_1_PIN()
+{
+   c_button_state[0] = digitalRead(BUTTON_1_PIN);
 
     unsigned long b1_time = millis();
     if ( (b1_time - button_d_time[0]) >= debounce_default)
@@ -58,7 +77,7 @@ void debounce_button_1()
             else
             {
                 release_time[0] = millis();
-                get_button_state_1();
+                flag_press[0] = get_button_state(press_time[0], release_time[0], flag_press[0]);
                 is_button_pressed[0] = true;
             }
             l_button_state[0] = c_button_state[0];
@@ -66,24 +85,9 @@ void debounce_button_1()
     }
 }
 
-void get_button_state_1()
+void debounce_BUTTON_2_PIN()
 {
-    duration[0] = release_time[0] - press_time[0];
-
-    if (duration[0] <= press_time_short)
-    {
-        flag_press[0] = 0;
-    }
-    
-    if (duration[0] >= press_time_long)
-    {
-        flag_press[0] = 1;
-    }
-}
-
-void debounce_button_2()
-{
-    c_button_state[1] = digitalRead(button_2);
+    c_button_state[1] = digitalRead(BUTTON_2_PIN);
 
     unsigned long b2_time = millis();
     if ( (b2_time - button_d_time[1]) >= debounce_default)
@@ -100,7 +104,7 @@ void debounce_button_2()
             else
             {
                 release_time[1] = millis();
-                get_button_state_2();
+                flag_press[1] = get_button_state(press_time[1], release_time[1], flag_press[1]);
                 is_button_pressed[1] = true;
             }
             l_button_state[1] = c_button_state[1];
@@ -108,24 +112,9 @@ void debounce_button_2()
     }
 }
 
-void get_button_state_2()
+void debounce_BUTTON_3_PIN()
 {
-    duration[1] = release_time[1] - press_time[1];
-
-    if (duration[1] <= press_time_short)
-    {
-        flag_press[1] = 0;
-    }
-    
-    if (duration[1] >= press_time_long)
-    {
-        flag_press[1] = 1;
-    }
-}
-
-void debounce_button_3()
-{
-    c_button_state[2] = digitalRead(button_3);
+    c_button_state[2] = digitalRead(BUTTON_3_PIN);
 
     unsigned long b3_time = millis();
     if ( (b3_time - button_d_time[2]) >= debounce_default)
@@ -142,7 +131,7 @@ void debounce_button_3()
             else
             {
                 release_time[2] = millis();
-                get_button_state_3();
+                flag_press[2] = get_button_state(press_time[2], release_time[2], flag_press[2]);
                 is_button_pressed[2] = true;
             }
             l_button_state[2] = c_button_state[2];
@@ -150,24 +139,9 @@ void debounce_button_3()
     }
 }
 
-void get_button_state_3()
+void debounce_BUTTON_4_PIN()
 {
-    duration[2] = release_time[2] - press_time[2];
-    
-    if (duration[2] <= press_time_short)
-    {
-        flag_press[2] = 0;
-    }
-    
-    if (duration[2] >= press_time_long)
-    {
-        flag_press[2] = 1;
-    }
-}
-
-void debounce_button_4()
-{
-    c_button_state[3] = digitalRead(button_4);
+    c_button_state[3] = digitalRead(BUTTON_4_PIN);
 
     unsigned long b4_time = millis();
     if ( (b4_time - button_d_time[3]) >= debounce_default)
@@ -184,7 +158,7 @@ void debounce_button_4()
             else
             {
                 release_time[3] = millis();
-                get_button_state_4();
+                flag_press[3] = get_button_state(press_time[3], release_time[3], flag_press[3]);
                 is_button_pressed[3] = true;
             }
             l_button_state[3] = c_button_state[3];
@@ -192,24 +166,9 @@ void debounce_button_4()
     }
 }
 
-void get_button_state_4()
+void debounce_BUTTON_5_PIN()
 {
-    duration[3] = release_time[3] - press_time[3];
-
-    if (duration[3] <= press_time_short)
-    {
-        flag_press[3] = 0;
-    }
-    
-    if (duration[3] >= press_time_long)
-    {
-        flag_press[3] = 1;
-    }
-}
-
-void debounce_button_5()
-{
-    c_button_state[4] = digitalRead(button_5);
+    c_button_state[4] = digitalRead(BUTTON_5_PIN);
 
     unsigned long b5_time = millis();
     if ( (b5_time - button_d_time[4]) >= debounce_default)
@@ -226,7 +185,7 @@ void debounce_button_5()
             else
             {
                 release_time[4] = millis();
-                get_button_state_5();
+                flag_press[4] = get_button_state(press_time[4], release_time[4], flag_press[4]);
                 is_button_pressed[4] = true;
             }
             l_button_state[4] = c_button_state[4];
@@ -234,26 +193,11 @@ void debounce_button_5()
     }
 }
 
-void get_button_state_5()
-{
-    duration[4] = release_time[4] - press_time[4];
-
-    if (duration[4] <= press_time_short)
-    {
-        flag_press[4] = 0;
-    }
-    
-    if (duration[4] >= press_time_long)
-    {
-        flag_press[4] = 1;
-    }
-}
-
 void update_buttons()
 {
-    debounce_button_1();
-    debounce_button_2();
-    debounce_button_3();
-    debounce_button_4();
-    debounce_button_5();
+    debounce_BUTTON_1_PIN();
+    debounce_BUTTON_2_PIN();
+    debounce_BUTTON_3_PIN();
+    debounce_BUTTON_4_PIN();
+    debounce_BUTTON_5_PIN();
 }

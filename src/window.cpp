@@ -47,14 +47,13 @@ void Window::print_dynamic_label_big()
     tft.setTextSize(5);
     tft.setCursor(5, cord_y);
     tft.println(rows[0].dynamic_label);
-    tft.setCursor(200, cord_y);
+    tft.setCursor(150, cord_y);
     tft.println(rows[1].dynamic_label);
-    tft.setTextSize(7);
-    tft.setCursor(35,180);
+    tft.setTextSize(5);
+    tft.setCursor(5,180);
     tft.println(rows[2].dynamic_label);
     tft.setCursor(165,180);
     tft.println(rows[3].dynamic_label);
-
 }
 
 void Window::print_dynamic_label_small()

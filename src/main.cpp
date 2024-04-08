@@ -1,7 +1,7 @@
 /*
  * Purpose: This is the software to control the HUD controller for the LCD display.
  * The display will be used to show various metrics for the Baja car. The display has a 
- * 4 Hz refresh rate and changes the window for every 3 seconds. 
+ * 4 Hz refresh rate.
  * 
  * Written from Summer 2023
 */
@@ -15,8 +15,6 @@
 #include "SetUpWindowX.h"
 #include "Buttons.h"
 #include "CANUpdate.h"
-
-#define SerialDebugging true
 
 unsigned long p_time = 0;
 unsigned long p_time_index = 0;
@@ -37,16 +35,14 @@ CAN_message_t out_msg; // Message to write
 
 void setup() 
 {
-    Serial.begin(9600);
+    Serial.begin(115200);
     Serial.println("BEEP!");
     tft.init(240, 320);        
     tft.setSPISpeed(20000000);
     tft.setRotation(3);
-
     tft.setFont();
     tft.fillScreen(Display_Backround_Color);
     tft.setTextColor(Display_Text_Color);
-    
     tft.invertDisplay(false);//GOOD JOB JEREMY
 
     //Show the screen is in IDLE Mode
@@ -68,8 +64,6 @@ void setup()
 void loop() 
 {   
     unsigned long c_time = millis();
-    button_state[0] = digitalRead(button_1);
-    button_state[1] = digitalRead(button_2);
 
     while(c_time - p_time >= 250) // Set up frequency at 4 Hz: 1000/4 = 250
     {
@@ -78,7 +72,7 @@ void loop()
     }
 
     // Increase the increment of the window
-    debounce_button_1();
+    debounce_BUTTON_1_PIN();
     if (flag_press[0] == 1) // Long press
     {
         test_index += 1;
@@ -93,7 +87,7 @@ void loop()
     }
     
     // Decrease the increment of the window 
-    debounce_button_2();// Debouncing button
+    debounce_BUTTON_2_PIN();// Debouncing button
     if (flag_press[1] == 1) // Long press
     {
         test_index--;
@@ -106,7 +100,6 @@ void loop()
         Serial.println("index decreases");
         flag_press[1] = 0;
     }
-
 
     unsigned long c_time_CAN = millis();
     if (c_time_CAN - l_time_CAN > 100) // Set frequency at 10 Hz: 1000/10 = 100
