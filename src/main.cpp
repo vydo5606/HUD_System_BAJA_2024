@@ -72,7 +72,7 @@ void loop()
     }
 
     // Increase the increment of the window
-    debounce_BUTTON_1_PIN();
+    debounce_button_1();
     if (flag_press[0] == 1) // Long press
     {
         test_index += 1;
@@ -87,7 +87,7 @@ void loop()
     }
     
     // Decrease the increment of the window 
-    debounce_BUTTON_2_PIN();// Debouncing button
+    debounce_button_2();// Debouncing button
     if (flag_press[1] == 1) // Long press
     {
         test_index--;

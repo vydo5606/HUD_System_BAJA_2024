@@ -57,13 +57,13 @@ void CAN_read(WindowManager& CAN_window_manager)
     unsigned long current_time = millis();
     if (can_bus.read(in_msg) != 0)
     {
-        CAN_window_manager.windows[2].rows[0].dynamic_label = "CAN processes";
+        CAN_window_manager.windows[0].rows[4].dynamic_label = "LINKED";
         switch(in_msg.id)
         {
             case 0x1:
             {
                 int eng_speed = (int)(*(float*)(&in_msg.buf[0]));
-                CAN_window_manager.windows[0].rows[0].dynamic_label = String(eng_speed);
+                CAN_window_manager.windows[0].rows[4].dynamic_label = String(eng_speed);
                 Serial.println(eng_speed);
                 break;
             }
@@ -144,6 +144,13 @@ void CAN_read(WindowManager& CAN_window_manager)
                 CAN_window_manager.windows[1].rows[7].dynamic_label = String(free_fall);
                 break;
             }
+
+            case 0x13:
+            {
+                int batt = *(int*)(&in_msg.buf[0]);
+                CAN_window_manager.windows[0].rows[5].dynamic_label = String(batt,1);
+                break;
+            }
         }
         last_time = current_time;
         Serial.print("msg "); 
@@ -154,7 +161,7 @@ void CAN_read(WindowManager& CAN_window_manager)
         unsigned long CAN_no_act_time = current_time - last_time;
         if (CAN_no_act_time > 20000) // No CAN message received in 20 s
         {
-            CAN_window_manager.windows[2].rows[0].dynamic_label = "CAN fails";
+            CAN_window_manager.windows[0].rows[4].dynamic_label = "UNLINKED";
         }
     }
 }

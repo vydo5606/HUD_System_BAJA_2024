@@ -58,7 +58,7 @@ unsigned int get_button_state(unsigned long pre_time, unsigned long rel_time, un
     return flag;
 }
 
-void debounce_BUTTON_1_PIN()
+void debounce_button_1()
 {
    c_button_state[0] = digitalRead(BUTTON_1_PIN);
 
@@ -85,7 +85,7 @@ void debounce_BUTTON_1_PIN()
     }
 }
 
-void debounce_BUTTON_2_PIN()
+void debounce_button_2()
 {
     c_button_state[1] = digitalRead(BUTTON_2_PIN);
 
@@ -112,7 +112,7 @@ void debounce_BUTTON_2_PIN()
     }
 }
 
-void debounce_BUTTON_3_PIN()
+void debounce_button_3()
 {
     c_button_state[2] = digitalRead(BUTTON_3_PIN);
 
@@ -139,7 +139,7 @@ void debounce_BUTTON_3_PIN()
     }
 }
 
-void debounce_BUTTON_4_PIN()
+void debounce_button_4()
 {
     c_button_state[3] = digitalRead(BUTTON_4_PIN);
 
@@ -166,7 +166,7 @@ void debounce_BUTTON_4_PIN()
     }
 }
 
-void debounce_BUTTON_5_PIN()
+void debounce_button_5()
 {
     c_button_state[4] = digitalRead(BUTTON_5_PIN);
 
@@ -195,9 +195,9 @@ void debounce_BUTTON_5_PIN()
 
 void update_buttons()
 {
-    debounce_BUTTON_1_PIN();
-    debounce_BUTTON_2_PIN();
-    debounce_BUTTON_3_PIN();
-    debounce_BUTTON_4_PIN();
-    debounce_BUTTON_5_PIN();
+    debounce_button_1();
+    debounce_button_2();
+    debounce_button_3();
+    debounce_button_4();
+    debounce_button_5();
 }
