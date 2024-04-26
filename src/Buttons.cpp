@@ -8,13 +8,6 @@ The method is measuring the duration = releasing time - pressing time.
 #include "Window.h"
 #include "DisplayCustomization.h"
 
-// Buttons pins
-const unsigned int BUTTON_1_PIN = 2;
-const unsigned int BUTTON_2_PIN = 3;
-const unsigned int BUTTON_3_PIN = 30;
-const unsigned int BUTTON_4_PIN = 29;
-const unsigned int BUTTON_5_PIN = 28;
-
 unsigned int flag_press[5];
 unsigned int debounce_default = 40; // Read the signal after 40ms
 unsigned int c_button_state[5];

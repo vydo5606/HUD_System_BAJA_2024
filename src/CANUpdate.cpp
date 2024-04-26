@@ -57,13 +57,13 @@ void CAN_read(WindowManager& CAN_window_manager)
     unsigned long current_time = millis();
     if (can_bus.read(in_msg) != 0)
     {
-        CAN_window_manager.windows[0].rows[4].dynamic_label = "LINKED";
+        CAN_window_manager.windows[0].rows[5].dynamic_label = "LINKED";
         switch(in_msg.id)
         {
             case 0x1:
             {
                 int eng_speed = (int)(*(float*)(&in_msg.buf[0]));
-                CAN_window_manager.windows[0].rows[4].dynamic_label = String(eng_speed);
+                CAN_window_manager.windows[0].rows[0].dynamic_label = String(eng_speed);
                 Serial.println(eng_speed);
                 break;
             }
@@ -92,63 +92,63 @@ void CAN_read(WindowManager& CAN_window_manager)
             case 0x5:
             {
                 float sys_vol = *(float*)(&in_msg.buf[0]);                
-                CAN_window_manager.windows[1].rows[0].dynamic_label = String(sys_vol);
+                CAN_window_manager.windows[0].rows[4].dynamic_label = String(sys_vol);
                 break;
             }
 
             case 0x6:
             {
                 uint32_t sys_err = *(uint32_t*)(&in_msg.buf[0]);                
-                CAN_window_manager.windows[1].rows[1].dynamic_label = String(sys_err);
+                CAN_window_manager.windows[1].rows[0].dynamic_label = String(sys_err);
                 break;
             }
 
             case 0x7:
             {
                 uint32_t ECVT_err = *(uint32_t*)(&in_msg.buf[0]);                
-                CAN_window_manager.windows[1].rows[2].dynamic_label = String(ECVT_err);               
+                CAN_window_manager.windows[1].rows[1].dynamic_label = String(ECVT_err);               
                 break;
             }
 
             case 0x8:
             {
-                int32_t shift_pos = *(int32_t*)(&in_msg.buf[0]);                
-                CAN_window_manager.windows[1].rows[3].dynamic_label = String(shift_pos);
+                int32_t ECVT_SP_pos = *(float*)(&in_msg.buf[0]);                
+                CAN_window_manager.windows[1].rows[2].dynamic_label = String(ECVT_SP_pos);
                 break;
             }
 
             case 0x9:
             {
-                int32_t encoder_pos = *(int32_t*)(&in_msg.buf[0]);                
-                CAN_window_manager.windows[1].rows[4].dynamic_label = String(encoder_pos);
+                int32_t ECVT_PV_pos = *(int32_t*)(&in_msg.buf[0]);                
+                CAN_window_manager.windows[1].rows[3].dynamic_label = String(ECVT_PV_pos);
                 break;
             }
 
             case 0x10:
             {
-                uint32_t shift_mod = *(uint32_t*)(&in_msg.buf[0]);                
-                CAN_window_manager.windows[1].rows[5].dynamic_label = String(shift_mod);
+                uint32_t ECVT_SP_ratio = *(float*)(&in_msg.buf[0]);                
+                CAN_window_manager.windows[1].rows[4].dynamic_label = String(ECVT_SP_ratio);
                 break;
             }
 
             case 0x11:
             {
-                float ECU_temp = *(float*)(&in_msg.buf[0]);                
-                CAN_window_manager.windows[1].rows[6].dynamic_label = String(ECU_temp);
+                float unused = *(float*)(&in_msg.buf[0]);                
+                CAN_window_manager.windows[1].rows[6].dynamic_label = String(unused);
                 break;
             }
 
             case 0x12:
             {
-                uint32_t free_fall = *(uint32_t*)(&in_msg.buf[0]);                
-                CAN_window_manager.windows[1].rows[7].dynamic_label = String(free_fall);
+                uint32_t unused = *(uint32_t*)(&in_msg.buf[0]);                
+                CAN_window_manager.windows[1].rows[7].dynamic_label = String(unused);
                 break;
             }
 
             case 0x13:
             {
-                int batt = *(int*)(&in_msg.buf[0]);
-                CAN_window_manager.windows[0].rows[5].dynamic_label = String(batt,1);
+                int unused = *(int*)(&in_msg.buf[0]);
+                CAN_window_manager.windows[0].rows[5].dynamic_label = String(unused,1);
                 break;
             }
         }
@@ -161,7 +161,7 @@ void CAN_read(WindowManager& CAN_window_manager)
         unsigned long CAN_no_act_time = current_time - last_time;
         if (CAN_no_act_time > 20000) // No CAN message received in 20 s
         {
-            CAN_window_manager.windows[0].rows[4].dynamic_label = "UNLINKED";
+            CAN_window_manager.windows[0].rows[5].dynamic_label = "UNLINKED";
         }
     }
 }

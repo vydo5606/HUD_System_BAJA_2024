@@ -2,11 +2,11 @@
 
 #include "Window.h"
 
-extern const unsigned int BUTTON_1_PIN;
-extern const unsigned int BUTTON_2_PIN;
-extern const unsigned int BUTTON_3_PIN;
-extern const unsigned int BUTTON_4_PIN;
-extern const unsigned int BUTTON_5_PIN;
+const unsigned int BUTTON_1_PIN = 2;
+const unsigned int BUTTON_2_PIN = 3;
+const unsigned int BUTTON_3_PIN = 30;
+const unsigned int BUTTON_4_PIN = 29;
+const unsigned int BUTTON_5_PIN = 28;
 
 extern unsigned int flag_press[5];
 
