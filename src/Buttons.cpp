@@ -13,8 +13,8 @@ unsigned int debounce_default = 40; // Read the signal after 40ms
 unsigned int c_button_state[5];
 unsigned int l_button_state[5] = {HIGH}; // INPUT_PULLUP so primary state is HIGH
 
-unsigned long press_time_short = 180;
-unsigned long press_time_long = 250;
+unsigned long press_time_short = 100;
+unsigned long press_time_long = 150;
 unsigned long press_time[5] = {0};
 unsigned long release_time[5] = {0};
 unsigned long duration[5] = {0};
@@ -47,7 +47,6 @@ unsigned int get_button_state(unsigned long pre_time, unsigned long rel_time, un
     {
         flag = 1;
     }
-            Serial.println(flag);
     return flag;
 }
 

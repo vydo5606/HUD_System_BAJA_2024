@@ -82,7 +82,7 @@ void loop()
         }
         window_manager.update_window_index(test_index); // Update the current window_index
         window_manager.update_windows_format();
-        Serial.println("index increase");
+        window_manager.update_labels();
         flag_press[0] = 0; // So that the screen doesn't switch window continuosly
     }
     
@@ -97,7 +97,7 @@ void loop()
         }
         window_manager.update_window_index(test_index); // Update_window_index
         window_manager.update_windows_format();
-        Serial.println("index decreases");
+        window_manager.update_labels();
         flag_press[1] = 0;
     }
 

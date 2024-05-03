@@ -30,7 +30,7 @@ void setup_window_1(Window& window)
     window.rows[3].id = 3;
 
     //5
-    window.rows[4].static_label = "System Voltage";
+    window.rows[4].static_label = "System Vol";
     window.rows[4].dynamic_label = "";
     window.rows[4].id = 4;
 
