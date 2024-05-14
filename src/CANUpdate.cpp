@@ -57,6 +57,8 @@ void CAN_read(WindowManager& CAN_window_manager)
     unsigned long current_time = millis();
     if (can_bus.read(in_msg) != 0)
     {
+                // Serial.println("$\n");
+
         CAN_window_manager.windows[0].rows[5].dynamic_label = "LINKED";
         switch(in_msg.id)
         {
@@ -153,8 +155,6 @@ void CAN_read(WindowManager& CAN_window_manager)
             }
         }
         last_time = current_time;
-        Serial.print("msg "); 
-        Serial.println(in_msg.id);
     }
     else
     {           

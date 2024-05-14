@@ -70,17 +70,17 @@ void setup_window_2(Window& window)
     window.rows[4].id = 4;
 
     //6
-    window.rows[5].static_label = "TBA";
+    window.rows[5].static_label = "TBD";
     window.rows[5].dynamic_label = "";
     window.rows[5].id = 5;
 
     //7
-    window.rows[6].static_label = "TBA";
+    window.rows[6].static_label = "TBD";
     window.rows[6].dynamic_label = "";
     window.rows[6].id = 6;
 
     //8
-    window.rows[7].static_label = "TBA";
+    window.rows[7].static_label = "TBD";
     window.rows[7].dynamic_label = "";
     window.rows[7].id = 7;
 }

@@ -23,6 +23,7 @@ void WindowManager::update_window_index(int new_window_index)
     {
         if (window_index != new_window_index)
         {
+            Serial.println("update window index");
             window_index = new_window_index; // Update the current_window_index
             is_static_label_updated = true; // Set the flag for the update_static_label()
         }    
@@ -73,7 +74,6 @@ void WindowManager::update_static_label( )
         {
             windows[window_index].print_static_label_small();
         }
-
         is_static_label_updated = false;
     }
 }

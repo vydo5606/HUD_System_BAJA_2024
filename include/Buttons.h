@@ -4,9 +4,9 @@
 
 const unsigned int BUTTON_1_PIN = 2;
 const unsigned int BUTTON_2_PIN = 3;
-const unsigned int BUTTON_3_PIN = 30;
-const unsigned int BUTTON_4_PIN = 29;
-const unsigned int BUTTON_5_PIN = 28;
+const unsigned int BUTTON_3_PIN = 4;
+const unsigned int BUTTON_4_PIN = 5;
+const unsigned int BUTTON_5_PIN = 6;
 
 extern unsigned int flag_press[5];
 

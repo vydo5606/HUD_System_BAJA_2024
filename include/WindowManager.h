@@ -15,10 +15,10 @@ class WindowManager
     void update_window_index(int new_window_index);// Change window_index
     void update_windows_format();// Set up the window to the correct format
     void update_labels();// Contain both static label update and dynamic label update
+    int window_index;
 
     private:
     int number_windows;
-    int window_index;
     bool is_static_label_updated = true;
     void update_static_label(); // Render the static label when the window index changes.
                                 // If no index changes, keep the same window.

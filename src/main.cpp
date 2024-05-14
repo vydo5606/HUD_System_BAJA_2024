@@ -21,7 +21,7 @@ unsigned long p_time_index = 0;
 unsigned long l_buttons_time = 0;
 unsigned long l_time_CAN = 0;
 int b1_press, b2_press;
-int test_index = 0;
+int test_index = 1;
 
 unsigned int button_state[5]; 
 
@@ -35,11 +35,12 @@ CAN_message_t out_msg; // Message to write
 
 void setup() 
 {
+    window_manager.window_index = test_index;
     Serial.begin(115200);
     Serial.println("BEEP!");
     tft.init(240, 320);        
     tft.setSPISpeed(20000000);
-    tft.setRotation(3);
+    tft.setRotation(1);
     tft.setFont();
     tft.fillScreen(Display_Backround_Color);
     tft.setTextColor(Display_Text_Color);
@@ -50,7 +51,7 @@ void setup()
     tft.setCursor(100,110);
     tft.setTextColor(COLOR_WHITE);
     tft.println("IDLE Mode");
-    delay(1000);
+    delay(200);
     tft.fillScreen(COLOR_BLACK);
     tft.setTextSize(2);
     tft.setTextColor(COLOR_CYAN);
@@ -95,6 +96,7 @@ void loop()
         {
             test_index = 4;
         }
+
         window_manager.update_window_index(test_index); // Update_window_index
         window_manager.update_windows_format();
         window_manager.update_labels();

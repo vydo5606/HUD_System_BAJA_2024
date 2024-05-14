@@ -51,18 +51,24 @@ void Window::print_dynamic_label_big()
     tft.setTextColor(COLOR_GREEN);
     tft.setTextSize(5);
     tft.setCursor(5, cord_y);
+    tft.fillRect(5, cord_y, 150, 30, COLOR_BLACK);
     tft.println(rows[0].dynamic_label);
     tft.setCursor(160, cord_y);
+    tft.fillRect(160, cord_y, 150, 30, COLOR_BLACK);
     tft.println(rows[1].dynamic_label);
     tft.setTextSize(5);
     tft.setCursor(5,120);
+    tft.fillRect(5, 120, 150, 30, COLOR_BLACK);
     tft.println(rows[2].dynamic_label);
     tft.setCursor(160,120);
+    tft.fillRect(160, 120, 150, 30, COLOR_BLACK);
     tft.println(rows[3].dynamic_label);
     tft.setTextSize(2);
     tft.setCursor(5,220);
+    tft.fillRect(5, 220, 150, 30, COLOR_BLACK);
     tft.println(rows[4].dynamic_label);
     tft.setCursor(160,220);
+    tft.fillRect(160, 220, 150, 30, COLOR_BLACK);
     tft.println(rows[5].dynamic_label);
 }
 
@@ -76,6 +82,7 @@ void Window::print_dynamic_label_small()
     for (int i = 0; i<8; i++)
     {
         tft.setCursor(cord_x,cord_y);
+        tft.fillRect(cord_x, cord_y, 150, 30, COLOR_BLACK);
         tft.println(rows[i].dynamic_label);
         cord_y = cord_y + 30;
     }
